@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bible">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1d2b4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Bible</title>
 <style>
 :root{--bg:#f7f5ef;--ink:#1d2433;--mute:#5d6577;--line:#d9d5c8;--bar:#1d2b4a;--barink:#f7f5ef;--hl:#ffe9a8;--btn:#e9e5d6;--fn:#2a63b8;--h1:rgba(255,205,0,.5);--h2:rgba(60,185,85,.4);--h3:rgba(60,150,240,.38);--h4:rgba(240,90,160,.36);box-sizing:border-box}
@@ -137,6 +144,7 @@ const NAMES=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Ju
 const VERS=[['kjv','KJV','King James Version'],['bsb','BSB','Berean Standard Bible'],['web','WEB','World English Bible'],['asv','ASV','American Standard Version']];
 const BOOKS=NAMES.map(n=>[n,[]]);
 const $=id=>document.getElementById(id);
+const OFF={msg:'',set(m){OFF.msg=m;const e=$('off-st');if(e)e.textContent=m}};
 const S={b:42,c:0,fs:26,theme:'day',hl:0,v:'kjv',layout:'lines',vn:true,ch:true,sh:true,mt:'bm',ms:'bible'};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 try{Object.assign(S,JSON.parse(store.get('kjv')||'{}'))}catch(e){}
@@ -255,6 +263,7 @@ function renderBookList(){
     h+='<button data-b="'+i+'">'+b[0]+'</button>';
   });
   h+='</div>';
+  if(OFF.msg)h+='<div class="dl" id="off-st" style="margin:22px 2px 0">'+OFF.msg+'</div>';
   $('nav').innerHTML=h;
   $('nav').querySelectorAll('button[data-b]').forEach(x=>x.onclick=()=>chapterGrid(+x.dataset.b));
   $('lib-open').onclick=()=>{LB.q='';stGo(libHome,'nav')};
@@ -841,6 +850,41 @@ applyLook();
 useVersion(S.v).catch(()=>{S.v='kjv';return useVersion('kjv')})
   .then(()=>{if(!BOOKS[S.b]||!BOOKS[S.b][1][S.c]){S.b=42;S.c=0}read()})
   .catch(()=>{$('read').innerHTML='<p style="font-size:1.2rem">The Bible text could not be loaded. Please reinstall the app.</p>'});
+
+/* Offline copy for the web version (a browser or the iPad home-screen icon).
+   Does nothing inside the Android app. Saves every data file on the device so the Bible
+   works without wifi. sw.js does the saving; this code only asks for each file once. */
+(function(){
+  if(!('serviceWorker' in navigator)||window.Capacitor||!/^https?:$/.test(location.protocol))return;
+  let busy=false;
+  async function saveAll(){
+    if(busy)return;busy=true;
+    let files=[],done=0;
+    try{
+      await navigator.serviceWorker.ready;
+      if(!navigator.serviceWorker.controller)await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,4000)});
+      if(!navigator.serviceWorker.controller){busy=false;return}
+      files=(await(await fetch('precache.json',{cache:'no-cache'})).json()).files||[];
+      for(const f of files){
+        if(await caches.match(f)){done++;continue}
+        OFF.set('Saving for offline use\u2026 '+done+' of '+files.length+' files');
+        const r=await fetch(f);
+        if(!r.ok)throw new Error(f);
+        await r.arrayBuffer();
+        done++;
+      }
+      OFF.set('Offline copy saved on this device: the Bible, study notes and dictionaries work without wifi.');
+    }catch(e){
+      if(files.length)OFF.set('Offline copy not finished ('+done+' of '+files.length+' files saved). Open the app on wifi to finish.');
+    }
+    busy=false;
+  }
+  addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(saveAll).catch(()=>{});
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  });
+  addEventListener('online',saveAll);
+})();
 </script>
 </body>
 </html>
