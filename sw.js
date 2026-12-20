@@ -8,7 +8,9 @@
 const VERSION = 'v1';
 const CACHE = 'kjv-bible-' + VERSION;
 const CORE = ['./', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'precache.json',
-  'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+  'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
+  'home/', 'home/index.html', 'home/manifest.webmanifest',
+  'home/apple-touch-icon.png', 'home/icon-192.png', 'home/icon-512.png'];
 const SHELL = new Set(['', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'precache.json']);
 
 self.addEventListener('install', e => {

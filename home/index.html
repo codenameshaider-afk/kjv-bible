@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Home">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1d2b4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Home</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f5ef;--card:#ffffff;--ink:#1c2230;--mute:#566074;--line:#d9d4c7;--navy:#1d2b4a;--onnavy:#ffffff;--gold:#b8892b;--focus:#1d2b4a}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#eef0f5;--mute:#a9b1c3;--line:#2c3547;--navy:#e8c872;--onnavy:#10151f;--gold:#e8c872;--focus:#e8c872}}
+*{box-sizing:border-box}
+html{font-size:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.35}
+main{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:1.7rem;margin:6px 4px 14px}
+a,button,summary,textarea{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card{display:flex;align-items:center;gap:14px;min-height:66px;margin:10px 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none}
+.card:active{filter:brightness(.94)}
+.card .tx{flex:1;min-width:0}
+.card .t{display:block;font-weight:700;font-size:1.12rem}
+.card .d{display:block;color:var(--mute);font-size:.88rem;margin-top:2px}
+.card::after{content:"\203A";font-size:1.8rem;color:var(--mute);line-height:1}
+.card.big{min-height:92px;background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
+.card.big .t{font-size:1.45rem}
+.card.big .d{color:inherit;opacity:.85;font-size:.95rem}
+.card.big::after{color:inherit}
+details{margin:18px 0}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:14px 18px;border-radius:16px;background:var(--navy);color:var(--onnavy);font-weight:700;font-size:1.2rem;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\25BE";font-size:1.3rem;transition:transform .15s}
+details[open]>summary::after{transform:rotate(180deg)}
+.count{font-weight:400;font-size:.85rem;opacity:.85;margin-left:8px}
+.check{margin:10px 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.check ol{margin:6px 0 14px 1.3rem;padding:0}
+.check li{margin:6px 0}
+.check textarea{width:100%;min-height:110px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;resize:vertical}
+.check .go{display:block;width:100%;margin-top:10px;min-height:60px;border:0;border-radius:14px;background:var(--navy);color:var(--onnavy);font:inherit;font-weight:700;font-size:1.15rem}
+.check .go:disabled{opacity:.45}
+.check .hint{color:var(--mute);font-size:.85rem;margin:10px 2px 0}
+.sub{font-weight:700;margin:20px 4px 2px;color:var(--mute);font-size:.9rem;text-transform:uppercase;letter-spacing:.04em}
+noscript p{padding:16px;background:var(--card);border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Home</h1>
+<div id="root"></div>
+<noscript><p>This page needs JavaScript. Please turn it on in Settings > Safari.</p></noscript>
+</main>
+<script>
+/* ============================================================================
+   HOW TO CHANGE THIS PAGE
+   Every button on the page comes from the lists below.
+   To ADD a site: copy one line like   {t:'Name', d:'short description', u:'https://address'},
+   into the right list. To REMOVE one: delete its line. To REORDER: move the line.
+   Save (commit) the file on GitHub. The iPad picks it up the next time the home page
+   is opened with wifi (it appears the time after that). Sites that are not on the iPad's
+   approved list will still be blocked until they are approved on the iPad.
+   t = name, d = one short line under the name, u = address.
+   ============================================================================ */
+
+const BIBLE = [
+  {t:'My Bible', d:'The King James Bible, other versions, notes and dictionaries', u:'../kjv-bible.html'}
+];
+
+const STUDY = [
+  {t:'Bible Hub', d:'Verse-by-verse study, commentaries, Greek and Hebrew', u:'https://biblehub.com/'},
+  {t:'Blue Letter Bible', d:'Study tools, commentaries and Strong\u2019s numbers', u:'https://www.blueletterbible.org/'},
+  {t:'STEP Bible', d:'Study tools from Tyndale House, Cambridge', u:'https://www.stepbible.org/'},
+  {t:'Bible Gateway', d:'Read the Bible in many versions', u:'https://www.biblegateway.com/'}
+];
+
+const READ = [
+  {t:'Project Gutenberg', d:'Thousands of free classic books', u:'https://www.gutenberg.org/'}
+];
+
+/* Sites that check whether a story is true.
+   s = the site's own search address, where %s is replaced by what she typed (leave s out for no search button).
+   These search addresses are the usual WordPress kind and were not tested from here: if one does not
+   work, she simply lands on that site's front page. */
+const FACTCHECK = [
+  {t:'Vera Files', d:'Philippine fact-checkers', u:'https://verafiles.org/section/fact-check', s:'https://verafiles.org/?s=%s'},
+  {t:'Rappler', d:'Philippine news, with fact checks', u:'https://www.rappler.com/', s:'https://www.rappler.com/?s=%s'},
+  {t:'AFP Fact Check', d:'International fact-checkers', u:'https://factcheck.afp.com/'},
+  {t:'Snopes', d:'Long-running fact-checking site', u:'https://www.snopes.com/fact-check/', s:'https://www.snopes.com/?s=%s'}
+];
+
+/* News channels on YouTube (each opens the channel's Videos page). */
+const NEWS_PH = [
+  {t:'GMA Integrated News', d:'GMA Network news', u:'https://www.youtube.com/@gmanews/videos'},
+  {t:'ABS-CBN News', d:'Home of TV Patrol', u:'https://www.youtube.com/@abscbnnews/videos'},
+  {t:'Inquirer', d:'INQUIRER.net news and video', u:'https://www.youtube.com/@inquirerdotnet/videos'},
+  {t:'Philstar', d:'The Philippine STAR', u:'https://www.youtube.com/@PhilippineStar/videos'},
+  {t:'Manila Bulletin', d:'Newspaper and online news', u:'https://www.youtube.com/channel/UC5664f6TkaeHgwBly50DWZQ/videos'},
+  {t:'News5', d:'TV5 news channel', u:'https://www.youtube.com/channel/UCGEbMwiX774cseKvJqF9R2g/videos'},
+  {t:'Newswatch Plus', d:'News by former CNN Philippines journalists', u:'https://www.youtube.com/@NewsWatchPlusPH/videos'},
+  {t:'DZRH News', d:'Radio and TV news', u:'https://www.youtube.com/@DZRHTV/videos'},
+  {t:'Super Radyo dzBB', d:'Radio news from GMA', u:'https://www.youtube.com/@dzbb594/videos'},
+  {t:'DZMM TeleRadyo', d:'Radio and TV news', u:'https://www.youtube.com/channel/UCs_VNu-FQ0WcJnD4QkmIL5w/videos'},
+  {t:'Bombo Radyo Philippines', d:'Radio news network', u:'https://www.youtube.com/channel/UCVVw9u0pZ3nnWxx7WyE8YkQ/videos'}
+];
+
+const NEWS_BISAYA = [
+  {t:'GMA Regional TV', d:'Regional newscasts', u:'https://www.youtube.com/gmaregionaltv'},
+  {t:'SunStar Cebu', d:'Cebu news, with Bisaya webcasts', u:'https://www.youtube.com/@sunstarcebu/videos'},
+  {t:'ABS-CBN Regional', d:'TV Patrol regional newscasts, including Central Visayas', u:'https://www.youtube.com/channel/UCcZ5AeRXRRL8aJZ-2-2mmPg/videos'}
+];
+
+const NEWS_WORLD = [
+  {t:'BBC News', d:'UK public broadcaster', u:'https://www.youtube.com/c/BBCNews/videos'},
+  {t:'Reuters', d:'International news agency', u:'https://www.youtube.com/@Reuters/videos'},
+  {t:'Associated Press', d:'US-based news agency', u:'https://www.youtube.com/channel/UC52X5wxOL_s5yw0dQk7NtgA/videos'},
+  {t:'PBS NewsHour', d:'US public television news', u:'https://www.youtube.com/@PBSNewsHour/videos'},
+  {t:'CNA (Channel NewsAsia)', d:'Singapore, with an Asian view', u:'https://www.youtube.com/channelnewsasia/videos'},
+  {t:'DW News', d:'Germany\u2019s public broadcaster, in English', u:'https://www.youtube.com/@dwnews/videos'},
+  {t:'France 24 English', d:'French international news, in English', u:'https://www.youtube.com/@France24_en/videos'},
+  {t:'NHK World-Japan', d:'Japan\u2019s public broadcaster, calm and low-drama', u:'https://www.youtube.com/@NHKWORLDJAPAN/videos'},
+  {t:'Euronews', d:'European news, in English', u:'https://www.youtube.com/@euronews/videos'},
+  {t:'ABC News (Australia)', d:'Australia\u2019s public broadcaster', u:'https://www.youtube.com/@abcnewsaustralia/videos'},
+  {t:'Scripps News', d:'US news channel', u:'https://www.youtube.com/@scrippsnews/videos'},
+  {t:'Straight Arrow News', d:'US news channel', u:'https://www.youtube.com/@StraightArrowNews/videos'}
+];
+
+/* ---- Nothing below needs changing when you only add or remove sites. ---- */
+
+const root = document.getElementById('root');
+const el = (tag, attrs, kids) => {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(c => e.appendChild(c));
+  return e;
+};
+const card = (it, big) => {
+  const a = el('a', { 'class': 'card' + (big ? ' big' : ''), href: it.u }, [
+    el('span', { 'class': 'tx' }, [ el('span', { 'class': 't', text: it.t }), el('span', { 'class': 'd', text: it.d }) ])
+  ]);
+  if (/^https?:/.test(it.u)) a.setAttribute('rel', 'noopener');
+  return a;
+};
+const section = (title, items, open, before, showCount) => {
+  const d = el('details');
+  if (open) d.setAttribute('open', '');
+  const kids = [ el('span', { text: title }) ];
+  if (showCount) kids.push(el('span', { 'class': 'count', text: items.length + ' channels' }));
+  d.appendChild(el('summary', {}, kids));
+  if (before) d.appendChild(before);
+  items.forEach(it => d.appendChild(card(it)));
+  return d;
+};
+
+BIBLE.forEach(it => root.appendChild(card(it, true)));
+root.appendChild(section('Bible study', STUDY, true));
+root.appendChild(section('Read', READ, true));
+
+/* "Check before you share" box */
+const ta = el('textarea', { id: 'claim', rows: '4', 'aria-label': 'Headline or message to check', placeholder: 'Type or paste the headline or message here' });
+/* One search button per fact-checking site that has a search address. The words are searched
+   on that site itself, so no other website has to be approved on the iPad. */
+const searchBtns = FACTCHECK.filter(f => f.s).map(f => {
+  const b = el('button', { 'class': 'go', type: 'button', text: 'Search ' + f.t });
+  b.disabled = true;
+  b.addEventListener('click', () => {
+    const q = ta.value.trim().replace(/\s+/g, ' ').slice(0, 200);
+    if (q) location.href = f.s.replace('%s', encodeURIComponent(q));
+  });
+  return b;
+});
+ta.addEventListener('input', () => { searchBtns.forEach(b => { b.disabled = !ta.value.trim(); }); });
+const checkBox = el('div', { 'class': 'check' }, [
+  el('strong', { text: 'Before you share, ask:' }),
+  el('ol', {}, [
+    el('li', { text: 'Stop. Do not share it yet.' }),
+    el('li', { text: 'Who made this? A real news channel, or just a post?' }),
+    el('li', { text: 'Do the news channels below say the same thing?' }),
+    el('li', { text: 'Search it here. If the fact-checkers say it is false, do not share it.' })
+  ]),
+  ta,
+  ...searchBtns,
+  el('p', { 'class': 'hint', text: 'Use a few key words from the headline. If nothing comes up, that is not proof it is true.' })
+]);
+root.appendChild(section('Check before you share', FACTCHECK, true, checkBox));
+
+root.appendChild(section('News from the Philippines', NEWS_PH, false, null, true));
+root.appendChild(section('News in Bisaya', NEWS_BISAYA, false, null, true));
+root.appendChild(section('News from around the world', NEWS_WORLD, false, null, true));
+
+/* Offline copy: uses the same service worker as the Bible app. Never runs inside the Android app. */
+if ('serviceWorker' in navigator && !window.Capacitor && /^https?:$/.test(location.protocol)) {
+  addEventListener('load', () => { navigator.serviceWorker.register('../sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
