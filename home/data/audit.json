@@ -1,0 +1,494 @@
+{
+ "generated": "2026-12-21T21:33:48Z",
+ "summary": {
+  "pool_channels": 48,
+  "problems": [
+   "The Ed Sullivan Show",
+   "TED-Ed"
+  ],
+  "news_ok": [
+   "Inquirer.net",
+   "Philstar.com",
+   "Rappler",
+   "CNA",
+   "ABC Australia",
+   "Associated Press"
+  ],
+  "news_failed": {
+   "ABS-CBN News": "https://www.abs-cbn.com/feed: HTTPError: HTTP Error 403: Forbidden",
+   "NHK World-Japan": "https://www3.nhk.or.jp/nhkworld/data/en/news/all.json: no usable items (0 in feed)"
+  }
+ },
+ "channels": [
+  {
+   "name": "Guideposts",
+   "ref": "UCC6h-JLXhhCwsYYtFMZyyIQ",
+   "id": "UCC6h-JLXhhCwsYYtFMZyyIQ",
+   "channel_title": "Guideposts",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Inside Amy Clipston's New Amish Romance A Heart to Cherish"
+  },
+  {
+   "name": "I Am Second",
+   "ref": "https://www.youtube.com/@IAm2nd/videos",
+   "id": "UC9dK4qKU8-5xiqFoI9BGVmQ",
+   "channel_title": "I Am Second",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Stories We're Still Not Over | Live Second Journey With I Am Second"
+  },
+  {
+   "name": "Our Daily Bread Ministries",
+   "ref": "https://www.youtube.com/ourdailybread/videos",
+   "id": "UCmoPSaYFVw7IuQJPc1KCQvw",
+   "channel_title": "Our Daily Bread Ministries",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Give God Your Heart"
+  },
+  {
+   "name": "Joni and Friends",
+   "ref": "https://www.youtube.com/channel/UC5Ahuz2TiEpQ0y-DgaVHhcA/videos",
+   "id": "UC5Ahuz2TiEpQ0y-DgaVHhcA",
+   "channel_title": "Joni and Friends",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Christmas Is Still a Promise | Diamonds in the Dust with Joni Eareckson Tada"
+  },
+  {
+   "name": "In Touch Ministries",
+   "ref": "https://www.youtube.com/@InTouchMinistries/videos",
+   "id": "UCXL6kvDyoQpvtaeafC4pLyg",
+   "channel_title": "In Touch Ministries",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Why Is Jesus Called “the Light of the World”? - Side Notes"
+  },
+  {
+   "name": "Max Lucado",
+   "ref": "https://www.youtube.com/@MaxLucadoOfficial/videos",
+   "id": "UCx1grd3Rahj051toyyasSQg",
+   "channel_title": "Max Lucado",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "What I Love About Christmas"
+  },
+  {
+   "name": "The Chosen",
+   "ref": "https://www.youtube.com/@TheChosenSeries/videos",
+   "id": "UCBXOFnNTULFaAnj24PAeblg",
+   "channel_title": "The Chosen",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "We Need to Talk About Season 6"
+  },
+  {
+   "name": "FEBC Philippines",
+   "ref": "https://www.youtube.com/@FEBC_PH/videos",
+   "id": "UCyOXYIgufPLohkpf2y4uYXA",
+   "channel_title": "FEBC Philippines",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "The FEBC Report | What the Marble Could Not Keep (Christmas & New Year Message)"
+  },
+  {
+   "name": "CBN Asia",
+   "ref": "https://www.youtube.com/CBNAsia/videos",
+   "id": "UCdNOvV39P0nKauDRmzBFBTQ",
+   "channel_title": "CBN Asia",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Panalangin ng Isang Matanda | CBN Asia: Tanglaw Devotional | December 21, 2026"
+  },
+  {
+   "name": "GMA Public Affairs",
+   "ref": "UCj5RwDivLksanrNvkW0FB4w",
+   "id": "UCj5RwDivLksanrNvkW0FB4w",
+   "channel_title": "GMA Public Affairs",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Pagsasangla ng sanggol at operasyon sa ‘kuliglig’ sa Maynila (Full Episode) | Reporter’s Notebook"
+  },
+  {
+   "name": "America's Got Talent",
+   "ref": "https://www.youtube.com/@AGT/videos",
+   "id": "UCT2X19JJaJGUN7mrYuImANQ",
+   "channel_title": "America's Got Talent",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Magic Auditions That Left The Judges SPEECHLESS! | AGT 2026"
+  },
+  {
+   "name": "Got Talent Global",
+   "ref": "https://www.youtube.com/@gottalentglobal/videos",
+   "id": "UCe_Fx4EZAgKjDz0aQ_Y7hSA",
+   "channel_title": "Got Talent Global",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Don't Slip! 😬 UNBELIEVABLE Auditions on America's Got Talent!"
+  },
+  {
+   "name": "Britain's Got Talent",
+   "ref": "https://www.youtube.com/@BGT/videos",
+   "id": "UCUtZaxDF3hD5VK4xRYFBePQ",
+   "channel_title": "Britain's Got Talent",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "The moment we first met Hawkstone Farmers Choir! | Unforgettable Audition | Britain's Got Talent"
+  },
+  {
+   "name": "The Voice Global",
+   "ref": "https://www.youtube.com/@TheVoiceGlobal/videos",
+   "id": "UCJYtYkiGldqX6Ne938j-k2g",
+   "channel_title": "The Voice Global",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "This Scientist Traded His Lab Coat for an Afro-R&B Audition That Hit Deep | The Voice Journey #31 4K"
+  },
+  {
+   "name": "X Factor Global",
+   "ref": "https://www.youtube.com/channel/UC6my_lD3kBECBifeq0n2mdg/videos",
+   "id": "UC6my_lD3kBECBifeq0n2mdg",
+   "channel_title": "X Factor Global",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "X Factor Contestants That Went On To STARDOM! | X Factor UK"
+  },
+  {
+   "name": "Pilipinas Got Talent",
+   "ref": "https://www.youtube.com/channel/UC6YuttrRJ_LZNddA_DJ_VSQ/videos",
+   "id": "UC6YuttrRJ_LZNddA_DJ_VSQ",
+   "channel_title": "Pilipinas Got Talent",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Congratulations, Cardong Trumpo! | Pilipinas Got Talent Season 7 Grand Winner 🇵🇭"
+  },
+  {
+   "name": "Family Feud Philippines",
+   "ref": "https://www.youtube.com/channel/UCKNLamB6VLwjjyHWQpQC2Gw/videos",
+   "id": "UCKNLamB6VLwjjyHWQpQC2Gw",
+   "channel_title": "Family Feud Philippines",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Family Feud: Fam Huddle with Team Ali and Team Lucia | Online Exclusive"
+  },
+  {
+   "name": "The Ed Sullivan Show",
+   "ref": "https://www.youtube.com/@TheEdSullivanShow/videos",
+   "error": "resolve: RuntimeError: response too large"
+  },
+  {
+   "name": "André Rieu",
+   "ref": "https://www.youtube.com/channel/UCAaX9NjMCos_Qwz3n41eUgg/videos",
+   "id": "UCAaX9NjMCos_Qwz3n41eUgg",
+   "channel_title": "André Rieu",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "André Rieu's Christmas Concerts 2026 in Maastricht | Official Highlights"
+  },
+  {
+   "name": "Mr Bean",
+   "ref": "https://www.youtube.com/@MrBean/videos",
+   "id": "UCkAGrHCLFmlK3H2kd6isipg",
+   "channel_title": "Mr Bean",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Minding Foxy the Dog for an Hour | Mr Bean"
+  },
+  {
+   "name": "America's Funniest Home Videos",
+   "ref": "https://www.youtube.com/@afv/videos",
+   "id": "UC_zEzzq54Rm0iy7lmmZbCIg",
+   "channel_title": "America's Funniest Home Videos",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "TRY NOT TO LAUGH AT CHRISTMAS FAILS 🎅 Funniest Christmas Moments Caught on Camera"
+  },
+  {
+   "name": "National Geographic",
+   "ref": "https://www.youtube.com/channel/UCpVm7bg6pXKo1Pr6k5kxG9A/videos",
+   "id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+   "channel_title": "National Geographic",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "The Forgotten WWII Wreck That May Hold the Amber Room | Full Documentary"
+  },
+  {
+   "name": "NASA",
+   "ref": "https://www.youtube.com/@NASA/videos",
+   "id": "UCLA_DiR1FfKNvjuUpBHmylQ",
+   "channel_title": "NASA",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "NASA's Mission Control of the Future"
+  },
+  {
+   "name": "PBS NOVA",
+   "ref": "https://www.youtube.com/channel/UCjHz5SVHeMT0AViCYZvsGDA/videos",
+   "id": "UCjHz5SVHeMT0AViCYZvsGDA",
+   "channel_title": "NOVA PBS Official",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Dark Matter: Solved? | Particles of Thought | David Kaiser"
+  },
+  {
+   "name": "SciShow",
+   "ref": "https://www.youtube.com/@SciShow/videos",
+   "id": "UCZYTClx2T1of7BRZ86-8fow",
+   "channel_title": "SciShow",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "How the Chloroform Serial Killer Changed Forensics"
+  },
+  {
+   "name": "Journey to the Microcosmos",
+   "ref": "https://www.youtube.com/channel/UCBbnbBWJtwsf0jLGUwX5Q3g/videos",
+   "id": "UCBbnbBWJtwsf0jLGUwX5Q3g",
+   "channel_title": "Journey to the Microcosmos",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "The Future of Microscopy (and end of our Journey)"
+  },
+  {
+   "name": "Mayo Clinic",
+   "ref": "https://www.youtube.com/mayoclinic/videos",
+   "id": "UC8fQzKHIhSoZeSq3bwQx4mw",
+   "channel_title": "Mayo Clinic",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Redefining HFpEF Through Exercise Hemodynamics"
+  },
+  {
+   "name": "Cleveland Clinic",
+   "ref": "https://www.youtube.com/channel/UCxyiSz4m161Z6frOsFxJpgw/videos",
+   "id": "UCxyiSz4m161Z6frOsFxJpgw",
+   "channel_title": "Cleveland Clinic",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Do Your Eyes Grow as You Age?"
+  },
+  {
+   "name": "Johns Hopkins Medicine",
+   "ref": "https://www.youtube.com/channel/UCATNzbTbfeoMhNonZGZmrhA/videos",
+   "id": "UCATNzbTbfeoMhNonZGZmrhA",
+   "channel_title": "Johns Hopkins Medicine",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "From Cohort Data to Cognitive Insight"
+  },
+  {
+   "name": "Mass General Brigham",
+   "ref": "https://www.youtube.com/MassGeneralBrigham/videos",
+   "id": "UCYrLjATd88gPwIKntCoR0WQ",
+   "channel_title": "Mass General Brigham",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "A new approach to inpatient cancer care at Mass General Brigham"
+  },
+  {
+   "name": "Osmosis",
+   "ref": "https://www.youtube.com/channel/UCNI0qOojpkhsUtaQ4_2NUhQ/videos",
+   "id": "UCNI0qOojpkhsUtaQ4_2NUhQ",
+   "channel_title": "Osmosis from Elsevier",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Primary Sclerosing Cholangitis (PSC): Causes, Symptoms, Diagnosis & Treatment"
+  },
+  {
+   "name": "Department of Health (Philippines)",
+   "ref": "https://www.youtube.com/channel/UChZQaAATaHjT_wG-kac3qfA/videos",
+   "id": "UChZQaAATaHjT_wG-kac3qfA",
+   "channel_title": "Department of Health (Philippines)",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Ang totoong pamana ay ang kalusugan at kaligtasang ipinapasa. ✨🎄"
+  },
+  {
+   "name": "Senior Planet from AARP",
+   "ref": "https://www.youtube.com/channel/UC1fH87GZAPaP-tLl_H1hNGw/videos",
+   "id": "UC1fH87GZAPaP-tLl_H1hNGw",
+   "channel_title": "Senior Planet from AARP",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Aging Rewired Season 3 Miniseries: Rural Healthcare and Technology (Part 1)"
+  },
+  {
+   "name": "GCFLearnFree",
+   "ref": "https://www.youtube.com/channel/UCeYUHG6o0YguM-g23htdsSw/videos",
+   "id": "UCeYUHG6o0YguM-g23htdsSw",
+   "channel_title": "LearnFree",
+   "main_feed_videos": 15,
+   "name_looks_right": false,
+   "uploads_feed_videos": 15,
+   "newest": "Layout and Composition in Graphic Design | Beginner Tutorial 2027"
+  },
+  {
+   "name": "Zollotech",
+   "ref": "https://www.youtube.com/channel/UCiQMYozSSTkJ2twtZM1bG9w/videos",
+   "id": "UCiQMYozSSTkJ2twtZM1bG9w",
+   "channel_title": "zollotech",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "iOS 27.3.1 is Out! - What's New?"
+  },
+  {
+   "name": "Bangko Sentral ng Pilipinas",
+   "ref": "https://www.youtube.com/channel/UC8dc7YWwGCUdokS8D4IbZ7g/videos",
+   "id": "UC8dc7YWwGCUdokS8D4IbZ7g",
+   "channel_title": "Bangko Sentral",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Monetary Policy Stance: 17 December 2026"
+  },
+  {
+   "name": "TED-Ed",
+   "ref": "https://www.youtube.com/teded/videos",
+   "error": "resolve: RuntimeError: response too large"
+  },
+  {
+   "name": "Crash Course",
+   "ref": "https://www.youtube.com/@crashcourse/videos",
+   "id": "UCX6b17PVsYBQ0ip5gyeme-Q",
+   "channel_title": "CrashCourse",
+   "main_feed_videos": 15,
+   "name_looks_right": false,
+   "uploads_feed_videos": 15,
+   "newest": "Who is in the Bureaucracy?: Crash Course US Government #11"
+  },
+  {
+   "name": "Khan Academy",
+   "ref": "https://www.youtube.com/khanacademy/videos",
+   "id": "UC4a-Gbdw7vOaccHmFo40b9g",
+   "channel_title": "Khan Academy",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "The Big Bang theory (part 2) | Earth and space science | Khan Academy"
+  },
+  {
+   "name": "CGP Grey",
+   "ref": "https://www.youtube.com/channel/UC2C_jShtL725hvbm1arSV9w/videos",
+   "id": "UC2C_jShtL725hvbm1arSV9w",
+   "channel_title": "CGP Grey",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "The Whisky War"
+  },
+  {
+   "name": "MinuteEarth",
+   "ref": "https://www.youtube.com/channel/UCeiYXex_fwgYDonaTcSIk6w/videos",
+   "id": "UCeiYXex_fwgYDonaTcSIk6w",
+   "channel_title": "MinuteEarth",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Molting Is Horrifying"
+  },
+  {
+   "name": "Vsauce",
+   "ref": "https://www.youtube.com/channel/UCF6RaT3d0ZLg-vDw9z0I-fg/videos",
+   "id": "UCF6RaT3d0ZLg-vDw9z0I-fg",
+   "channel_title": "Vsauce Vsauce",
+   "main_feed_videos": 1,
+   "name_looks_right": true,
+   "uploads_feed_videos": 1,
+   "newest": "American rule"
+  },
+  {
+   "name": "BibleProject",
+   "ref": "https://www.youtube.com/channel/UCVfwlh9XpX2Y_tQfjeln9QA/videos",
+   "id": "UCVfwlh9XpX2Y_tQfjeln9QA",
+   "channel_title": "BibleProject",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Advent Visual Podcast: Love"
+  },
+  {
+   "name": "Knowledge Channel",
+   "ref": "UCOwoKpTiNkpEgV7ziPbDOBg",
+   "id": "UCOwoKpTiNkpEgV7ziPbDOBg",
+   "channel_title": "Knowledge Channel",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Mga Mahahalagang Katangian at Kasanayan ng Isang Magsasaka Bilang Negosyante | Season 4 | AgriKids"
+  },
+  {
+   "name": "DepEd TV",
+   "ref": "https://www.youtube.com/c/DepEdTV/videos",
+   "id": "UCwQhhYZDmqyNj9hjJ-xH0rw",
+   "channel_title": "DepEd TV",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "AKEANON KINDER EP10: Pagkilos ng Iba’t ibang kakayahan Gaya ng Pag-awit, Pag-sayaw, at Iba pa"
+  },
+  {
+   "name": "COMELEC",
+   "ref": "https://www.youtube.com/@COMELEC/videos",
+   "id": "UCsnFIXG_qucViXYhd-xVF5w",
+   "channel_title": "COMELEC",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "DAY 1 | Breaking the Silence: From Personal Experiences to Institutional Accountability"
+  },
+  {
+   "name": "National Historical Commission (NHCP)",
+   "ref": "https://www.youtube.com/c/NHCPOfficial",
+   "id": "UCzGTLlZ7wz0HqDY31KWElNQ",
+   "channel_title": "National Historical Commission of the Philippines",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "National Historical Commission of the Philippines (NHCP) | Institutional Audiovisual Presentation"
+  },
+  {
+   "name": "TBA Studios",
+   "ref": "https://www.youtube.com/@TBAStudios/videos",
+   "id": "UChh0rmwGvToBd3owvN2vRMg",
+   "channel_title": "TBA Studios",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "I'm Drunk, I Love You: Script Reading with Maki, Justin De Dios, Yani Villarosa, & Benedix Ramos"
+  }
+ ]
+}
