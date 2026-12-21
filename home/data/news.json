@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-21T21:35:25Z",
+ "updated": "2026-12-21T21:37:22Z",
  "items": [
+  {
+   "title": "Tributes pour in for National Book Store founder ‘Nanay Coring’",
+   "link": "https://newsinfo.inquirer.net/2361379/tributes-pour-in-for-national-book-store-founder-nanay-coring",
+   "source": "Inquirer.net",
+   "published": "2026-12-22T05:37:01Z"
+  },
+  {
+   "title": "DOJ: Sara Duterte grave threats arraignment set for January",
+   "link": "https://newsinfo.inquirer.net/2361384/doj-sara-duterte-grave-threats-arraignment-set-for-january",
+   "source": "Inquirer.net",
+   "published": "2026-12-22T05:35:06Z"
+  },
   {
    "title": "PNP readies ‘well-founded’ case over Basti Roque’s death",
    "link": "https://newsinfo.inquirer.net/2361375/pnp-readies-well-founded-case-over-basti-roques-death",
@@ -24,18 +36,6 @@
    "link": "https://newsinfo.inquirer.net/2361380/new-rollbacks-set-ahead-of-christmas",
    "source": "Inquirer.net",
    "published": "2026-12-22T05:27:05Z"
-  },
-  {
-   "title": "Police still on alert despite CPP ceasefire",
-   "link": "https://newsinfo.inquirer.net/2361385/police-still-on-alert-despite-cpp-ceasefire",
-   "source": "Inquirer.net",
-   "published": "2026-12-22T05:25:06Z"
-  },
-  {
-   "title": "ASF outbreak triggers village lockdowns in Cagayan, Cotabato",
-   "link": "https://newsinfo.inquirer.net/2361367/asf-outbreak-triggers-village-lockdowns-in-cagayan-cotabato",
-   "source": "Inquirer.net",
-   "published": "2026-12-22T05:19:04Z"
   },
   {
    "title": "Wimbledon expansion plans move forward after court challenge",
@@ -128,7 +128,7 @@
    "published": "2026-12-21T17:16:49Z"
   },
   {
-   "title": "Heavy Pacific Northwest snow snarls Christmas travel, knocks out power for hundreds of thousands",
+   "title": "Heavy Pacific Northwest snow snarls Christmas travel and knocks out power for hundreds of thousands",
    "link": "https://apnews.com/article/weather-snow-rain-christmas-travel-seattle-885be61e6c0e074468f9e9383ce9c439?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories",
    "source": "Associated Press",
    "published": "2026-12-21T17:12:12Z"
@@ -238,11 +238,6 @@
    "ok": true,
    "count": 6,
    "feed": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml"
-  },
-  "NHK World-Japan": {
-   "ok": false,
-   "error": "https://www3.nhk.or.jp/nhkworld/data/en/news/all.json: no usable items (0 in feed; starts with '{\\n  \"data\": []\\n}\\n')",
-   "kept_old": 0
   },
   "ABC Australia": {
    "ok": true,

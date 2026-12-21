@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T21:35:25Z",
+ "generated": "2026-12-21T21:37:22Z",
  "summary": {
   "pool_channels": 48,
   "problems": [],
@@ -11,9 +11,7 @@
    "ABC Australia",
    "Associated Press"
   ],
-  "news_failed": {
-   "NHK World-Japan": "https://www3.nhk.or.jp/nhkworld/data/en/news/all.json: no usable items (0 in feed; starts with '{\\n  \"data\": []\\n}\\n')"
-  }
+  "news_failed": {}
  },
  "channels": [
   {
