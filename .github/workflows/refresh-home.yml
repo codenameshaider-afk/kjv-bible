@@ -1,0 +1,45 @@
+name: Refresh home page data
+
+# Keeps the home page's news headlines and daily featured video up to date.
+# Runs every hour, and also when you press "Run workflow" in the Actions tab, or when
+# the list of sites (home/links.js) or the script itself changes. Manual and push runs
+# also write home/data/audit.json, a check of every feed.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/refresh_home.py'
+      - 'home/links.js'
+      - '.github/workflows/refresh-home.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-home
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh the data files
+        run: python3 tools/refresh_home.py ${{ github.event_name != 'schedule' && '--audit' || '' }}
+
+      - name: Save any changes
+        run: |
+          git config user.name "home-page-bot"
+          git config user.email "home-page-bot@users.noreply.github.com"
+          git add home/data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Update home page data"
+            git pull --rebase
+            git push
+          fi

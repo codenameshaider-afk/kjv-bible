@@ -5,194 +5,609 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="Home">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#1d2b4a">
+<meta name="theme-color" content="#123f3c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Home</title>
 <style>
-:root{color-scheme:light dark;--bg:#f7f5ef;--card:#ffffff;--ink:#1c2230;--mute:#566074;--line:#d9d4c7;--navy:#1d2b4a;--onnavy:#ffffff;--gold:#b8892b;--focus:#1d2b4a}
-@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#eef0f5;--mute:#a9b1c3;--line:#2c3547;--navy:#e8c872;--onnavy:#10151f;--gold:#e8c872;--focus:#e8c872}}
+:root{
+  color-scheme:light dark;
+  --paper:#f3f6f5;--card:#ffffff;--ink:#17262e;--mute:#4a5d66;--line:#c6d3d3;
+  --link:#0e5753;--panel:#123f3c;--on-panel:#f3f6f5;--gold:#e9b949;--on-gold:#1a2b2a;
+  --red:#a3302a;--red-bg:#fbe9e7;--amber:#7a4e00;--amber-bg:#fbefd0;--green:#276339;--green-bg:#e3f1e6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+  --paper:#0f1a1d;--card:#17262a;--ink:#eaf1f0;--mute:#a3b6b6;--line:#2c4247;
+  --link:#7fd0c8;--panel:#1b4a46;
+  --red:#ff9c92;--red-bg:#3a1c1a;--amber:#f0c36a;--amber-bg:#352a10;--green:#8fd6a0;--green-bg:#17301f;
+}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{font-size:20px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.35}
-main{max-width:780px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:1.7rem;margin:6px 4px 14px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.4}
+main{max-width:980px;margin:0 auto;padding:18px 18px 56px}
+h2{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1.2;margin:0 0 12px}
+p{margin:0}
 a,button,summary,textarea{-webkit-tap-highlight-color:transparent}
-a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.card{display:flex;align-items:center;gap:14px;min-height:66px;margin:10px 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none}
-.card:active{filter:brightness(.94)}
-.card .tx{flex:1;min-width:0}
-.card .t{display:block;font-weight:700;font-size:1.12rem}
-.card .d{display:block;color:var(--mute);font-size:.88rem;margin-top:2px}
-.card::after{content:"\203A";font-size:1.8rem;color:var(--mute);line-height:1}
-.card.big{min-height:92px;background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
-.card.big .t{font-size:1.45rem}
-.card.big .d{color:inherit;opacity:.85;font-size:.95rem}
-.card.big::after{color:inherit}
-details{margin:18px 0}
-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:14px 18px;border-radius:16px;background:var(--navy);color:var(--onnavy);font-weight:700;font-size:1.2rem;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"\25BE";font-size:1.3rem;transition:transform .15s}
-details[open]>summary::after{transform:rotate(180deg)}
-.count{font-weight:400;font-size:.85rem;opacity:.85;margin-left:8px}
-.check{margin:10px 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.check ol{margin:6px 0 14px 1.3rem;padding:0}
-.check li{margin:6px 0}
-.check textarea{width:100%;min-height:110px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;resize:vertical}
-.check .go{display:block;width:100%;margin-top:10px;min-height:60px;border:0;border-radius:14px;background:var(--navy);color:var(--onnavy);font:inherit;font-weight:700;font-size:1.15rem}
-.check .go:disabled{opacity:.45}
-.check .hint{color:var(--mute);font-size:.85rem;margin:10px 2px 0}
-.sub{font-weight:700;margin:20px 4px 2px;color:var(--mute);font-size:.9rem;text-transform:uppercase;letter-spacing:.04em}
+a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.quiet{color:var(--mute)}
+
+.today{font-family:var(--serif);font-size:1.2rem;color:var(--mute);margin:2px 2px 14px}
+
+/* top row: featured video (left), games (right) */
+.top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.player{position:relative;width:100%;padding-top:56.25%;background:var(--panel);border-radius:10px;overflow:hidden}
+.player>.pbtn,.player>iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+.pbtn{display:block;padding:0;margin:0;background:transparent;color:var(--on-panel);cursor:pointer}
+.pbtn img{display:block;width:100%;height:100%;object-fit:cover}
+.pplay{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.pplay::after{content:"";position:absolute;left:34px;top:24px;border-left:32px solid var(--on-gold);border-top:20px solid transparent;border-bottom:20px solid transparent}
+.pfall{display:none;position:absolute;left:0;top:0;right:0;bottom:0;padding:18px 18px 18px;font-family:var(--serif);font-weight:700;font-size:1.2rem;text-align:left}
+.nothumb .pfall{display:block}
+.vtitle{font-family:var(--serif);font-weight:700;font-size:1.2rem;line-height:1.25;margin:12px 0 2px}
+.vmeta{color:var(--mute);margin:0}
+.watch{display:inline-block;margin:4px 0 10px;padding:10px 0;color:var(--link);font-weight:600}
+.linkbtn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;margin-top:6px;padding:0 20px;border:3px solid var(--link);border-radius:12px;background:transparent;color:var(--link);font:inherit;font-weight:700;font-size:1.15rem;text-align:left;cursor:pointer}
+.linkbtn::after{content:"\203A";font-size:1.9rem;line-height:1}
+.games{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:100%;height:100%;min-height:210px;padding:22px 16px;border:3px solid var(--link);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.games svg{width:112px;height:112px;margin-bottom:6px}
+.gt{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1.1}
+.gd{color:var(--mute);font-size:1rem}
+.games:active,.linkbtn:active{filter:brightness(.92)}
+
+/* fact-check */
+.fc{margin:30px 0;padding:24px 24px 26px;background:var(--panel);color:var(--on-panel);border-radius:16px}
+.fc h2{font-size:1.75rem;margin-bottom:14px;color:var(--on-panel)}
+.fcgrid{display:grid;grid-template-columns:1fr;gap:20px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;margin:0 0 12px;font-size:1.05rem}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-weight:700;text-align:center;line-height:34px}
+.fc textarea{display:block;width:100%;min-height:122px;padding:14px 16px;font:inherit;color:var(--ink);background:var(--card);border:3px solid transparent;border-radius:12px;resize:vertical}
+.fc textarea:focus{border-color:var(--gold);outline:none}
+.go{display:block;width:100%;min-height:66px;margin-top:12px;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font:inherit;font-weight:700;font-size:1.35rem;cursor:pointer}
+.go:disabled{background:rgba(255,255,255,.16);color:rgba(243,246,245,.72);cursor:default}
+.hint{margin:12px 2px 0;font-size:.9rem;opacity:.92}
+
+/* news */
+.nrow{display:block;padding:14px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.nt{display:block;font-size:1.12rem;font-weight:600;line-height:1.3}
+.nm{display:block;margin-top:4px;color:var(--mute);font-size:.9rem}
+.nm b{color:var(--ink);margin-right:12px}
+.nrow:active .nt{color:var(--link)}
+.nfoot{margin:6px 2px 14px;padding-top:10px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+
+/* pop-ups */
+.overlay{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ovbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--paper);border-bottom:2px solid var(--line)}
+.ovbar h2{margin:0;font-size:1.55rem}
+.close{flex:none;min-height:58px;min-width:116px;padding:0 22px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:1.15rem;cursor:pointer}
+.ovbody{max-width:780px;margin:0 auto;padding:14px 18px 90px}
+.note{margin:2px 2px 14px;color:var(--mute);font-size:.95rem}
+.lrow{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lrow .tx{flex:1;min-width:0}
+.lrow .lt{display:block;font-weight:700;font-size:1.12rem}
+.lrow .ld{display:block;margin-top:2px;color:var(--mute);font-size:.9rem;line-height:1.3}
+.lrow::after{content:"\203A";flex:none;font-size:1.9rem;line-height:1;color:var(--mute)}
+.lrow:active{background:var(--card)}
+.lrow.box{margin:10px 0;padding:14px 18px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+details.topic{margin:0 0 10px}
+details.topic>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-family:var(--serif);font-weight:700;font-size:1.25rem;cursor:pointer}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic>summary .tt{flex:1}
+details.topic>summary .count{font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--mute)}
+details.topic>summary::after{content:"\25BE";font-size:1.3rem;color:var(--mute)}
+details.topic[open]>summary{border-color:var(--link)}
+details.topic[open]>summary::after{transform:rotate(180deg)}
+.rows{padding:4px 4px 8px}
+
+/* fact-check results */
+.said{margin:2px 0 16px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-family:var(--serif);font-size:1.05rem}
+.sum{margin:0 0 18px;padding:18px;border:3px solid var(--line);border-radius:14px;background:var(--card)}
+.sum.bad{border-color:var(--red);background:var(--red-bg)}
+.sum.mix{border-color:var(--amber);background:var(--amber-bg)}
+.sum.ok{border-color:var(--green);background:var(--green-bg)}
+.sum h3{font-family:var(--serif);font-size:1.45rem;line-height:1.25;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-block;padding:5px 12px;border:2px solid currentColor;border-radius:999px;font-weight:700;font-size:.95rem;background:var(--card)}
+.chip.bad,.rating.bad{color:var(--red)}
+.chip.mix,.rating.mix{color:var(--amber)}
+.chip.ok,.rating.ok{color:var(--green)}
+.chip.other,.rating.other{color:var(--mute)}
+.rev{padding:16px 0;border-top:1px solid var(--line)}
+.rating{display:inline-block;font-weight:700;font-size:1.05rem}
+.claim{margin:8px 0 4px;font-family:var(--serif);font-size:1.1rem;line-height:1.35}
+.who{color:var(--mute);font-size:.9rem;margin-bottom:10px}
+.who span{margin-right:12px}
+.rbtn{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px solid var(--link);border-radius:12px;color:var(--link);font-weight:700;text-decoration:none}
+.small{margin-top:16px;color:var(--mute);font-size:.88rem}
+
+@media(max-width:620px){
+  html{font-size:19px}
+  .top{grid-template-columns:1fr}
+  .games{min-height:0;flex-direction:row;align-items:center;gap:16px}
+  .games svg{margin:0;flex:none}
+}
+@media(min-width:860px){
+  .fcgrid{grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+}
 noscript p{padding:16px;background:var(--card);border-radius:12px}
 </style>
 </head>
 <body>
-<main>
-<h1>Home</h1>
-<div id="root"></div>
-<noscript><p>This page needs JavaScript. Please turn it on in Settings > Safari.</p></noscript>
+<main id="main">
+  <p class="today" id="today"></p>
+
+  <div class="top">
+    <section aria-labelledby="hFeature">
+      <h2 id="hFeature">Today&rsquo;s video</h2>
+      <div id="featureBody"><p class="quiet">Loading today&rsquo;s video&hellip;</p></div>
+      <button class="linkbtn" id="btnVideos" type="button">All Videos</button>
+    </section>
+    <section aria-label="Games">
+      <button class="games" id="btnGames" type="button">
+        <svg viewBox="0 0 76 76" aria-hidden="true" focusable="false">
+          <rect x="4" y="4" width="32" height="32" rx="7" fill="var(--link)"/>
+          <rect x="40" y="4" width="32" height="32" rx="7" fill="var(--gold)"/>
+          <rect x="4" y="40" width="32" height="32" rx="7" fill="var(--gold)"/>
+          <rect x="40" y="40" width="32" height="32" rx="7" fill="none" stroke="var(--link)" stroke-width="4" stroke-dasharray="7 6"/>
+        </svg>
+        <span><span class="gt">Games</span><br><span class="gd">Puzzles and word games</span></span>
+      </button>
+    </section>
+  </div>
+
+  <section class="fc" aria-labelledby="hFc">
+    <h2 id="hFc">Check before you share</h2>
+    <div class="fcgrid">
+      <ol class="steps">
+        <li>Stop. Do not share it yet.</li>
+        <li>Who made this? A real news site, or just a post?</li>
+        <li>Do the news sites below say the same thing?</li>
+        <li>Press Fact-Check. If the fact-checkers say it is false, do not share it.</li>
+      </ol>
+      <div>
+        <textarea id="claim" rows="4" aria-label="Headline or message to check" placeholder="Type or paste the headline or message here"></textarea>
+        <button class="go" id="btnCheck" type="button" disabled>Fact-Check</button>
+        <p class="hint">Use a few key words from the headline. If nothing comes up, that is not proof it is true.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hNews">
+    <h2 id="hNews">News</h2>
+    <div id="newsBody"><p class="quiet">Loading the news&hellip;</p></div>
+    <button class="linkbtn" id="btnNews" type="button">All News</button>
+  </section>
+  <noscript><p>This page needs JavaScript. Please turn it on in Settings &gt; Safari.</p></noscript>
 </main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+  <div class="ovbar"><h2 id="ovTitle"></h2><button class="close" id="ovClose" type="button">Close</button></div>
+  <div class="ovbody" id="ovBody"></div>
+</div>
+
+<script src="links.js"></script>
 <script>
-/* ============================================================================
-   HOW TO CHANGE THIS PAGE
-   Every button on the page comes from the lists below.
-   To ADD a site: copy one line like   {t:'Name', d:'short description', u:'https://address'},
-   into the right list. To REMOVE one: delete its line. To REORDER: move the line.
-   Save (commit) the file on GitHub. The iPad picks it up the next time the home page
-   is opened with wifi (it appears the time after that). Sites that are not on the iPad's
-   approved list will still be blocked until they are approved on the iPad.
-   t = name, d = one short line under the name, u = address.
-   ============================================================================ */
+(function () {
+'use strict';
 
-const BIBLE = [
-  {t:'My Bible', d:'The King James Bible, other versions, notes and dictionaries', u:'../kjv-bible.html'}
-];
+/* FACT-CHECK SEARCH KEY. Paste the Google API key (Fact Check Tools API) between the quotes.
+   A key in a web page is visible to anyone, so in Google Cloud limit it to (1) the Fact Check
+   Tools API only and (2) this site's address: https://codenameshaider-afk.github.io/* .
+   While it is empty, the Fact-Check button shows a list of fact-checking sites instead. */
+var FACTCHECK_API_KEY = '';
 
-const STUDY = [
-  {t:'Bible Hub', d:'Verse-by-verse study, commentaries, Greek and Hebrew', u:'https://biblehub.com/'},
-  {t:'Blue Letter Bible', d:'Study tools, commentaries and Strong\u2019s numbers', u:'https://www.blueletterbible.org/'},
-  {t:'STEP Bible', d:'Study tools from Tyndale House, Cambridge', u:'https://www.stepbible.org/'},
-  {t:'Bible Gateway', d:'Read the Bible in many versions', u:'https://www.biblegateway.com/'}
-];
+var L = window.LINKS;
+var $ = function (id) { return document.getElementById(id); };
 
-const READ = [
-  {t:'Project Gutenberg', d:'Thousands of free classic books', u:'https://www.gutenberg.org/'}
-];
-
-/* Sites that check whether a story is true.
-   s = the site's own search address, where %s is replaced by what she typed (leave s out for no search button).
-   These search addresses are the usual WordPress kind and were not tested from here: if one does not
-   work, she simply lands on that site's front page. */
-const FACTCHECK = [
-  {t:'Vera Files', d:'Philippine fact-checkers', u:'https://verafiles.org/section/fact-check', s:'https://verafiles.org/?s=%s'},
-  {t:'Rappler', d:'Philippine news, with fact checks', u:'https://www.rappler.com/', s:'https://www.rappler.com/?s=%s'},
-  {t:'AFP Fact Check', d:'International fact-checkers', u:'https://factcheck.afp.com/'},
-  {t:'Snopes', d:'Long-running fact-checking site', u:'https://www.snopes.com/fact-check/', s:'https://www.snopes.com/?s=%s'}
-];
-
-/* News channels on YouTube (each opens the channel's Videos page). */
-const NEWS_PH = [
-  {t:'GMA Integrated News', d:'GMA Network news', u:'https://www.youtube.com/@gmanews/videos'},
-  {t:'ABS-CBN News', d:'Home of TV Patrol', u:'https://www.youtube.com/@abscbnnews/videos'},
-  {t:'Inquirer', d:'INQUIRER.net news and video', u:'https://www.youtube.com/@inquirerdotnet/videos'},
-  {t:'Philstar', d:'The Philippine STAR', u:'https://www.youtube.com/@PhilippineStar/videos'},
-  {t:'Manila Bulletin', d:'Newspaper and online news', u:'https://www.youtube.com/channel/UC5664f6TkaeHgwBly50DWZQ/videos'},
-  {t:'News5', d:'TV5 news channel', u:'https://www.youtube.com/channel/UCGEbMwiX774cseKvJqF9R2g/videos'},
-  {t:'Newswatch Plus', d:'News by former CNN Philippines journalists', u:'https://www.youtube.com/@NewsWatchPlusPH/videos'},
-  {t:'DZRH News', d:'Radio and TV news', u:'https://www.youtube.com/@DZRHTV/videos'},
-  {t:'Super Radyo dzBB', d:'Radio news from GMA', u:'https://www.youtube.com/@dzbb594/videos'},
-  {t:'DZMM TeleRadyo', d:'Radio and TV news', u:'https://www.youtube.com/channel/UCs_VNu-FQ0WcJnD4QkmIL5w/videos'},
-  {t:'Bombo Radyo Philippines', d:'Radio news network', u:'https://www.youtube.com/channel/UCVVw9u0pZ3nnWxx7WyE8YkQ/videos'}
-];
-
-const NEWS_BISAYA = [
-  {t:'GMA Regional TV', d:'Regional newscasts', u:'https://www.youtube.com/gmaregionaltv'},
-  {t:'SunStar Cebu', d:'Cebu news, with Bisaya webcasts', u:'https://www.youtube.com/@sunstarcebu/videos'},
-  {t:'ABS-CBN Regional', d:'TV Patrol regional newscasts, including Central Visayas', u:'https://www.youtube.com/channel/UCcZ5AeRXRRL8aJZ-2-2mmPg/videos'}
-];
-
-const NEWS_WORLD = [
-  {t:'BBC News', d:'UK public broadcaster', u:'https://www.youtube.com/c/BBCNews/videos'},
-  {t:'Reuters', d:'International news agency', u:'https://www.youtube.com/@Reuters/videos'},
-  {t:'Associated Press', d:'US-based news agency', u:'https://www.youtube.com/channel/UC52X5wxOL_s5yw0dQk7NtgA/videos'},
-  {t:'PBS NewsHour', d:'US public television news', u:'https://www.youtube.com/@PBSNewsHour/videos'},
-  {t:'CNA (Channel NewsAsia)', d:'Singapore, with an Asian view', u:'https://www.youtube.com/channelnewsasia/videos'},
-  {t:'DW News', d:'Germany\u2019s public broadcaster, in English', u:'https://www.youtube.com/@dwnews/videos'},
-  {t:'France 24 English', d:'French international news, in English', u:'https://www.youtube.com/@France24_en/videos'},
-  {t:'NHK World-Japan', d:'Japan\u2019s public broadcaster, calm and low-drama', u:'https://www.youtube.com/@NHKWORLDJAPAN/videos'},
-  {t:'Euronews', d:'European news, in English', u:'https://www.youtube.com/@euronews/videos'},
-  {t:'ABC News (Australia)', d:'Australia\u2019s public broadcaster', u:'https://www.youtube.com/@abcnewsaustralia/videos'},
-  {t:'Scripps News', d:'US news channel', u:'https://www.youtube.com/@scrippsnews/videos'},
-  {t:'Straight Arrow News', d:'US news channel', u:'https://www.youtube.com/@StraightArrowNews/videos'}
-];
-
-/* ---- Nothing below needs changing when you only add or remove sites. ---- */
-
-const root = document.getElementById('root');
-const el = (tag, attrs, kids) => {
-  const e = document.createElement(tag);
-  for (const k in (attrs || {})) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
-  (kids || []).forEach(c => e.appendChild(c));
-  return e;
-};
-const card = (it, big) => {
-  const a = el('a', { 'class': 'card' + (big ? ' big' : ''), href: it.u }, [
-    el('span', { 'class': 'tx' }, [ el('span', { 'class': 't', text: it.t }), el('span', { 'class': 'd', text: it.d }) ])
-  ]);
-  if (/^https?:/.test(it.u)) a.setAttribute('rel', 'noopener');
-  return a;
-};
-const section = (title, items, open, before, showCount) => {
-  const d = el('details');
-  if (open) d.setAttribute('open', '');
-  const kids = [ el('span', { text: title }) ];
-  if (showCount) kids.push(el('span', { 'class': 'count', text: items.length + ' channels' }));
-  d.appendChild(el('summary', {}, kids));
-  if (before) d.appendChild(before);
-  items.forEach(it => d.appendChild(card(it)));
-  return d;
-};
-
-BIBLE.forEach(it => root.appendChild(card(it, true)));
-root.appendChild(section('Bible study', STUDY, true));
-root.appendChild(section('Read', READ, true));
-
-/* "Check before you share" box */
-const ta = el('textarea', { id: 'claim', rows: '4', 'aria-label': 'Headline or message to check', placeholder: 'Type or paste the headline or message here' });
-/* One search button per fact-checking site that has a search address. The words are searched
-   on that site itself, so no other website has to be approved on the iPad. */
-const searchBtns = FACTCHECK.filter(f => f.s).map(f => {
-  const b = el('button', { 'class': 'go', type: 'button', text: 'Search ' + f.t });
-  b.disabled = true;
-  b.addEventListener('click', () => {
-    const q = ta.value.trim().replace(/\s+/g, ' ').slice(0, 200);
-    if (q) location.href = f.s.replace('%s', encodeURIComponent(q));
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function (k) {
+    if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]);
   });
-  return b;
-});
-ta.addEventListener('input', () => { searchBtns.forEach(b => { b.disabled = !ta.value.trim(); }); });
-const checkBox = el('div', { 'class': 'check' }, [
-  el('strong', { text: 'Before you share, ask:' }),
-  el('ol', {}, [
-    el('li', { text: 'Stop. Do not share it yet.' }),
-    el('li', { text: 'Who made this? A real news channel, or just a post?' }),
-    el('li', { text: 'Do the news channels below say the same thing?' }),
-    el('li', { text: 'Search it here. If the fact-checkers say it is false, do not share it.' })
-  ]),
-  ta,
-  ...searchBtns,
-  el('p', { 'class': 'hint', text: 'Use a few key words from the headline. If nothing comes up, that is not proof it is true.' })
-]);
-root.appendChild(section('Check before you share', FACTCHECK, true, checkBox));
+  (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+  return e;
+}
+function safeHttps(u) {
+  try { var x = new URL(u, location.href); return x.protocol === 'https:' ? x.href : null; } catch (e) { return null; }
+}
+function hostOf(u) {
+  try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return ''; }
+}
+function onDomain(host, d) { d = String(d).toLowerCase(); return host === d || host.slice(-(d.length + 1)) === '.' + d; }
 
-root.appendChild(section('News from the Philippines', NEWS_PH, false, null, true));
-root.appendChild(section('News in Bisaya', NEWS_BISAYA, false, null, true));
-root.appendChild(section('News from around the world', NEWS_WORLD, false, null, true));
+if (!L) {
+  $('featureBody').textContent = 'The lists could not be loaded. Please check the wifi and open this page again.';
+  $('newsBody').textContent = '';
+  return;
+}
+
+/* ---------- date line ---------- */
+function showDate() {
+  $('today').textContent = new Date().toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+/* ---------- pop-ups ---------- */
+var ov = $('overlay'), ovBody = $('ovBody'), lastFocus = null, reqId = 0;
+function openOverlay(title) {
+  $('ovTitle').textContent = title;
+  ovBody.textContent = '';
+  if (ov.hidden) { lastFocus = document.activeElement; }
+  ov.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('main').setAttribute('aria-hidden', 'true');
+  ov.scrollTop = 0;
+  $('ovClose').focus();
+  return ovBody;
+}
+function closeOverlay() {
+  reqId++;
+  ov.hidden = true;
+  document.body.style.overflow = '';
+  $('main').removeAttribute('aria-hidden');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('ovClose').addEventListener('click', closeOverlay);
+document.addEventListener('keydown', function (e) {
+  if (ov.hidden) return;
+  if (e.key === 'Escape') { closeOverlay(); return; }
+  if (e.key !== 'Tab') return;
+  var f = Array.prototype.filter.call(
+    ov.querySelectorAll('a[href],button:not([disabled]),summary'), function (n) { return n.offsetParent !== null; });
+  if (!f.length) return;
+  var first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+function linkRow(it, boxed) {
+  var href = safeHttps(it.url);
+  if (!href) return null;
+  var a = el('a', { 'class': 'lrow' + (boxed ? ' box' : ''), href: href, rel: 'noopener' }, [
+    el('span', { 'class': 'tx' }, [
+      el('span', { 'class': 'lt', text: it.name }),
+      it.desc ? el('span', { 'class': 'ld', text: it.desc }) : null
+    ])
+  ]);
+  return a;
+}
+
+function showVideos() {
+  var body = openOverlay('All Videos');
+  body.appendChild(el('p', { 'class': 'note', text: 'Pick a topic, then pick a channel. Videos open on YouTube.' }));
+  (L.videos || []).forEach(function (topic) {
+    var d = el('details', { 'class': 'topic' }, [
+      el('summary', {}, [
+        el('span', { 'class': 'tt', text: topic.title }),
+        el('span', { 'class': 'count', text: String((topic.items || []).length) })
+      ])
+    ]);
+    var rows = el('div', { 'class': 'rows' });
+    (topic.items || []).forEach(function (it) { rows.appendChild(linkRow(it)); });
+    d.appendChild(rows);
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      Array.prototype.forEach.call(body.querySelectorAll('details.topic'), function (o) { if (o !== d) o.open = false; });
+      /* bring the opened topic to the top, just under the Close bar */
+      var bar = ov.querySelector('.ovbar').offsetHeight;
+      ov.scrollTop = d.getBoundingClientRect().top - ov.getBoundingClientRect().top + ov.scrollTop - bar - 8;
+    });
+    body.appendChild(d);
+  });
+}
+function showSites(title, note, list) {
+  var body = openOverlay(title);
+  if (note) body.appendChild(el('p', { 'class': 'note', text: note }));
+  (list || []).forEach(function (it) { body.appendChild(linkRow(it, true)); });
+}
+$('btnVideos').addEventListener('click', showVideos);
+$('btnGames').addEventListener('click', function () {
+  showSites('Games', 'Pick a site, then choose what to play there.', L.games);
+});
+$('btnNews').addEventListener('click', function () {
+  showSites('All News', 'Each button opens that news site.', (L.news || []).map(function (n) {
+    return { name: n.name, desc: n.desc, url: n.url };
+  }));
+});
+
+/* ---------- data (featured video, headlines) ---------- */
+function loadJSON(path) {
+  return fetch(path).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+}
+function ago(iso) {
+  var t = Date.parse(iso);
+  if (!iso || isNaN(t)) return '';
+  var m = Math.round((Date.now() - t) / 60000);
+  if (m < 2) return 'Just now';
+  if (m < 60) return m + ' minutes ago';
+  var h = Math.round(m / 60);
+  if (h < 24) return h === 1 ? '1 hour ago' : h + ' hours ago';
+  var d = Math.round(h / 24);
+  if (d === 1) return 'Yesterday';
+  if (d < 7) return d + ' days ago';
+  return new Date(t).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
+}
+
+function renderFeatured(f) {
+  var box = $('featureBody');
+  box.textContent = '';
+  var v = f && f.video;
+  if (!v || !/^[\w-]{11}$/.test(v.id || '')) {
+    box.appendChild(el('p', { 'class': 'quiet', text: 'Today\u2019s video is not ready yet. Tap All Videos to choose one.' }));
+    return;
+  }
+  var player = el('div', { 'class': 'player' });
+  var btn = el('button', { 'class': 'pbtn', type: 'button', 'aria-label': 'Play the video: ' + v.title });
+  var img = el('img', { alt: '', src: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg' });
+  img.addEventListener('error', function () { img.remove(); btn.classList.add('nothumb'); });
+  btn.appendChild(img);
+  btn.appendChild(el('span', { 'class': 'pfall', text: v.title }));
+  btn.appendChild(el('span', { 'class': 'pplay' }));
+  btn.addEventListener('click', function () {
+    player.textContent = '';
+    player.appendChild(el('iframe', {
+      src: 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&playsinline=1&rel=0',
+      title: v.title,
+      allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
+      allowfullscreen: '',
+      referrerpolicy: 'strict-origin-when-cross-origin'
+    }));
+  });
+  player.appendChild(btn);
+  box.appendChild(player);
+  box.appendChild(el('p', { 'class': 'vtitle', text: v.title }));
+  if (v.channel) box.appendChild(el('p', { 'class': 'vmeta', text: v.channel }));
+  box.appendChild(el('a', { 'class': 'watch', href: 'https://www.youtube.com/watch?v=' + v.id, rel: 'noopener', text: 'Watch on YouTube' }));
+}
+
+function renderNews(n) {
+  var box = $('newsBody');
+  box.textContent = '';
+  var hosts = {};
+  (L.news || []).forEach(function (s) { hosts[s.name] = s.hosts || []; });
+  var items = ((n && n.items) || []).slice().sort(function (a, b) {
+    return (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0);
+  });
+  var per = {}, shown = 0;
+  items.forEach(function (it) {
+    if (shown >= 8) return;
+    per[it.source] = per[it.source] || 0;
+    if (per[it.source] >= 2) return;
+    var href = safeHttps(it.link);
+    if (!href || !it.title) return;
+    var h = hostOf(href), okHost = (hosts[it.source] || []).some(function (d) { return onDomain(h, d); });
+    if (!okHost) return;
+    per[it.source]++; shown++;
+    box.appendChild(el('a', { 'class': 'nrow', href: href, rel: 'noopener' }, [
+      el('span', { 'class': 'nt', text: it.title }),
+      el('span', { 'class': 'nm' }, [el('b', { text: it.source }), el('span', { text: ago(it.published) })])
+    ]));
+  });
+  if (!shown) {
+    box.appendChild(el('p', { 'class': 'quiet', text: 'No headlines yet. Tap All News to open a news site.' }));
+    return;
+  }
+  var upd = n && n.updated ? ago(n.updated) : '';
+  var stale = n && n.updated && (Date.now() - Date.parse(n.updated)) > 48 * 3600 * 1000;
+  box.appendChild(el('p', { 'class': 'nfoot', text: (upd ? 'Headlines updated ' + upd.toLowerCase() + '. ' : '') +
+    (stale ? 'These may be old. Tap All News for today\u2019s stories.' : 'Tap a headline to read the story.') }));
+}
+
+var loadedAt = 0;
+function loadAll() {
+  loadedAt = Date.now();
+  showDate();
+  loadJSON('data/featured.json').then(renderFeatured).catch(function () { renderFeatured(null); });
+  loadJSON('data/news.json').then(renderNews).catch(function () { renderNews(null); });
+}
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden && Date.now() - loadedAt > 10 * 60 * 1000 && ov.hidden) loadAll();
+});
+
+/* ---------- fact-check ---------- */
+var claimBox = $('claim'), checkBtn = $('btnCheck');
+claimBox.addEventListener('input', function () { checkBtn.disabled = !claimBox.value.trim(); });
+checkBtn.addEventListener('click', runCheck);
+
+var CHECKERS = (L.factcheck || []).map(function (c) {
+  return {
+    name: c.name, url: c.url, domains: c.domains || [],
+    names: (c.names || []).map(function (n) {
+      return new RegExp('(^|[^a-z0-9])' + n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)');
+    })
+  };
+});
+var BLOCKED = (L.factcheck_blocked_domains || []).map(function (d) { return String(d).toLowerCase(); });
+
+function identify(rv) {
+  var site = ((rv.publisher && rv.publisher.site) || '').toLowerCase().replace(/^www\./, '');
+  var name = ((rv.publisher && rv.publisher.name) || '').toLowerCase();
+  var host = hostOf(rv.url);
+  if (BLOCKED.some(function (d) { return onDomain(site, d) || onDomain(host, d); })) return null;
+  for (var i = 0; i < CHECKERS.length; i++) {
+    var c = CHECKERS[i];
+    if (c.domains.some(function (d) { return onDomain(site, d) || onDomain(host, d); })) return c;
+    if (c.names.some(function (re) { return re.test(name); })) return c;
+  }
+  return null;
+}
+
+/* Sorts the fact-checker's own rating into a plain group. The rating's own words are always shown too. */
+function bucketOf(rating) {
+  var r = String(rating || '').toLowerCase();
+  if (/\b(three|four|3|4)\s+pinocchios?\b/.test(r)) return 'bad';
+  if (/\b(one|two|1|2)\s+pinocchios?\b/.test(r)) return 'mix';
+  if (/geppetto/.test(r)) return 'ok';
+  if (/\b(partly|partially|half|mixture|mixed|some truth|unproven|unverified|unsupported|needs context|missing context|out of context|misleading|exaggerat|outdated|distort|altered)\b/.test(r)) return 'mix';
+  if (/\bnot (true|accurate|correct|real)\b|\b(pants on fire|fabricated|hoax|fake|false|incorrect|wrong|untrue|baseless|no evidence|scam|peke|hindi totoo|mali)\b/.test(r)) return 'bad';
+  if (/\b(true|correct|accurate|totoo|tama)\b/.test(r)) return 'ok';
+  return 'other';
+}
+var BUCKET = {
+  bad: { label: 'False', glyph: '\u2715' },
+  mix: { label: 'Misleading or mixed', glyph: '!' },
+  ok: { label: 'True', glyph: '\u2713' },
+  other: { label: 'Other rating', glyph: '?' }
+};
+
+var STOP = {};
+('the and for that this with from have has had are was were will would about into your you not but they their ' +
+ 'them there what when who whom which been being than then also just over very more most some such only any ' +
+ 'can could should our out all its').split(' ').forEach(function (w) { STOP[w] = 1; });
+function keywords(q) {
+  var w = q.toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/)
+    .filter(function (x) { return x.length > 3 && !STOP[x]; });
+  var uniq = w.filter(function (x, i) { return w.indexOf(x) === i; });
+  var top = uniq.slice().sort(function (a, b) { return b.length - a.length; }).slice(0, 7);
+  return uniq.filter(function (x) { return top.indexOf(x) !== -1; }).join(' ');
+}
+
+function callApi(query) {
+  if (!FACTCHECK_API_KEY) return Promise.reject(new Error('no key'));
+  var u = new URL('https://factchecktools.googleapis.com/v1alpha1/claims:search');
+  u.searchParams.set('query', query);
+  u.searchParams.set('pageSize', '40');
+  u.searchParams.set('key', FACTCHECK_API_KEY);
+  var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 15000);
+  return fetch(u.href, { signal: ctrl.signal }).then(function (r) {
+    clearTimeout(timer);
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }, function (e) { clearTimeout(timer); throw e; }).then(function (j) {
+    var out = [], seen = {};
+    (j.claims || []).forEach(function (c) {
+      (c.claimReview || []).forEach(function (rv) {
+        var url = safeHttps(rv.url);
+        if (!url || seen[url]) return;
+        var chk = identify({ publisher: rv.publisher, url: url });
+        if (!chk) return;
+        seen[url] = 1;
+        out.push({
+          claim: c.text || '', claimant: c.claimant || '', checker: chk.name,
+          publisher: (rv.publisher && rv.publisher.name) || chk.name,
+          rating: rv.textualRating || '', date: rv.reviewDate || '', url: url,
+          bucket: bucketOf(rv.textualRating || rv.title)
+        });
+      });
+    });
+    return out;
+  });
+}
+function searchClaims(q) {
+  return callApi(q).then(function (r) {
+    var kw = keywords(q);
+    if (r.length || !kw || kw === q.toLowerCase()) return r;
+    return callApi(kw);
+  });
+}
+
+function yourWords(q) { return el('p', { 'class': 'said', text: '\u201C' + q + '\u201D' }); }
+
+function siteButtons(open) {
+  var d = el('details', { 'class': 'topic' }, [
+    el('summary', {}, [el('span', { 'class': 'tt', text: 'Fact-checking sites' })])
+  ]);
+  if (open) d.setAttribute('open', '');
+  var rows = el('div', { 'class': 'rows' });
+  CHECKERS.filter(function (c) { return c.url; }).forEach(function (c) {
+    rows.appendChild(linkRow({ name: c.name, desc: '', url: c.url }));
+  });
+  d.appendChild(rows);
+  return d;
+}
+
+function showFailure(q, err) {
+  var body = openOverlay('Fact-Check');
+  body.appendChild(yourWords(q));
+  body.appendChild(el('div', { 'class': 'sum' }, [
+    el('h3', { text: 'The search is not working right now.' }),
+    el('p', { text: 'You can look it up yourself on one of these fact-checking sites.' })
+  ]));
+  body.appendChild(siteButtons(true));
+  body.appendChild(el('p', { 'class': 'small', text: 'Details: ' + (err && err.message ? err.message : 'unknown') }));
+}
+
+function showResults(q, reviews) {
+  var body = openOverlay('What the fact-checkers say');
+  body.appendChild(yourWords(q));
+  var n = { bad: 0, mix: 0, ok: 0, other: 0 };
+  reviews.forEach(function (r) { n[r.bucket]++; });
+  var total = reviews.length, cls = '', head, sub;
+  if (!total) {
+    head = 'No fact-checker on our list has reviewed this yet.';
+    sub = 'That does not mean it is true. Be careful before you share it.';
+  } else if (n.ok && (n.bad || n.mix)) {
+    cls = 'mix'; head = 'The fact-checkers do not all agree.'; sub = 'Read each one before you decide.';
+  } else if (n.bad) {
+    cls = 'bad'; head = 'Fact-checkers rated similar claims False (' + n.bad + ' of ' + total + ').';
+    sub = 'Do not share this until you have read why.';
+  } else if (n.mix) {
+    cls = 'mix'; head = 'Fact-checkers found similar claims misleading or mixed (' + n.mix + ' of ' + total + ').';
+    sub = 'Read why before you share it.';
+  } else if (n.ok) {
+    cls = 'ok'; head = 'Fact-checkers rated similar claims True (' + n.ok + ' of ' + total + ').';
+    sub = 'Still check that the claim below is the same as yours.';
+  } else {
+    head = 'Fact-checkers have looked at similar claims.'; sub = 'Read what they found before you share it.';
+  }
+  var sum = el('div', { 'class': 'sum ' + cls }, [el('h3', { text: head }), el('p', { text: sub })]);
+  if (total) {
+    var chips = el('div', { 'class': 'chips' });
+    ['bad', 'mix', 'ok', 'other'].forEach(function (k) {
+      if (n[k]) chips.appendChild(el('span', { 'class': 'chip ' + k, text: BUCKET[k].glyph + ' ' + BUCKET[k].label + ': ' + n[k] }));
+    });
+    sum.appendChild(chips);
+  }
+  body.appendChild(sum);
+
+  reviews.slice(0, 8).forEach(function (r) {
+    var b = BUCKET[r.bucket];
+    var date = r.date && !isNaN(Date.parse(r.date))
+      ? new Date(r.date).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' }) : '';
+    var who = el('p', { 'class': 'who' }, [
+      r.claimant ? el('span', { text: 'Said by ' + r.claimant }) : null,
+      el('span', { text: r.publisher }),
+      date ? el('span', { text: date }) : null
+    ]);
+    body.appendChild(el('div', { 'class': 'rev' }, [
+      el('span', { 'class': 'rating ' + r.bucket, text: b.glyph + ' ' + (r.rating ? 'Rated \u201C' + r.rating + '\u201D' : b.label) }),
+      el('p', { 'class': 'claim', text: r.claim ? '\u201C' + r.claim + '\u201D' : '(No claim text)' }),
+      who,
+      el('a', { 'class': 'rbtn', href: r.url, rel: 'noopener', text: 'Read the fact check' })
+    ]));
+  });
+  if (total > 8) body.appendChild(el('p', { 'class': 'small', text: 'Showing the first 8 of ' + total + '.' }));
+  if (total) body.appendChild(el('p', { 'class': 'small', text: 'These are fact-checks of similar claims, found by matching words. Check that the claim shown is the same as the message you received.' }));
+  body.appendChild(el('div', { style: 'margin-top:18px' }, [siteButtons(!total)]));
+}
+
+function runCheck() {
+  var q = claimBox.value.replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (!q) return;
+  var mine = ++reqId + 0;
+  var body = openOverlay('Fact-Check');
+  reqId = mine;
+  body.appendChild(yourWords(q));
+  body.appendChild(el('p', { 'class': 'quiet', text: 'Asking the fact-checkers\u2026' }));
+  searchClaims(q).then(function (r) {
+    if (mine !== reqId || ov.hidden) return;
+    showResults(q, r);
+  }, function (err) {
+    if (mine !== reqId || ov.hidden) return;
+    showFailure(q, err);
+  });
+}
+
+/* ---------- start ---------- */
+loadAll();
 
 /* Offline copy: uses the same service worker as the Bible app. Never runs inside the Android app. */
 if ('serviceWorker' in navigator && !window.Capacitor && /^https?:$/.test(location.protocol)) {
-  addEventListener('load', () => { navigator.serviceWorker.register('../sw.js').catch(() => {}); });
+  addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
 }
+})();
 </script>
 </body>
 </html>

@@ -9,7 +9,7 @@ const VERSION = 'v1';
 const CACHE = 'kjv-bible-' + VERSION;
 const CORE = ['./', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'precache.json',
   'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
-  'home/', 'home/index.html', 'home/manifest.webmanifest',
+  'home/', 'home/index.html', 'home/links.js', 'home/manifest.webmanifest',
   'home/apple-touch-icon.png', 'home/icon-192.png', 'home/icon-512.png'];
 const SHELL = new Set(['', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'precache.json']);
 
@@ -38,9 +38,15 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return;
   const key = u.origin + u.pathname;
   const name = u.pathname.split('/').pop();
-  if (r.mode === 'navigate' || SHELL.has(name)) e.respondWith(shell(e, key));
+  if (u.pathname.indexOf('/home/data/') !== -1) e.respondWith(freshFirst(e, key));
+  else if (r.mode === 'navigate' || SHELL.has(name) || isHomePage(u.pathname)) e.respondWith(shell(e, key));
   else e.respondWith(cacheFirst(e, key));
 });
+
+/* The home page and its lists (home/index.html, home/links.js): same treatment as the Bible page. */
+function isHomePage(path) {
+  return path.indexOf('/home/') !== -1 && /\.(html|js|webmanifest)$/.test(path);
+}
 
 /* The page, icons and file list: show the saved copy at once, refresh it quietly for next time. */
 async function shell(e, key) {
@@ -51,6 +57,21 @@ async function shell(e, key) {
     .catch(() => null);
   if (hit) { e.waitUntil(net); return hit; }
   return (await net) || Response.error();
+}
+
+/* The home page's news and featured video (home/data/*.json): changes every hour, so ask the
+   network first. With no wifi, or if it takes more than 6 seconds, show the last saved copy. */
+async function freshFirst(e, key) {
+  const cache = await caches.open(CACHE);
+  let res = null;
+  try {
+    res = await Promise.race([
+      fetch(key, { cache: 'no-cache' }),
+      new Promise((_, no) => setTimeout(() => no(new Error('slow')), 6000))
+    ]);
+    if (res && res.ok) { e.waitUntil(cache.put(key, res.clone())); return res; }
+  } catch (err) { res = null; }
+  return (await cache.match(key)) || res || Response.error();
 }
 
 /* The big data files: saved once, then always read from the device. */
