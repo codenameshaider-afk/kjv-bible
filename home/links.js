@@ -114,7 +114,7 @@ window.LINKS = {
  {"name": "Rappler", "desc": "Philippine news", "url": "https://www.rappler.com/", "feeds": ["https://www.rappler.com/feed/"], "hosts": ["rappler.com"]},
  {"name": "CNN", "desc": "US and world news. No headlines can be shown here, so open the site.", "url": "https://www.cnn.com/", "feeds": [], "hosts": ["cnn.com"]},
  {"name": "CNA", "desc": "Channel NewsAsia, from Singapore", "url": "https://www.channelnewsasia.com/", "feeds": ["https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml"], "hosts": ["channelnewsasia.com"]},
- {"name": "NHK World-Japan", "desc": "Japan's public broadcaster, in English", "url": "https://www3.nhk.or.jp/nhkworld/en/news/", "feeds": ["https://www3.nhk.or.jp/nhkworld/data/en/news/all.json"], "hosts": ["nhk.or.jp"]},
+ {"name": "NHK World-Japan", "desc": "Japan's public broadcaster, in English", "url": "https://www3.nhk.or.jp/nhkworld/en/news/", "feeds": [], "hosts": ["nhk.or.jp"]},
  {"name": "ABC Australia", "desc": "Australia's public broadcaster", "url": "https://www.abc.net.au/news", "feeds": ["https://www.abc.net.au/news/feed/10719986/rss.xml", "https://www.abc.net.au/news/feed/45910/rss.xml"], "hosts": ["abc.net.au"]},
  {"name": "Associated Press", "desc": "AP News, US-based news agency", "url": "https://apnews.com/", "feeds": ["https://flipboard.com/@associatedpress/top-stories-u7govdf1z.rss"], "hosts": ["apnews.com"]}
 ],
