@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:33:48Z",
+ "updated": "2026-12-21T21:35:25Z",
  "items": [
   {
    "title": "PNP readies ‘well-founded’ case over Basti Roque’s death",
@@ -36,6 +36,12 @@
    "link": "https://newsinfo.inquirer.net/2361367/asf-outbreak-triggers-village-lockdowns-in-cagayan-cotabato",
    "source": "Inquirer.net",
    "published": "2026-12-22T05:19:04Z"
+  },
+  {
+   "title": "Wimbledon expansion plans move forward after court challenge",
+   "link": "https://www.channelnewsasia.com/sport/wimbledon-expansion-plans-move-forward-after-court-challenge-6730701",
+   "source": "CNA",
+   "published": "2026-12-21T21:25:50Z"
   },
   {
    "title": "FTC suing Roblox for misleading parents on child safety",
@@ -102,12 +108,6 @@
    "link": "https://www.channelnewsasia.com/business/anthropic-launches-claude-56-models-tighter-safeguards-6730536",
    "source": "CNA",
    "published": "2026-12-21T19:38:49Z"
-  },
-  {
-   "title": "Greenland made plan for possible kidnapping of PM during US tensions",
-   "link": "https://www.channelnewsasia.com/world/greenland-nielsen-us-trump-capture-operation-6730461",
-   "source": "CNA",
-   "published": "2026-12-21T18:57:39Z"
   },
   {
    "title": "Kentucky becomes the first program with 1,000 weeks ranked in the AP Top 25 men's basketball poll",
@@ -229,11 +229,6 @@
    "count": 6,
    "feed": "https://www.philstar.com/rss/headlines"
   },
-  "ABS-CBN News": {
-   "ok": false,
-   "error": "https://www.abs-cbn.com/feed: HTTPError: HTTP Error 403: Forbidden",
-   "kept_old": 0
-  },
   "Rappler": {
    "ok": true,
    "count": 6,
@@ -246,7 +241,7 @@
   },
   "NHK World-Japan": {
    "ok": false,
-   "error": "https://www3.nhk.or.jp/nhkworld/data/en/news/all.json: no usable items (0 in feed)",
+   "error": "https://www3.nhk.or.jp/nhkworld/data/en/news/all.json: no usable items (0 in feed; starts with '{\\n  \"data\": []\\n}\\n')",
    "kept_old": 0
   },
   "ABC Australia": {

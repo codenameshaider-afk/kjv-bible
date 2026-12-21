@@ -1,11 +1,8 @@
 {
- "generated": "2026-12-21T21:33:48Z",
+ "generated": "2026-12-21T21:35:25Z",
  "summary": {
   "pool_channels": 48,
-  "problems": [
-   "The Ed Sullivan Show",
-   "TED-Ed"
-  ],
+  "problems": [],
   "news_ok": [
    "Inquirer.net",
    "Philstar.com",
@@ -15,8 +12,7 @@
    "Associated Press"
   ],
   "news_failed": {
-   "ABS-CBN News": "https://www.abs-cbn.com/feed: HTTPError: HTTP Error 403: Forbidden",
-   "NHK World-Japan": "https://www3.nhk.or.jp/nhkworld/data/en/news/all.json: no usable items (0 in feed)"
+   "NHK World-Japan": "https://www3.nhk.or.jp/nhkworld/data/en/news/all.json: no usable items (0 in feed; starts with '{\\n  \"data\": []\\n}\\n')"
   }
  },
  "channels": [
@@ -193,7 +189,12 @@
   {
    "name": "The Ed Sullivan Show",
    "ref": "https://www.youtube.com/@TheEdSullivanShow/videos",
-   "error": "resolve: RuntimeError: response too large"
+   "id": "UCDUNe-NZaknJOGyulc4Ohvg",
+   "channel_title": "The Ed Sullivan Show",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "The Ed Sullivan Show Christmas Episode Cast Sings \"White Christmas\" on The Ed Sullivan Show"
   },
   {
    "name": "André Rieu",
@@ -378,7 +379,12 @@
   {
    "name": "TED-Ed",
    "ref": "https://www.youtube.com/teded/videos",
-   "error": "resolve: RuntimeError: response too large"
+   "id": "UCsooa4yRKGN_zEE8iknghZA",
+   "channel_title": "TED-Ed",
+   "main_feed_videos": 15,
+   "name_looks_right": true,
+   "uploads_feed_videos": 15,
+   "newest": "Why is it so hard to solve world hunger? - Stephanie H. Smith"
   },
   {
    "name": "Crash Course",
@@ -422,13 +428,13 @@
   },
   {
    "name": "Vsauce",
-   "ref": "https://www.youtube.com/channel/UCF6RaT3d0ZLg-vDw9z0I-fg/videos",
-   "id": "UCF6RaT3d0ZLg-vDw9z0I-fg",
-   "channel_title": "Vsauce Vsauce",
-   "main_feed_videos": 1,
+   "ref": "https://www.youtube.com/@Vsauce/videos",
+   "id": "UC6nSFpj9HTCZ5t-N3Rm3-HA",
+   "channel_title": "Vsauce",
+   "main_feed_videos": 15,
    "name_looks_right": true,
-   "uploads_feed_videos": 1,
-   "newest": "American rule"
+   "uploads_feed_videos": 15,
+   "newest": "All The Ghosts You Will Be"
   },
   {
    "name": "BibleProject",

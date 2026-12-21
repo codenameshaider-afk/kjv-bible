@@ -90,5 +90,17 @@
  "https://www.youtube.com/@tbastudios": {
   "id": "UChh0rmwGvToBd3owvN2vRMg",
   "title": "TBA Studios"
+ },
+ "https://www.youtube.com/@theedsullivanshow": {
+  "id": "UCDUNe-NZaknJOGyulc4Ohvg",
+  "title": "The Ed Sullivan Show"
+ },
+ "https://www.youtube.com/teded": {
+  "id": "UCsooa4yRKGN_zEE8iknghZA",
+  "title": "TED-Ed"
+ },
+ "https://www.youtube.com/@vsauce": {
+  "id": "UC6nSFpj9HTCZ5t-N3Rm3-HA",
+  "title": "Vsauce"
  }
 }
