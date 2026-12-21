@@ -52,7 +52,7 @@ window.LINKS = {
   {"name": "Khan Academy", "desc": "Step-by-step lessons to learn a subject properly.", "url": "https://www.youtube.com/khanacademy/videos", "pool": true},
   {"name": "CGP Grey", "desc": "Animated explainers on politics, geography and history.", "url": "https://www.youtube.com/channel/UC2C_jShtL725hvbm1arSV9w/videos", "pool": true},
   {"name": "MinuteEarth", "desc": "Quick, entertaining earth science.", "url": "https://www.youtube.com/channel/UCeiYXex_fwgYDonaTcSIk6w/videos", "pool": true},
-  {"name": "Vsauce", "desc": "Big questions in science and philosophy.", "url": "https://www.youtube.com/channel/UCF6RaT3d0ZLg-vDw9z0I-fg/videos", "pool": true},
+  {"name": "Vsauce", "desc": "Big questions in science and philosophy.", "url": "https://www.youtube.com/@Vsauce/videos", "pool": true},
   {"name": "BibleProject", "desc": "Animated Bible overviews, with no ads.", "url": "https://www.youtube.com/channel/UCVfwlh9XpX2Y_tQfjeln9QA/videos", "pool": true},
   {"name": "Knowledge Channel", "desc": "Kasaysayan TV: Philippine history made with historians.", "url": "https://www.youtube.com/playlist?list=PLiFdu7axet4146EBuusKEH9WByAZZJOoC", "pool": "UCOwoKpTiNkpEgV7ziPbDOBg"},
   {"name": "DepEd TV", "desc": "The Department of Education's channel, with history films and documentaries.", "url": "https://www.youtube.com/c/DepEdTV/videos", "pool": true},
@@ -110,7 +110,7 @@ window.LINKS = {
 "news": [
  {"name": "Inquirer.net", "desc": "Philippine news", "url": "https://www.inquirer.net/", "feeds": ["https://newsinfo.inquirer.net/feed"], "hosts": ["inquirer.net"]},
  {"name": "Philstar.com", "desc": "The Philippine STAR", "url": "https://www.philstar.com/", "feeds": ["https://www.philstar.com/rss/headlines"], "hosts": ["philstar.com"]},
- {"name": "ABS-CBN News", "desc": "ABS-CBN News and ANC. Look for the News section.", "url": "https://www.abs-cbn.com/", "feeds": ["https://www.abs-cbn.com/feed"], "hosts": ["abs-cbn.com"]},
+ {"name": "ABS-CBN News", "desc": "ABS-CBN News and ANC. Look for the News section.", "url": "https://www.abs-cbn.com/", "feeds": [], "hosts": ["abs-cbn.com"]},
  {"name": "Rappler", "desc": "Philippine news", "url": "https://www.rappler.com/", "feeds": ["https://www.rappler.com/feed/"], "hosts": ["rappler.com"]},
  {"name": "CNN", "desc": "US and world news. No headlines can be shown here, so open the site.", "url": "https://www.cnn.com/", "feeds": [], "hosts": ["cnn.com"]},
  {"name": "CNA", "desc": "Channel NewsAsia, from Singapore", "url": "https://www.channelnewsasia.com/", "feeds": ["https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml"], "hosts": ["channelnewsasia.com"]},

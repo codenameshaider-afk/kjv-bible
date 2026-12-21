@@ -54,22 +54,24 @@ if os.environ.get('HOME_FIXTURES'):
 
 # ---------------------------------------------------------------- fetching
 
-def http_get(url, timeout=25):
+def http_get(url, timeout=25, partial=0):
+    """partial > 0: return only the first `partial` bytes (enough for the top of a web page)."""
     if FIXTURES:
         v = FIXTURES.get(url)
         if v is None:
             raise RuntimeError('no fixture for ' + url)
         if v.startswith('ERROR:'):
             raise RuntimeError(v[6:])
-        return Path(v).read_bytes()
+        data = Path(v).read_bytes()
+        return data[:partial] if partial else data
     last = None
     for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers={
                 'User-Agent': UA, 'Accept': '*/*', 'Accept-Language': 'en'})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                data = r.read(MAX_BYTES + 1)
-            if len(data) > MAX_BYTES:
+                data = r.read(partial or MAX_BYTES + 1)
+            if not partial and len(data) > MAX_BYTES:
                 raise RuntimeError('response too large')
             return data
         except Exception as e:  # noqa: BLE001 - reported, not hidden
@@ -260,7 +262,8 @@ def fetch_source(src, now):
                 for g in good:
                     g['published'] = iso(g['published'])
                 return good, {'ok': True, 'count': len(good), 'feed': url}
-            errors.append('%s: no usable items (%d in feed)' % (url, len(items)))
+            errors.append('%s: no usable items (%d in feed; starts with %r)' % (
+                url, len(items), data[:120].decode('utf-8', 'replace')))
         except Exception as e:  # noqa: BLE001
             errors.append('%s: %s' % (url, e))
     return [], {'ok': False, 'error': ' | '.join(errors)[:600]}
@@ -312,7 +315,7 @@ def resolve_channel(ref, cache):
     if hit and CHANNEL_ID.match(hit.get('id', '')):
         return hit['id']
     url = key if key.startswith('http') else 'https://www.youtube.com/' + key.lstrip('/')
-    page = http_get(url).decode('utf-8', 'replace')
+    page = http_get(url, partial=900_000).decode('utf-8', 'replace')  # the channel link is near the top
     patterns = (
         r'<link rel="alternate" type="application/rss\+xml"[^>]*channel_id=(UC[\w-]{22})',
         r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"',
