@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku</title>
+<link rel="stylesheet" href="base.css">
+<style>
+#board{margin:0 auto;border-collapse:collapse;border:4px solid #17262e;background:#fff;table-layout:fixed}
+#board td{padding:0;border:1px solid #9db3b3;text-align:center;vertical-align:middle;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+#board td.r3{border-right:3px solid #17262e}
+#board td.b3{border-bottom:3px solid #17262e}
+#board td.given{color:#17262e;background:#eef3f2}
+#board td.mine{color:#0e5753}
+#board td.peer{background:#e3efed}
+#board td.same{background:#fbe8ae}
+#board td.sel{background:#e9b949}
+#board td.bad{color:#b3261e;background:#f7d9d5}
+#board td.hint{background:#bfe5c9}
+.pad{margin:12px auto 0;text-align:center}
+.pad .btn{min-width:60px;padding:0 6px;margin:4px 3px;font-size:1.5rem}
+.pad .btn small{display:block;font-size:.75rem;line-height:1;margin-top:-14px;font-weight:400}
+.pad .btn.numb{line-height:44px;height:64px;padding-top:0}
+.lvl .btn{padding:0 16px}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="../home/#games">Games</a><h1>Sudoku</h1><button class="btn" id="new" type="button">New game</button></div>
+<div class="wrap">
+  <div class="row lvl" id="lvl"></div>
+  <div class="stats" id="stats"></div>
+  <table id="board"></table>
+  <div class="msg" id="msg"></div>
+  <div class="pad" id="pad"></div>
+  <div class="row">
+    <button class="btn" id="erase" type="button">Erase</button>
+    <button class="btn" id="undo" type="button">Undo</button>
+    <button class="btn" id="hint" type="button">Hint</button>
+    <button class="btn" id="check" type="button">Check</button>
+  </div>
+</div>
+<script src="base.js"></script>
+<script>
+(function () {
+'use strict';
+var LEVELS = [{ name: 'Easy', givens: 44 }, { name: 'Medium', givens: 36 }, { name: 'Hard', givens: 30 }];
+var board = G.$('board'), msgEl = G.$('msg');
+var P = null;          /* { level, sol[81], giv[81], val[81], hints, undo[] } */
+var cur = -1, cells = [], padBtns = [], showBad = false, hintCell = -1;
+var HELP = 'Tap a square, then tap a number below.';
+
+function say(t) { msgEl.textContent = t; }
+
+/* ---------- puzzle making ---------- */
+var ROW = [], COL = [], BOX = [], PEERS = [];
+(function () {
+  var i, j;
+  for (i = 0; i < 81; i++) { ROW[i] = Math.floor(i / 9); COL[i] = i % 9; BOX[i] = Math.floor(ROW[i] / 3) * 3 + Math.floor(COL[i] / 3); }
+  for (i = 0; i < 81; i++) {
+    PEERS[i] = [];
+    for (j = 0; j < 81; j++) if (j !== i && (ROW[i] === ROW[j] || COL[i] === COL[j] || BOX[i] === BOX[j])) PEERS[i].push(j);
+  }
+})();
+
+function bitCount(m) { var n = 0; while (m) { m &= m - 1; n++; } return n; }
+
+/* Fill in the grid by trying numbers. limit = how many solutions to look for (1 or 2). */
+function solve(grid, limit, randomise) {
+  var rows = [], cols = [], boxes = [], i, count = 0, result = null;
+  for (i = 0; i < 9; i++) { rows[i] = 0; cols[i] = 0; boxes[i] = 0; }
+  for (i = 0; i < 81; i++) if (grid[i]) { var b = 1 << grid[i]; rows[ROW[i]] |= b; cols[COL[i]] |= b; boxes[BOX[i]] |= b; }
+
+  function go() {
+    var best = -1, bestMask = 0, bestN = 10, k, m, n;
+    for (k = 0; k < 81; k++) {
+      if (grid[k]) continue;
+      m = ~(rows[ROW[k]] | cols[COL[k]] | boxes[BOX[k]]) & 0x3FE;
+      n = bitCount(m);
+      if (n < bestN) { bestN = n; best = k; bestMask = m; if (n <= 1) break; }
+    }
+    if (best < 0) { count++; if (!result) result = grid.slice(); return count >= limit; }
+    if (bestN === 0) return false;
+    var opts = [], d;
+    for (d = 1; d <= 9; d++) if (bestMask & (1 << d)) opts.push(d);
+    if (randomise) G.shuffle(opts);
+    for (var q = 0; q < opts.length; q++) {
+      d = opts[q]; var bit = 1 << d;
+      grid[best] = d; rows[ROW[best]] |= bit; cols[COL[best]] |= bit; boxes[BOX[best]] |= bit;
+      var stop = go();
+      grid[best] = 0; rows[ROW[best]] &= ~bit; cols[COL[best]] &= ~bit; boxes[BOX[best]] &= ~bit;
+      if (stop) return true;
+    }
+    return false;
+  }
+  go();
+  return { count: count, grid: result };
+}
+
+function makePuzzle(givens) {
+  var empty = [], i;
+  for (i = 0; i < 81; i++) empty[i] = 0;
+  var full = solve(empty, 1, true).grid;
+  var puz = full.slice(), order = [], left = 81;
+  for (i = 0; i < 81; i++) order.push(i);
+  G.shuffle(order);
+  for (i = 0; i < 81 && left > givens; i++) {
+    var c = order[i], keep = puz[c];
+    puz[c] = 0;
+    if (solve(puz.slice(), 2, false).count !== 1) puz[c] = keep; else left--;
+  }
+  return { sol: full, giv: puz };
+}
+
+/* ---------- game state ---------- */
+function newGame(level) {
+  say('Making a puzzle...');
+  G.$('stats').textContent = '';
+  setTimeout(function () {
+    var m = makePuzzle(LEVELS[level].givens);
+    P = { level: level, sol: m.sol, giv: m.giv, val: m.giv.slice(), hints: 0, undo: [] };
+    cur = -1; showBad = false; hintCell = -1;
+    save(); render(); say(HELP);
+  }, 30);
+}
+function save() { G.store.set('sudoku', P); }
+function validSave(x) {
+  return x && x.sol && x.giv && x.val && x.sol.length === 81 && x.giv.length === 81 && x.val.length === 81 && x.undo && LEVELS[x.level];
+}
+
+function conflicts(i) {
+  var v = P.val[i], k;
+  if (!v) return false;
+  for (k = 0; k < PEERS[i].length; k++) if (P.val[PEERS[i][k]] === v) return true;
+  return false;
+}
+function solved() {
+  for (var i = 0; i < 81; i++) if (P.val[i] !== P.sol[i]) return false;
+  return true;
+}
+function filled() { for (var i = 0; i < 81; i++) if (!P.val[i]) return false; return true; }
+
+function put(i, v) {
+  if (P.giv[i]) return;
+  if (P.val[i] === v) return;
+  P.undo.push([i, P.val[i]]);
+  if (P.undo.length > 400) P.undo.shift();
+  P.val[i] = v;
+  hintCell = -1; showBad = false;
+  save(); render();
+  if (filled()) {
+    if (solved()) {
+      G.store.del('sudoku');
+      G.banner('You solved it!', 'Every square is right. Well done.', [{ label: 'New ' + LEVELS[P.level].name + ' puzzle', fn: function () { newGame(P.level); } }, { label: 'Pick another level', fn: function () { G.hideBanner(); } }]);
+    } else {
+      say('Every square is filled, but something is not right. Tap Check to see which numbers are wrong.');
+    }
+  }
+}
+
+/* ---------- screen ---------- */
+function build() {
+  var tb = document.createElement('tbody'), r, c, tr, td;
+  cells = [];
+  for (r = 0; r < 9; r++) {
+    tr = document.createElement('tr');
+    for (c = 0; c < 9; c++) {
+      td = document.createElement('td');
+      td.setAttribute('data-i', r * 9 + c);
+      if (c === 2 || c === 5) td.className = 'r3';
+      if (r === 2 || r === 5) td.className += ' b3';
+      tr.appendChild(td); cells.push(td);
+    }
+    tb.appendChild(tr);
+  }
+  board.appendChild(tb);
+  var lv = G.$('lvl'), i;
+  for (i = 0; i < LEVELS.length; i++) {
+    var b = G.el('button', 'btn', LEVELS[i].name); b.type = 'button'; b.setAttribute('data-l', i); lv.appendChild(b);
+  }
+  var pad = G.$('pad'), n;
+  for (n = 1; n <= 9; n++) {
+    var pb = G.el('button', 'btn numb', String(n)); pb.type = 'button'; pb.setAttribute('data-n', n);
+    var sm = G.el('small', '', ''); pb.appendChild(sm);
+    pad.appendChild(pb); padBtns[n] = pb;
+  }
+}
+
+function size() {
+  var avail = Math.min(G.width(document.body) - 24, 640, Math.max(300, (window.innerHeight || 800) - 410));
+  var cs = Math.max(30, Math.floor((avail - 8) / 9));
+  var fs = Math.round(cs * 0.62), i;
+  board.style.width = (cs * 9 + 8) + 'px';
+  for (i = 0; i < 81; i++) { cells[i].style.width = cs + 'px'; cells[i].style.height = cs + 'px'; cells[i].style.fontSize = fs + 'px'; }
+}
+
+function render() {
+  var i, n, counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], v = cur >= 0 ? P.val[cur] : 0, cn;
+  for (i = 0; i < 81; i++) {
+    cn = (cells[i].className.match(/\b(r3|b3)\b/g) || []).join(' ');
+    var val = P.val[i];
+    if (val) counts[val]++;
+    if (P.giv[i]) cn += ' given'; else if (val) cn += ' mine';
+    if (cur >= 0) {
+      if (i === cur) cn += ' sel';
+      else if (v && val === v) cn += ' same';
+      else if (ROW[i] === ROW[cur] || COL[i] === COL[cur] || BOX[i] === BOX[cur]) cn += ' peer';
+    }
+    if (showBad && val && !P.giv[i] && val !== P.sol[i]) cn += ' bad';
+    else if (!showBad && !P.giv[i] && val && conflicts(i)) cn += ' bad';
+    if (i === hintCell) cn += ' hint';
+    cells[i].className = cn;
+    cells[i].textContent = val ? String(val) : '';
+  }
+  for (n = 1; n <= 9; n++) {
+    var left = 9 - counts[n];
+    padBtns[n].firstChild.nodeValue = String(n);
+    padBtns[n].lastChild.textContent = left > 0 ? left + ' left' : 'done';
+    padBtns[n].className = 'btn numb' + (left <= 0 ? ' off' : '');
+  }
+  var lb = G.$('lvl').childNodes;
+  for (i = 0; i < lb.length; i++) lb[i].className = 'btn' + (i === P.level ? ' on' : '');
+  G.$('undo').className = 'btn' + (P.undo.length ? '' : ' off');
+  G.$('stats').textContent = LEVELS[P.level].name + (P.hints ? ' \u2022 hints used: ' + P.hints : '');
+}
+
+/* ---------- taps ---------- */
+board.addEventListener('click', function (e) {
+  var t = e.target;
+  while (t && t !== board && !t.getAttribute('data-i')) t = t.parentNode;
+  if (!t || t === board) return;
+  cur = parseInt(t.getAttribute('data-i'), 10);
+  say(P.giv[cur] ? 'That number is part of the puzzle. Tap another square.' : HELP);
+  render();
+});
+G.$('pad').addEventListener('click', function (e) {
+  var t = e.target;
+  while (t && t !== this && !t.getAttribute('data-n')) t = t.parentNode;
+  if (!t || t === this) return;
+  if (cur < 0) { say('First tap a square, then tap a number.'); return; }
+  if (P.giv[cur]) { say('That number is part of the puzzle. Tap an empty square.'); return; }
+  put(cur, parseInt(t.getAttribute('data-n'), 10));
+  if (!filled()) say(HELP);
+});
+G.$('erase').addEventListener('click', function () {
+  if (cur < 0 || P.giv[cur]) { say('Tap one of your own numbers first, then tap Erase.'); return; }
+  put(cur, 0);
+});
+G.$('undo').addEventListener('click', function () {
+  if (!P.undo.length) { say('Nothing to undo yet.'); return; }
+  var u = P.undo.pop();
+  P.val[u[0]] = u[1]; cur = u[0]; hintCell = -1; showBad = false;
+  save(); render(); say(HELP);
+});
+G.$('hint').addEventListener('click', function () {
+  var i, pick = -1;
+  if (cur >= 0 && !P.giv[cur] && P.val[cur] !== P.sol[cur]) pick = cur;
+  if (pick < 0) { var opts = []; for (i = 0; i < 81; i++) if (P.val[i] !== P.sol[i]) opts.push(i); if (opts.length) pick = opts[G.rand(opts.length)]; }
+  if (pick < 0) { say('Nothing left to fill in.'); return; }
+  P.undo.push([pick, P.val[pick]]);
+  P.val[pick] = P.sol[pick]; P.hints++; cur = pick; hintCell = pick; showBad = false;
+  save(); render();
+  say('The green square is filled in for you.');
+  if (filled() && solved()) { put(pick, P.sol[pick] === 0 ? 1 : P.sol[pick]); }
+});
+G.$('check').addEventListener('click', function () {
+  var bad = 0, i;
+  for (i = 0; i < 81; i++) if (!P.giv[i] && P.val[i] && P.val[i] !== P.sol[i]) bad++;
+  showBad = true; hintCell = -1; render();
+  say(bad ? (bad === 1 ? '1 number is wrong. It is shown in red.' : bad + ' numbers are wrong. They are shown in red.') : 'Everything you have put in so far is right.');
+});
+G.$('new').addEventListener('click', function () {
+  if (P && P.undo.length && !filled() && !window.confirm('Start a new puzzle? The one you are working on will be lost.')) return;
+  newGame(P ? P.level : 0);
+});
+G.$('lvl').addEventListener('click', function (e) {
+  var t = e.target, l = t && t.getAttribute ? t.getAttribute('data-l') : null;
+  if (l === null || l === undefined) return;
+  l = parseInt(l, 10);
+  if (l === P.level) return;
+  if (P.undo.length && !filled() && !window.confirm('Start a new ' + LEVELS[l].name + ' puzzle? The one you are working on will be lost.')) return;
+  newGame(l);
+});
+
+/* ---------- start ---------- */
+build();
+size();
+var saved = G.store.get('sudoku');
+if (validSave(saved)) { P = saved; render(); say(HELP); } else {
+  P = { level: 0, sol: [], giv: [], val: [], hints: 0, undo: [] };
+  for (var z = 0; z < 81; z++) { P.sol.push(0); P.giv.push(0); P.val.push(0); }
+  render(); newGame(0);
+}
+G.onResize(size);
+window.addEventListener('orientationchange', function () { setTimeout(size, 300); });
+})();
+</script>
+</body>
+</html>

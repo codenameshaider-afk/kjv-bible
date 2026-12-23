@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solitaire</title>
+<link rel="stylesheet" href="base.css">
+<style>
+#table{position:relative;width:100%;max-width:820px;margin:0 auto;-webkit-user-select:none;user-select:none}
+.slot,.card{position:absolute;border-radius:9px}
+.slot{border:3px dashed #9db3b3;background:rgba(255,255,255,.35);color:#9db3b3;text-align:center;font-size:2rem}
+.slot.ok,.card.ok{box-shadow:0 0 0 5px #2f8f4e}
+.card{background:#fff;border:2px solid #7f9494;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.card.down{background:#123f3c;border:3px solid #f3f6f5;box-shadow:0 0 0 2px #123f3c}
+.card.down .cr,.card.down .cs{display:none}
+.card.red{color:#b3261e}
+.card.blk{color:#17262e}
+.card.sel{box-shadow:0 0 0 5px #e9b949;border-color:#e9b949}
+.cr{position:absolute;left:5%;top:2%;font-weight:700;line-height:1.05;white-space:nowrap}
+.cs{position:absolute;right:6%;bottom:3%;opacity:.9;line-height:1}
+.mode{min-height:56px}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="../home/#games">Games</a><h1>Solitaire</h1><button class="btn" id="new" type="button">New game</button></div>
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div id="table"></div>
+  <div class="msg" id="msg"></div>
+  <div class="row">
+    <button class="btn" id="undo" type="button">Undo</button>
+    <button class="btn" id="mode" type="button">Draw 1 card</button>
+    <button class="btn primary" id="finish" type="button" hidden>Finish it for me</button>
+  </div>
+</div>
+<script src="base.js"></script>
+<script>
+(function () {
+'use strict';
+var SUITS = ['\u2660', '\u2665', '\u2666', '\u2663'];
+var RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+var area = G.$('table'), msgEl = G.$('msg');
+var S = null, sel = null, undoStack = [], busy = false;
+var HELP = 'Tap a card to pick it up, then tap where it should go. Tap it again to send it to the top row.';
+
+function isRed(c) { return c.s === 1 || c.s === 2; }
+function say(t) { msgEl.textContent = t; }
+
+function deal(draw) {
+  var d = [], s, r, i, j, c;
+  for (s = 0; s < 4; s++) for (r = 1; r <= 13; r++) d.push({ s: s, r: r, up: false });
+  G.shuffle(d);
+  S = { stock: [], waste: [], found: [[], [], [], []], tab: [[], [], [], [], [], [], []], draw: draw, moves: 0 };
+  for (i = 0; i < 7; i++) for (j = 0; j <= i; j++) { c = d.pop(); c.up = (j === i); S.tab[i].push(c); }
+  S.stock = d;
+  undoStack = []; sel = null;
+}
+
+function valid(x) {
+  if (!x || !x.tab || x.tab.length !== 7 || !x.found || x.found.length !== 4 || !x.stock || !x.waste) return false;
+  if (x.draw !== 1 && x.draw !== 3) return false;
+  var n = x.stock.length + x.waste.length, i;
+  for (i = 0; i < 7; i++) n += x.tab[i].length;
+  for (i = 0; i < 4; i++) n += x.found[i].length;
+  return n === 52;
+}
+function save() { G.store.set('solitaire', S); }
+
+/* ---- rules ---- */
+function canFound(c) { var f = S.found[c.s]; return f.length === c.r - 1; }
+function canTab(c, col) {
+  if (!col.length) return c.r === 13;
+  var t = col[col.length - 1];
+  return t.up && isRed(t) !== isRed(c) && t.r === c.r + 1;
+}
+function selCards() {
+  if (!sel) return [];
+  if (sel.pile === 'waste') return S.waste.length ? [S.waste[S.waste.length - 1]] : [];
+  return S.tab[sel.i].slice(sel.k);
+}
+function canTarget(pile, i) {
+  var cs = selCards();
+  if (!cs.length) return false;
+  if (pile === 'found') return cs.length === 1 && cs[0].s === i && canFound(cs[0]);
+  if (sel.pile === 'tab' && sel.i === i) return false;
+  return canTab(cs[0], S.tab[i]);
+}
+
+function snapshot() { undoStack.push(JSON.stringify(S)); if (undoStack.length > 300) undoStack.shift(); }
+
+function takeSelected() {
+  var cs;
+  if (sel.pile === 'waste') cs = [S.waste.pop()];
+  else {
+    cs = S.tab[sel.i].splice(sel.k);
+    var col = S.tab[sel.i];
+    if (col.length && !col[col.length - 1].up) col[col.length - 1].up = true;
+  }
+  return cs;
+}
+function moveTo(pile, i) {
+  snapshot();
+  var cs = takeSelected(), k;
+  for (k = 0; k < cs.length; k++) (pile === 'found' ? S.found[i] : S.tab[i]).push(cs[k]);
+  S.moves++;
+  sel = null;
+  after();
+}
+function sendUp() {
+  var cs = selCards();
+  if (cs.length === 1 && canFound(cs[0])) { moveTo('found', cs[0].s); return true; }
+  return false;
+}
+
+function drawFromStock() {
+  snapshot();
+  var n, c;
+  if (S.stock.length) {
+    for (n = 0; n < S.draw && S.stock.length; n++) { c = S.stock.pop(); c.up = true; S.waste.push(c); }
+  } else {
+    while (S.waste.length) { c = S.waste.pop(); c.up = false; S.stock.push(c); }
+  }
+  S.moves++;
+  sel = null;
+  after();
+}
+
+function won() { return S.found[0].length + S.found[1].length + S.found[2].length + S.found[3].length === 52; }
+function canFinish() {
+  if (S.stock.length || S.waste.length) return false;
+  for (var i = 0; i < 7; i++) for (var j = 0; j < S.tab[i].length; j++) if (!S.tab[i][j].up) return false;
+  return !won();
+}
+
+function after() {
+  save();
+  render();
+  if (won()) {
+    G.store.del('solitaire');
+    G.banner('You won!', 'Every card is in the top row. Moves: ' + S.moves + '.', [{ label: 'New game', fn: newGame }]);
+  }
+}
+
+/* ---- taps ---- */
+area.addEventListener('click', function (e) {
+  if (busy) return;
+  var t = e.target;
+  while (t && t !== area && !t.getAttribute('data-p')) t = t.parentNode;
+  if (!t || t === area) { return; }
+  var pile = t.getAttribute('data-p'), i = parseInt(t.getAttribute('data-i'), 10), k = parseInt(t.getAttribute('data-k'), 10);
+  if (isNaN(k)) k = -1;
+
+  if (pile === 'stock') { drawFromStock(); say(HELP); return; }
+
+  if (pile === 'waste') {
+    if (!S.waste.length) return;
+    if (sel && sel.pile === 'waste') { if (!sendUp()) { sel = null; say(HELP); render(); } return; }
+    sel = { pile: 'waste' }; say('Now tap where it goes.'); render(); return;
+  }
+
+  if (pile === 'found') {
+    if (sel && canTarget('found', i)) moveTo('found', i);
+    else if (sel) { say('That card does not go there.'); }
+    return;
+  }
+
+  /* a column of the table */
+  var col = S.tab[i];
+  if (sel && sel.pile === 'tab' && sel.i === i && sel.k === k) { if (!sendUp()) { sel = null; say(HELP); render(); } return; }
+  if (sel && canTarget('tab', i)) { moveTo('tab', i); return; }
+  if (k >= 0 && col[k] && col[k].up) { sel = { pile: 'tab', i: i, k: k }; say('Now tap where it goes.'); render(); return; }
+  if (sel) { say('That card does not go there. Tap a different place, or tap the card again to put it down.'); }
+});
+
+/* ---- drawing ---- */
+function render() {
+  var W = G.width(area), gap = Math.max(6, Math.round(W * 0.014));
+  var cw = Math.min(124, Math.floor((W - 6 * gap) / 7)), ch = Math.round(cw * 1.4);
+  var left0 = Math.round((W - (7 * cw + 6 * gap)) / 2);
+  var topY = 0, tabY = ch + gap * 2;
+  var dDown = Math.max(9, Math.round(ch * 0.1)), dUp = Math.max(24, Math.round(ch * 0.3));
+  var maxH = Math.max(ch * 3, (window.innerHeight || 700) - 230);
+  var fs = Math.round(cw * 0.3), big = Math.round(cw * 0.46);
+  area.textContent = '';
+  var tallest = 0;
+
+  function xOf(c) { return left0 + c * (cw + gap); }
+  function place(d, x, y) { d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = cw + 'px'; d.style.height = ch + 'px'; }
+  function slot(x, y, pile, i, label, ok) {
+    var d = document.createElement('div');
+    d.className = 'slot' + (ok ? ' ok' : '');
+    place(d, x, y);
+    d.style.lineHeight = (ch - 6) + 'px';
+    d.textContent = label || '';
+    d.setAttribute('data-p', pile); d.setAttribute('data-i', i);
+    area.appendChild(d);
+  }
+  function card(c, x, y, pile, i, k, extra) {
+    var d = document.createElement('div');
+    d.className = 'card ' + (c.up ? (isRed(c) ? 'red' : 'blk') : 'down') + (extra ? ' ' + extra : '');
+    place(d, x, y);
+    if (pile) { d.setAttribute('data-p', pile); d.setAttribute('data-i', i); d.setAttribute('data-k', k); }
+    if (c.up) {
+      var a = document.createElement('span'); a.className = 'cr'; a.style.fontSize = fs + 'px';
+      a.textContent = RANKS[c.r] + SUITS[c.s];
+      var b = document.createElement('span'); b.className = 'cs'; b.style.fontSize = big + 'px';
+      b.textContent = SUITS[c.s];
+      d.appendChild(a); d.appendChild(b);
+    }
+    area.appendChild(d);
+    return d;
+  }
+
+  /* stock */
+  if (S.stock.length) card(S.stock[S.stock.length - 1], xOf(0), topY, 'stock', 0, 0);
+  else slot(xOf(0), topY, 'stock', 0, '\u21BB');
+  /* waste (draw 3 fans out a little) */
+  var w = S.waste, shown = Math.min(S.draw, w.length), n;
+  slot(xOf(1), topY, 'waste', 0, '');
+  for (n = 0; n < shown; n++) {
+    var idx = w.length - shown + n, isTop = (idx === w.length - 1);
+    card(w[idx], xOf(1) + n * Math.round(cw * 0.22), topY, isTop ? 'waste' : null, 0, 0, isTop && sel && sel.pile === 'waste' ? 'sel' : '');
+  }
+  /* foundations: one pile for each suit, in the order spade, heart, diamond, club */
+  var s;
+  for (s = 0; s < 4; s++) {
+    var f = S.found[s], okF = sel && canTarget('found', s);
+    if (f.length) card(f[f.length - 1], xOf(3 + s), topY, 'found', s, f.length - 1, okF ? 'ok' : '');
+    else slot(xOf(3 + s), topY, 'found', s, SUITS[s], okF);
+  }
+  /* table */
+  var i, j, y, col, downs, ups, dy, c;
+  for (i = 0; i < 7; i++) {
+    col = S.tab[i];
+    var okT = sel && canTarget('tab', i);
+    if (!col.length) { slot(xOf(i), tabY, 'tab', i, '', okT); continue; }
+    downs = 0; for (j = 0; j < col.length; j++) if (!col[j].up) downs++;
+    ups = col.length - downs;
+    dy = dUp;
+    if (ups > 1) { var need = downs * dDown + (ups - 1) * dUp + ch; if (need > maxH) dy = Math.max(20, Math.floor((maxH - ch - downs * dDown) / (ups - 1))); }
+    y = tabY;
+    for (j = 0; j < col.length; j++) {
+      c = col[j];
+      var isSel = sel && sel.pile === 'tab' && sel.i === i && j >= sel.k;
+      var last = (j === col.length - 1);
+      card(c, xOf(i), y, 'tab', i, j, (isSel ? 'sel ' : '') + (last && okT ? 'ok' : ''));
+      y += c.up ? dy : dDown;
+    }
+    tallest = Math.max(tallest, y - (col[col.length - 1].up ? dy : dDown) + ch);
+  }
+  area.style.height = Math.max(tallest, tabY + ch) + gap + 'px';
+  G.$('stats').textContent = 'Moves: ' + S.moves;
+  G.$('mode').textContent = S.draw === 3 ? 'Draw 3 cards' : 'Draw 1 card';
+  G.$('finish').hidden = !canFinish();
+  G.$('undo').className = 'btn' + (undoStack.length ? '' : ' off');
+}
+
+/* ---- buttons ---- */
+function newGame() { G.hideBanner(); deal(S ? S.draw : 1); say(HELP); save(); render(); }
+G.$('new').addEventListener('click', function () {
+  if (S && S.moves > 0 && !won() && !window.confirm('Start a new game? The game you are playing will be lost.')) return;
+  newGame();
+});
+G.$('undo').addEventListener('click', function () {
+  if (!undoStack.length) { say('Nothing to undo yet.'); return; }
+  S = JSON.parse(undoStack.pop()); sel = null; say(HELP); save(); render();
+});
+G.$('mode').addEventListener('click', function () {
+  var next = S.draw === 3 ? 1 : 3;
+  if (S.moves > 0 && !won() && !window.confirm('Change to drawing ' + next + ' card' + (next === 1 ? '' : 's') + '? This starts a new game.')) return;
+  deal(next); say(HELP); save(); render();
+});
+G.$('finish').addEventListener('click', function () {
+  busy = true; G.$('finish').hidden = true; sel = null;
+  (function step() {
+    var moved = false, i, c;
+    for (i = 0; i < 7 && !moved; i++) {
+      var col = S.tab[i];
+      if (col.length) { c = col[col.length - 1]; if (canFound(c)) { sel = { pile: 'tab', i: i, k: col.length - 1 }; moveTo('found', c.s); moved = true; } }
+    }
+    if (moved && !won()) setTimeout(step, 140); else busy = false;
+  })();
+});
+
+/* ---- start ---- */
+var saved = G.store.get('solitaire');
+if (valid(saved)) { S = saved; if (won()) deal(S.draw); } else { deal(1); }
+say(HELP);
+save();
+render();
+G.onResize(render);
+})();
+</script>
+</body>
+</html>

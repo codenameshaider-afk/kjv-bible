@@ -10,7 +10,9 @@ const CACHE = 'kjv-bible-' + VERSION;
 const CORE = ['./', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'precache.json',
   'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
   'home/', 'home/index.html', 'home/links.js', 'home/manifest.webmanifest',
-  'home/apple-touch-icon.png', 'home/icon-192.png', 'home/icon-512.png'];
+  'home/apple-touch-icon.png', 'home/icon-192.png', 'home/icon-512.png',
+  'games/base.css', 'games/base.js', 'games/solitaire.html', 'games/sudoku.html',
+  'games/wordsearch.html', 'games/memory.html'];
 const SHELL = new Set(['', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'precache.json']);
 
 self.addEventListener('install', e => {
@@ -43,9 +45,10 @@ self.addEventListener('fetch', e => {
   else e.respondWith(cacheFirst(e, key));
 });
 
-/* The home page and its lists (home/index.html, home/links.js): same treatment as the Bible page. */
+/* The home page, its lists and the games (home/index.html, home/links.js, games/*): same treatment as the Bible page. */
 function isHomePage(path) {
-  return path.indexOf('/home/') !== -1 && /\.(html|js|webmanifest)$/.test(path);
+  return (path.indexOf('/home/') !== -1 && /\.(html|js|webmanifest)$/.test(path)) ||
+    (path.indexOf('/games/') !== -1 && /\.(html|js|css)$/.test(path));
 }
 
 /* The page, icons and file list: show the saved copy at once, refresh it quietly for next time. */

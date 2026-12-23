@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory match</title>
+<link rel="stylesheet" href="base.css">
+<style>
+#cards{font-size:0;text-align:center;margin:8px auto 0}
+.mc{display:inline-block;vertical-align:top;position:relative;border-radius:14px;border:4px solid #123f3c;background:#123f3c;color:#e9b949;text-align:center;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.mc .face{display:none}
+.mc .q{display:block}
+.mc.up,.mc.done{background:#fff;color:#17262e}
+.mc.up .face,.mc.done .face{display:block}
+.mc.up .q,.mc.done .q{display:none}
+.mc.done{border-color:#2f8f4e;background:#e3f4e8}
+.mc.up{border-color:#e9b949}
+.lvl .btn{padding:0 16px}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="../home/#games">Games</a><h1>Memory match</h1><button class="btn" id="new" type="button">New game</button></div>
+<div class="wrap">
+  <div class="row lvl" id="lvl"></div>
+  <div class="stats" id="stats"></div>
+  <div id="cards"></div>
+  <div class="msg" id="msg"></div>
+</div>
+<script src="base.js"></script>
+<script>
+(function () {
+'use strict';
+var LEVELS = [
+  { name: 'Easy', pairs: 6, cols: 4 },
+  { name: 'Medium', pairs: 8, cols: 4 },
+  { name: 'Hard', pairs: 12, cols: 6 }
+];
+var PICS = ['\uD83D\uDC11', '\uD83D\uDD4A\uFE0F', '\u2B50', '\uD83C\uDF5E', '\uD83C\uDF08', '\u26F5', '\uD83D\uDC1F', '\uD83D\uDCD6', '\uD83C\uDF34', '\uD83C\uDF47', '\uD83C\uDF3E', '\uD83D\uDC51', '\uD83E\uDD81', '\uD83D\uDD14', '\uD83D\uDD6F\uFE0F', '\uD83C\uDF84'];
+var area = G.$('cards'), msgEl = G.$('msg');
+var P = null, els = [], first = -1, locked = false, timer = null;
+var HELP = 'Tap a card to turn it over. Find two that match.';
+
+function say(t) { msgEl.textContent = t; }
+function best() { return G.store.get('memory.best') || {}; }
+
+function newGame(level) {
+  G.hideBanner();
+  clearTimeout(timer); locked = false; first = -1;
+  var n = LEVELS[level].pairs, pics = G.shuffle(PICS.slice()).slice(0, n), deck = [], i;
+  for (i = 0; i < n; i++) { deck.push(pics[i]); deck.push(pics[i]); }
+  G.shuffle(deck);
+  var done = []; for (i = 0; i < deck.length; i++) done.push(false);
+  P = { level: level, deck: deck, done: done, moves: 0 };
+  save(); build(); size(); render(); say(HELP);
+}
+function save() { G.store.set('memory', P); }
+function validSave(x) {
+  if (!x || !x.deck || !x.done || !LEVELS[x.level] || x.deck.length !== LEVELS[x.level].pairs * 2 || x.done.length !== x.deck.length) return false;
+  for (var i = 0; i < x.deck.length; i++) if (typeof x.deck[i] !== 'string') return false;
+  return true;
+}
+function allDone() { for (var i = 0; i < P.done.length; i++) if (!P.done[i]) return false; return true; }
+
+function build() {
+  var i;
+  area.innerHTML = '';
+  els = [];
+  for (i = 0; i < P.deck.length; i++) {
+    var d = G.el('div', 'mc'), q = G.el('span', 'q', '?'), f = G.el('span', 'face', P.deck[i]);
+    d.setAttribute('data-i', i);
+    d.appendChild(q); d.appendChild(f);
+    area.appendChild(d); els.push(d);
+  }
+  var lv = G.$('lvl');
+  if (!lv.firstChild) {
+    for (i = 0; i < LEVELS.length; i++) { var b = G.el('button', 'btn', LEVELS[i].name); b.type = 'button'; b.setAttribute('data-l', i); lv.appendChild(b); }
+  }
+}
+
+function size() {
+  if (!P) return;
+  var L = LEVELS[P.level], total = P.deck.length, cols = L.cols, rows = Math.ceil(total / cols);
+  var W = Math.min(G.width(document.body) - 24, 720), H = Math.max(300, (window.innerHeight || 800) - 270);
+  /* on a tall, narrow screen use fewer columns so the cards stay big */
+  var m = 8, cs = Math.min(Math.floor((W - cols * 2 * m) / cols), Math.floor((H - rows * 2 * m) / rows), 180);
+  if (cs < 70 && cols > 3) { cols = 4; rows = Math.ceil(total / cols); cs = Math.min(Math.floor((W - cols * 2 * m) / cols), Math.floor((H - rows * 2 * m) / rows), 180); }
+  cs = Math.max(cs, 56);
+  area.style.width = (cols * (cs + 2 * m)) + 'px';
+  var i;
+  for (i = 0; i < els.length; i++) {
+    var s = els[i].style;
+    s.width = cs + 'px'; s.height = cs + 'px'; s.margin = m + 'px';
+    s.fontSize = Math.round(cs * 0.5) + 'px'; s.lineHeight = (cs - 8) + 'px';
+  }
+}
+
+function render() {
+  var i, nowUp = {};
+  if (first >= 0) nowUp[first] = true;
+  if (second >= 0) nowUp[second] = true;
+  for (i = 0; i < els.length; i++) els[i].className = 'mc' + (P.done[i] ? ' done' : (nowUp[i] ? ' up' : ''));
+  var left = 0; for (i = 0; i < P.done.length; i++) if (!P.done[i]) left++;
+  var b = best()[P.level];
+  G.$('stats').textContent = 'Moves: ' + P.moves + ' \u2022 Pairs left: ' + (left / 2) + (b ? ' \u2022 Your best: ' + b + ' moves' : '');
+  var lb = G.$('lvl').childNodes;
+  for (i = 0; i < lb.length; i++) lb[i].className = 'btn' + (i === P.level ? ' on' : '');
+}
+
+var second = -1;
+function flip(i) {
+  if (locked || P.done[i] || i === first) return;
+  if (first < 0) { first = i; render(); say('Now turn over a second card.'); return; }
+  second = i; P.moves++; render();
+  if (P.deck[first] === P.deck[second]) {
+    P.done[first] = true; P.done[second] = true; first = -1; second = -1;
+    save(); render();
+    if (allDone()) { win(); } else say('A match! Keep going.');
+    return;
+  }
+  save(); locked = true; say('Not a match. Remember where they are.');
+  timer = setTimeout(function () { first = -1; second = -1; locked = false; render(); say(HELP); }, 1000);
+}
+
+function win() {
+  var b = best(), k = P.level, text = 'You found every pair in ' + P.moves + ' moves.';
+  if (!b[k] || P.moves < b[k]) { b[k] = P.moves; G.store.set('memory.best', b); text += ' That is your best so far.'; }
+  G.store.del('memory');
+  render();
+  G.banner('You matched them all!', text, [{ label: 'Play again', fn: function () { newGame(P.level); } }]);
+}
+
+area.addEventListener('click', function (e) {
+  var t = e.target;
+  while (t && t !== area && !t.getAttribute('data-i')) t = t.parentNode;
+  if (!t || t === area) return;
+  flip(parseInt(t.getAttribute('data-i'), 10));
+});
+G.$('lvl').addEventListener('click', function (e) {
+  var l = e.target && e.target.getAttribute ? e.target.getAttribute('data-l') : null;
+  if (l === null) return;
+  l = parseInt(l, 10);
+  if (l === P.level) return;
+  if (P.moves > 0 && !allDone() && !window.confirm('Start a new ' + LEVELS[l].name + ' game? The one you are playing will be lost.')) return;
+  newGame(l);
+});
+G.$('new').addEventListener('click', function () {
+  if (P.moves > 0 && !allDone() && !window.confirm('Start a new game? The one you are playing will be lost.')) return;
+  newGame(P.level);
+});
+
+var saved = G.store.get('memory');
+if (validSave(saved) && !(function () { for (var i = 0; i < saved.done.length; i++) if (!saved.done[i]) return false; return true; })()) { P = saved; build(); size(); render(); say(HELP); }
+else newGame(0);
+G.onResize(size);
+window.addEventListener('orientationchange', function () { setTimeout(size, 300); });
+})();
+</script>
+</body>
+</html>

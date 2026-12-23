@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible word search</title>
+<link rel="stylesheet" href="base.css">
+<style>
+#grid{margin:0 auto;border-collapse:collapse;background:#fff;border:3px solid #17262e;table-layout:fixed}
+#grid td{padding:0;border:1px solid #d3dedd;text-align:center;vertical-align:middle;font-weight:700;color:#17262e;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+#grid td.f0{background:#bfe5c9}
+#grid td.f1{background:#cfe0ff}
+#grid td.f2{background:#f9d6e0}
+#grid td.f3{background:#ffe3a3}
+#grid td.f4{background:#e2d3f5}
+#grid td.f5{background:#ffd2b3}
+#grid td.hintc{background:#7fd39a;box-shadow:inset 0 0 0 4px #1f7a3d}
+#grid td.sel{background:#e9b949}
+#words{list-style:none;margin:14px 0 4px;padding:0;text-align:center}
+#words li{display:inline-block;margin:4px 5px;padding:6px 14px;border:2px solid #9db3b3;border-radius:999px;background:#fff;font-size:1rem;font-weight:700;letter-spacing:.03em}
+#words li.found{text-decoration:line-through;color:#5d6f77;background:#e3efed;border-color:#e3efed}
+#theme{min-height:56px;max-width:90%;margin:4px 5px;padding:0 12px;border:3px solid #17262e;border-radius:12px;background:#fff;color:#17262e;font-size:18px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="../home/#games">Games</a><h1>Bible word search</h1><button class="btn" id="new" type="button">New puzzle</button></div>
+<div class="wrap">
+  <div class="row"><select id="theme" aria-label="Choose a theme"></select><button class="btn" id="back" type="button"></button></div>
+  <div class="stats" id="stats"></div>
+  <table id="grid"></table>
+  <div class="msg" id="msg"></div>
+  <ul id="words"></ul>
+  <div class="row"><button class="btn" id="hint" type="button">Show me a word</button></div>
+</div>
+<script src="base.js"></script>
+<script>
+(function () {
+'use strict';
+var THEMES = [
+  { id: 'ot', name: 'Books of the Old Testament', words: ['GENESIS', 'EXODUS', 'LEVITICUS', 'NUMBERS', 'DEUTERONOMY', 'JOSHUA', 'JUDGES', 'RUTH', 'EZRA', 'NEHEMIAH', 'ESTHER', 'JOB', 'PSALMS', 'PROVERBS', 'ECCLESIASTES', 'ISAIAH', 'JEREMIAH', 'LAMENTATIONS', 'EZEKIEL', 'DANIEL', 'HOSEA', 'JOEL', 'AMOS', 'OBADIAH', 'JONAH', 'MICAH', 'NAHUM', 'HABAKKUK', 'ZEPHANIAH', 'HAGGAI', 'ZECHARIAH', 'MALACHI'] },
+  { id: 'nt', name: 'Books of the New Testament', words: ['MATTHEW', 'MARK', 'LUKE', 'JOHN', 'ACTS', 'ROMANS', 'CORINTHIANS', 'GALATIANS', 'EPHESIANS', 'PHILIPPIANS', 'COLOSSIANS', 'THESSALONIANS', 'TIMOTHY', 'TITUS', 'PHILEMON', 'HEBREWS', 'JAMES', 'PETER', 'JUDE', 'REVELATION'] },
+  { id: 'fruit', name: 'Fruit of the Spirit', words: ['LOVE', 'JOY', 'PEACE', 'LONGSUFFERING', 'GENTLENESS', 'GOODNESS', 'FAITH', 'MEEKNESS', 'TEMPERANCE'] },
+  { id: 'psalm', name: 'Psalm 23', words: ['SHEPHERD', 'WANT', 'PASTURES', 'WATERS', 'SOUL', 'RIGHTEOUSNESS', 'VALLEY', 'SHADOW', 'DEATH', 'EVIL', 'ROD', 'STAFF', 'COMFORT', 'TABLE', 'ENEMIES', 'ANOINTEST', 'CUP', 'MERCY', 'HOUSE', 'LORD'] },
+  { id: 'disc', name: 'The disciples', words: ['PETER', 'ANDREW', 'JAMES', 'JOHN', 'PHILIP', 'BARTHOLOMEW', 'THOMAS', 'MATTHEW', 'THADDAEUS', 'SIMON', 'JUDAS'] },
+  { id: 'women', name: 'Women of the Bible', words: ['SARAH', 'REBEKAH', 'RACHEL', 'LEAH', 'RUTH', 'NAOMI', 'ESTHER', 'DEBORAH', 'HANNAH', 'MARY', 'MARTHA', 'ELIZABETH', 'EVE', 'LYDIA', 'DORCAS', 'ABIGAIL', 'MIRIAM', 'HAGAR', 'BATHSHEBA', 'PRISCILLA'] },
+  { id: 'places', name: 'Places in the Bible', words: ['JERUSALEM', 'BETHLEHEM', 'NAZARETH', 'GALILEE', 'JORDAN', 'JERICHO', 'EGYPT', 'BABYLON', 'CANAAN', 'SINAI', 'CAPERNAUM', 'DAMASCUS', 'ANTIOCH', 'EDEN', 'CARMEL', 'HEBRON', 'SAMARIA', 'BETHANY', 'GOLGOTHA', 'NINEVEH', 'CORINTH', 'EPHESUS', 'PATMOS', 'ZION'] },
+  { id: 'xmas', name: 'The first Christmas', words: ['MANGER', 'SHEPHERDS', 'ANGEL', 'STAR', 'BETHLEHEM', 'MARY', 'JOSEPH', 'GABRIEL', 'MAGI', 'GOLD', 'FRANKINCENSE', 'MYRRH', 'EMMANUEL', 'SAVIOUR', 'GLORY', 'HEROD', 'NAZARETH', 'MESSIAH', 'GOSPEL'] },
+  { id: 'parables', name: 'Stories Jesus told', words: ['SOWER', 'SEED', 'MUSTARD', 'LEAVEN', 'TREASURE', 'PEARL', 'NET', 'TARES', 'WHEAT', 'SHEEP', 'COIN', 'PRODIGAL', 'SAMARITAN', 'TALENTS', 'VIRGINS', 'LAMP', 'VINEYARD', 'FIGTREE', 'BUILDERS', 'FOOL'] }
+];
+var DIRS_EASY = [[0, 1], [1, 0], [1, 1]];
+var DIRS_ALL = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
+var COLORS = 6;
+
+var grid = G.$('grid'), msgEl = G.$('msg');
+var P = null, cells = [], selPath = [], pending = null, hintIdx = -1, lastTouch = 0;
+var HELP = 'Touch the first letter of a word and slide your finger to the last letter. Or tap the first letter, then tap the last.';
+
+function say(t) { msgEl.textContent = t; }
+function pickTheme(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return THEMES[0]; }
+
+/* ---------- making a puzzle ---------- */
+function layOut(words, n, dirs, strict) {
+  var g = [], r, c, placed = [], i;
+  for (r = 0; r < n; r++) { g[r] = []; for (c = 0; c < n; c++) g[r][c] = ''; }
+  var sorted = words.slice().sort(function (a, b) { return b.length - a.length; });
+  for (i = 0; i < sorted.length; i++) {
+    var w = sorted[i], L = w.length, ok = false, tries = 0;
+    while (!ok && tries < 400) {
+      tries++;
+      var d = dirs[G.rand(dirs.length)], r0 = G.rand(n), c0 = G.rand(n);
+      var r1 = r0 + d[0] * (L - 1), c1 = c0 + d[1] * (L - 1);
+      if (r1 < 0 || r1 >= n || c1 < 0 || c1 >= n) continue;
+      var fits = true, k;
+      for (k = 0; k < L; k++) {
+        var cur = g[r0 + d[0] * k][c0 + d[1] * k];
+        if (cur !== '' && cur !== w.charAt(k)) { fits = false; break; }
+      }
+      if (!fits) continue;
+      var idxs = [];
+      for (k = 0; k < L; k++) { g[r0 + d[0] * k][c0 + d[1] * k] = w.charAt(k); idxs.push((r0 + d[0] * k) * n + (c0 + d[1] * k)); }
+      placed.push({ w: w, cells: idxs });
+      ok = true;
+    }
+    if (!ok && strict) return null;
+  }
+  return { g: g, placed: placed };
+}
+
+function makePuzzle(themeId, back) {
+  var th = pickTheme(themeId), pool = G.shuffle(th.words.slice()), words = pool.slice(0, 10), longest = 0, i;
+  for (i = 0; i < words.length; i++) if (words[i].length > longest) longest = words[i].length;
+  var n = Math.max(10, Math.min(14, longest + 1));
+  var dirs = back ? DIRS_ALL : DIRS_EASY, res = null, attempt = 0;
+  while (!res && attempt < 60) { attempt++; res = layOut(words, n, dirs, attempt < 50); }
+  var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', rows = [], r, c;
+  for (r = 0; r < n; r++) {
+    var line = '';
+    for (c = 0; c < n; c++) line += res.g[r][c] === '' ? letters.charAt(G.rand(26)) : res.g[r][c];
+    rows.push(line);
+  }
+  return { theme: th.id, back: !!back, n: n, rows: rows, words: res.placed, found: {}, fcells: {}, nfound: 0 };
+}
+
+function newPuzzle(themeId, back) {
+  G.hideBanner();
+  P = makePuzzle(themeId, back);
+  selPath = []; pending = null; hintIdx = -1;
+  save(); build(); size(); render(); say(HELP);
+}
+function save() { G.store.set('wordsearch', P); }
+function validSave(x) {
+  return x && x.rows && x.n && x.rows.length === x.n && x.words && x.words.length && x.found && x.fcells;
+}
+
+/* ---------- drawing ---------- */
+function build() {
+  var n = P.n, r, c, tb = document.createElement('tbody'), tr, td;
+  grid.innerHTML = '';
+  cells = [];
+  for (r = 0; r < n; r++) {
+    tr = document.createElement('tr');
+    for (c = 0; c < n; c++) {
+      td = document.createElement('td');
+      td.setAttribute('data-r', r); td.setAttribute('data-c', c);
+      td.textContent = P.rows[r].charAt(c);
+      tr.appendChild(td); cells.push(td);
+    }
+    tb.appendChild(tr);
+  }
+  grid.appendChild(tb);
+  var ul = G.$('words'), i;
+  ul.innerHTML = '';
+  var ws = [];
+  for (i = 0; i < P.words.length; i++) ws.push(P.words[i].w);
+  ws.sort();
+  for (i = 0; i < ws.length; i++) { var li = G.el('li', '', ws[i]); li.setAttribute('data-w', ws[i]); ul.appendChild(li); }
+}
+
+function size() {
+  if (!P) return;
+  var n = P.n, avail = Math.min(G.width(document.body) - 24, 720, Math.max(320, (window.innerHeight || 800) - 210));
+  var cs = Math.max(22, Math.min(60, Math.floor((avail - 6) / n))), i;
+  grid.style.width = (cs * n + 6) + 'px';
+  for (i = 0; i < cells.length; i++) { cells[i].style.width = cs + 'px'; cells[i].style.height = cs + 'px'; cells[i].style.fontSize = Math.round(cs * 0.56) + 'px'; }
+}
+
+function render() {
+  var i, cn, inSel = {}, k;
+  for (k = 0; k < selPath.length; k++) inSel[selPath[k][0] * P.n + selPath[k][1]] = true;
+  for (i = 0; i < cells.length; i++) {
+    cn = '';
+    if (P.fcells[i] !== undefined) cn = 'f' + P.fcells[i];
+    if (i === hintIdx) cn += ' hintc';
+    if (inSel[i]) cn += ' sel';
+    cells[i].className = cn;
+  }
+  var items = G.$('words').childNodes;
+  for (i = 0; i < items.length; i++) items[i].className = P.found[items[i].getAttribute('data-w')] !== undefined ? 'found' : '';
+  G.$('stats').textContent = 'Found ' + P.nfound + ' of ' + P.words.length;
+  G.$('back').textContent = P.back ? 'Words can go backwards: yes' : 'Words can go backwards: no';
+  G.$('theme').value = P.theme;
+}
+
+/* ---------- picking a word ---------- */
+function cellAt(x, y) {
+  var el = document.elementFromPoint(x, y);
+  while (el && el !== grid) {
+    if (el.getAttribute && el.getAttribute('data-r') !== null) return [parseInt(el.getAttribute('data-r'), 10), parseInt(el.getAttribute('data-c'), 10)];
+    el = el.parentNode;
+  }
+  return null;
+}
+/* A straight line from a toward b, bent to the nearest of the 8 directions. */
+function line(a, b) {
+  var n = P.n, dr = b[0] - a[0], dc = b[1] - a[1], ar = Math.abs(dr), ac = Math.abs(dc), len = Math.max(ar, ac), k, out = [];
+  if (len === 0) return [a];
+  var sr = ar * 2 >= len ? (dr > 0 ? 1 : -1) : 0, sc = ac * 2 >= len ? (dc > 0 ? 1 : -1) : 0;
+  while (len > 0 && (a[0] + sr * len < 0 || a[0] + sr * len >= n || a[1] + sc * len < 0 || a[1] + sc * len >= n)) len--;
+  for (k = 0; k <= len; k++) out.push([a[0] + sr * k, a[1] + sc * k]);
+  return out;
+}
+function clearSel() { selPath = []; render(); }
+
+function finish(p) {
+  var s = '', k, i;
+  hintIdx = -1;
+  if (p.length < 2) { clearSel(); say(HELP); return; }
+  for (k = 0; k < p.length; k++) s += P.rows[p[k][0]].charAt(p[k][1]);
+  var rev = s.split('').reverse().join('');
+  for (i = 0; i < P.words.length; i++) {
+    var w = P.words[i].w;
+    if (P.found[w] === undefined && (w === s || w === rev)) {
+      var col = P.nfound % COLORS;
+      P.found[w] = col; P.nfound++;
+      for (k = 0; k < p.length; k++) P.fcells[p[k][0] * P.n + p[k][1]] = col;
+      selPath = [];
+      save(); render();
+      if (P.nfound === P.words.length) {
+        G.store.del('wordsearch');
+        G.banner('You found them all!', 'All ' + P.words.length + ' words are found. Well done.', [{ label: 'New puzzle', fn: function () { newPuzzle(P.theme, P.back); } }]);
+      } else say('Yes! ' + w + '. ' + (P.words.length - P.nfound) + ' to go.');
+      return;
+    }
+  }
+  clearSel();
+  say(s + ' is not one of the words. Try again.');
+}
+
+function tap(c) {
+  if (!pending) { pending = c; selPath = [c]; render(); say('Now tap the last letter of the word.'); return; }
+  if (pending[0] === c[0] && pending[1] === c[1]) { pending = null; clearSel(); say(HELP); return; }
+  var p = line(pending, c);
+  pending = null; selPath = p; render();
+  finish(p);
+}
+
+var down = null, anchor = null, moved = false;
+grid.addEventListener('touchstart', function (e) {
+  if (e.touches.length > 1) return;
+  e.preventDefault();
+  var t = e.changedTouches[0];
+  down = cellAt(t.clientX, t.clientY); moved = false;
+}, { passive: false });
+grid.addEventListener('touchmove', function (e) {
+  e.preventDefault();
+  if (!down) return;
+  var t = e.changedTouches[0], c = cellAt(t.clientX, t.clientY);
+  if (!c) return;
+  if (!moved) {
+    if (c[0] === down[0] && c[1] === down[1]) return;
+    moved = true; pending = null; anchor = down;
+  }
+  selPath = line(anchor, c); render();
+}, { passive: false });
+grid.addEventListener('touchend', function (e) {
+  e.preventDefault();
+  lastTouch = new Date().getTime();
+  if (!down) return;
+  var d = down; down = null;
+  if (moved) { moved = false; finish(selPath.slice()); } else tap(d);
+}, { passive: false });
+grid.addEventListener('touchcancel', function () { down = null; moved = false; pending = null; clearSel(); }, false);
+/* mouse */
+grid.addEventListener('click', function (e) {
+  if (new Date().getTime() - lastTouch < 800) return;
+  var t = e.target;
+  while (t && t !== grid && (!t.getAttribute || t.getAttribute('data-r') === null)) t = t.parentNode;
+  if (!t || t === grid) return;
+  tap([parseInt(t.getAttribute('data-r'), 10), parseInt(t.getAttribute('data-c'), 10)]);
+});
+
+/* ---------- buttons ---------- */
+function progress() { return P && P.nfound > 0 && P.nfound < P.words.length; }
+G.$('new').addEventListener('click', function () {
+  if (progress() && !window.confirm('Start a new puzzle? The one you are working on will be lost.')) return;
+  newPuzzle(P.theme, P.back);
+});
+G.$('theme').addEventListener('change', function () {
+  var v = this.value;
+  if (progress() && !window.confirm('Start a new puzzle about "' + pickTheme(v).name + '"? The one you are working on will be lost.')) { this.value = P.theme; return; }
+  newPuzzle(v, P.back);
+});
+G.$('back').addEventListener('click', function () {
+  if (progress() && !window.confirm('Start a new puzzle? The one you are working on will be lost.')) return;
+  newPuzzle(P.theme, !P.back);
+});
+G.$('hint').addEventListener('click', function () {
+  var left = [], i;
+  for (i = 0; i < P.words.length; i++) if (P.found[P.words[i].w] === undefined) left.push(P.words[i]);
+  if (!left.length) return;
+  var w = left[G.rand(left.length)];
+  hintIdx = w.cells[0]; pending = null; selPath = []; render();
+  say('Look for ' + w.w + '. Its first letter is the green square.');
+});
+
+/* ---------- start ---------- */
+(function () {
+  var sel = G.$('theme'), i;
+  for (i = 0; i < THEMES.length; i++) { var o = document.createElement('option'); o.value = THEMES[i].id; o.textContent = THEMES[i].name; sel.appendChild(o); }
+  var saved = G.store.get('wordsearch');
+  if (validSave(saved) && saved.nfound < saved.words.length) { P = saved; build(); size(); render(); say(HELP); }
+  else newPuzzle('women', false);
+})();
+G.onResize(size);
+window.addEventListener('orientationchange', function () { setTimeout(size, 300); });
+})();
+</script>
+</body>
+</html>

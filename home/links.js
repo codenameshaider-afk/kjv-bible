@@ -1,5 +1,5 @@
 window.LINKS = {
-"_help": "EDIT THIS LIST TO CHANGE THE HOME PAGE. Keep it valid JSON: every name and address in double quotes, a comma after every line except the last one in a list. videos = the All Videos pop-up (topics, each with items). An item: name, desc (one short line), url (what the button opens). pool = use this channel for the daily Featured Video: true (the url is the channel), or a channel address / channel ID when the url is a playlist; leave it out for none. news = the news sites: url opens the site, feeds = where the Newsfeed reads headlines (the first feed that works is used), hosts = the only web addresses its headlines may link to. games = the Games pop-up. factcheck = the fact-checkers whose ratings appear in the Fact-Check pop-up (domains/names are how a rating is recognised; url = the button in the fallback list). After saving, the page picks the changes up the next time it is opened with wifi; the Featured Video and headlines are refreshed hourly by tools/refresh_home.py.",
+"_help": "EDIT THIS LIST TO CHANGE THE HOME PAGE. Keep it valid JSON: every name and address in double quotes, a comma after every line except the last one in a list. videos = the All Videos pop-up (topics, each with items). An item: name, desc (one short line), url (what the button opens). pool = use this channel for the daily Featured Video: true (the url is the channel), or a channel address / channel ID when the url is a playlist; leave it out for none. news = the news sites: url opens the site, feeds = where the Newsfeed reads headlines (the first feed that works is used), hosts = the only web addresses its headlines may link to. games = the top of the Games pop-up (a url starting with ../games/ is a game kept in this repository and works without wifi). games_more = other game sites, shown in a closed group that says they may not work on this iPad. factcheck = the fact-checkers whose ratings appear in the Fact-Check pop-up (domains/names are how a rating is recognised; url = the button in the fallback list). After saving, the page picks the changes up the next time it is opened with wifi; the Featured Video and headlines are refreshed hourly by tools/refresh_home.py.",
 
 "videos": [
  {"id": "faith", "title": "Faith and true stories", "items": [
@@ -120,11 +120,17 @@ window.LINKS = {
 ],
 
 "games": [
+ {"name": "Solitaire", "desc": "The classic card game. Tap a card, then tap where it goes. Works without wifi.", "url": "../games/solitaire.html"},
+ {"name": "Sudoku", "desc": "Number puzzles in three levels, with hints. Works without wifi.", "url": "../games/sudoku.html"},
+ {"name": "Bible word search", "desc": "Find books, names and places. Nine themes. Works without wifi.", "url": "../games/wordsearch.html"},
+ {"name": "Memory match", "desc": "Turn over cards and find the pairs. Works without wifi.", "url": "../games/memory.html"},
+ {"name": "Simon Tatham's Puzzles", "desc": "Free, open-source logic puzzles. Made for a mouse, so some may be fiddly on a touch screen.", "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"}
+],
+"games_more": [
  {"name": "PlayBrain.games", "desc": "Brain-training and memory games.", "url": "https://playbrain.games/"},
  {"name": "PuzzleGames.io", "desc": "Free puzzle games.", "url": "https://puzzlegames.io/"},
  {"name": "WordGames.com", "desc": "Word search, crosswords and other word games.", "url": "https://www.wordgames.com/"},
- {"name": "Lichess", "desc": "Chess and chess puzzles. Free, and it says it never shows ads.", "url": "https://lichess.org/"},
- {"name": "Simon Tatham's Puzzles", "desc": "Free, open-source logic puzzles. Made for a mouse, so some may be fiddly on a touch screen.", "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"}
+ {"name": "Lichess", "desc": "Chess and chess puzzles. Free, and it says it never shows ads.", "url": "https://lichess.org/"}
 ],
 
 "factcheck": [
