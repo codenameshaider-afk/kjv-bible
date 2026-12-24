@@ -1,0 +1,117 @@
+{
+ "updated": "2026-12-24T12:35:23Z",
+ "page_host": "codenameshaider-afk.github.io",
+ "sites": {
+  "Inquirer.net": {
+   "site": {
+    "ok": true,
+    "why": "",
+    "url": "https://www.inquirer.net/"
+   },
+   "story": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://newsinfo.inquirer.net/2363126/complaint-filed-vs-police-chief-in-bukidnon-over-sexual-harassment"
+   },
+   "ok": false,
+   "why": "x-frame-options: sameorigin"
+  },
+  "Philstar.com": {
+   "site": {
+    "ok": true,
+    "why": "",
+    "url": "https://www.philstar.com/"
+   },
+   "story": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.philstar.com/headlines/2026/12/24/2578919/marcos-calls-filipinos-stay-generous-christmas-message"
+   },
+   "ok": false,
+   "why": "x-frame-options: sameorigin"
+  },
+  "ABS-CBN News": {
+   "site": {
+    "ok": null,
+    "why": "http 403",
+    "url": "https://www.abs-cbn.com/"
+   },
+   "ok": null,
+   "why": "http 403"
+  },
+  "Rappler": {
+   "site": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.rappler.com/"
+   },
+   "story": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.rappler.com/philippines/tito-sotto-oath-vice-president/"
+   },
+   "ok": false,
+   "why": "x-frame-options: sameorigin"
+  },
+  "CNN": {
+   "site": {
+    "ok": false,
+    "why": "csp frame-ancestors: 'self' https://*.cnn.com:* http://*.cnn.com https://*.cnn.io",
+    "url": "https://www.cnn.com/"
+   },
+   "ok": false,
+   "why": "csp frame-ancestors: 'self' https://*.cnn.com:* http://*.cnn.com https://*.cnn.io"
+  },
+  "CNA": {
+   "site": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.channelnewsasia.com/"
+   },
+   "story": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.channelnewsasia.com/singapore/comfortdelgros-zig-increase-platform-fee-jan-1-6736096"
+   },
+   "ok": false,
+   "why": "x-frame-options: sameorigin"
+  },
+  "NHK World-Japan": {
+   "site": {
+    "ok": true,
+    "why": "",
+    "url": "https://www3.nhk.or.jp/nhkworld/en/news/"
+   },
+   "ok": true,
+   "why": ""
+  },
+  "ABC Australia": {
+   "site": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.abc.net.au/news"
+   },
+   "story": {
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.abc.net.au/news/2026-12-24/funeral-mourners-killed-in-suicide-bombing-in-pakistan/107536022"
+   },
+   "ok": false,
+   "why": "x-frame-options: sameorigin"
+  },
+  "Associated Press": {
+   "site": {
+    "ok": null,
+    "why": "http 403",
+    "url": "https://apnews.com/"
+   },
+   "story": {
+    "ok": null,
+    "why": "http 403",
+    "url": "https://apnews.com/article/amish-domestic-violence-indiana-62740ba4824430842b7b4bdd54fc937e?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+   },
+   "ok": null,
+   "why": "http 403"
+  }
+ }
+}
