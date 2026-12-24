@@ -1,8 +1,57 @@
 {
- "generated": "2026-12-23T12:09:39Z",
+ "generated": "2026-12-24T07:42:09Z",
  "summary": {
   "pool_channels": 48,
-  "problems": [],
+  "problems": [
+   "Guideposts",
+   "I Am Second",
+   "Our Daily Bread Ministries",
+   "Joni and Friends",
+   "In Touch Ministries",
+   "Max Lucado",
+   "The Chosen",
+   "FEBC Philippines",
+   "CBN Asia",
+   "GMA Public Affairs",
+   "America's Got Talent",
+   "Got Talent Global",
+   "Britain's Got Talent",
+   "The Voice Global",
+   "X Factor Global",
+   "Pilipinas Got Talent",
+   "Family Feud Philippines",
+   "The Ed Sullivan Show",
+   "André Rieu",
+   "Mr Bean",
+   "America's Funniest Home Videos",
+   "National Geographic",
+   "NASA",
+   "PBS NOVA",
+   "SciShow",
+   "Journey to the Microcosmos",
+   "Mayo Clinic",
+   "Cleveland Clinic",
+   "Johns Hopkins Medicine",
+   "Mass General Brigham",
+   "Osmosis",
+   "Department of Health (Philippines)",
+   "Senior Planet from AARP",
+   "GCFLearnFree",
+   "Zollotech",
+   "Bangko Sentral ng Pilipinas",
+   "TED-Ed",
+   "Crash Course",
+   "Khan Academy",
+   "CGP Grey",
+   "MinuteEarth",
+   "Vsauce",
+   "BibleProject",
+   "Knowledge Channel",
+   "DepEd TV",
+   "COMELEC",
+   "National Historical Commission (NHCP)",
+   "TBA Studios"
+  ],
   "news_ok": [
    "Inquirer.net",
    "Philstar.com",
@@ -18,231 +67,162 @@
    "name": "Guideposts",
    "ref": "UCC6h-JLXhhCwsYYtFMZyyIQ",
    "id": "UCC6h-JLXhhCwsYYtFMZyyIQ",
-   "channel_title": "Guideposts",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Inside Amy Clipston's New Amish Romance A Heart to Cherish"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "I Am Second",
    "ref": "https://www.youtube.com/@IAm2nd/videos",
    "id": "UC9dK4qKU8-5xiqFoI9BGVmQ",
-   "channel_title": "I Am Second",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Stories We're Still Not Over | Live Second Journey With I Am Second"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Our Daily Bread Ministries",
    "ref": "https://www.youtube.com/ourdailybread/videos",
    "id": "UCmoPSaYFVw7IuQJPc1KCQvw",
-   "channel_title": "Our Daily Bread Ministries",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Falling in Love with Jesus"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Joni and Friends",
    "ref": "https://www.youtube.com/channel/UC5Ahuz2TiEpQ0y-DgaVHhcA/videos",
    "id": "UC5Ahuz2TiEpQ0y-DgaVHhcA",
-   "channel_title": "Joni and Friends",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Christmas Is Still a Promise | Diamonds in the Dust with Joni Eareckson Tada"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "In Touch Ministries",
    "ref": "https://www.youtube.com/@InTouchMinistries/videos",
    "id": "UCXL6kvDyoQpvtaeafC4pLyg",
-   "channel_title": "In Touch Ministries",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Jesus: What a Name! - Daily Devotions"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Max Lucado",
    "ref": "https://www.youtube.com/@MaxLucadoOfficial/videos",
    "id": "UCx1grd3Rahj051toyyasSQg",
-   "channel_title": "Max Lucado",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Where to Look When You Doubt Your Faith"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "The Chosen",
    "ref": "https://www.youtube.com/@TheChosenSeries/videos",
    "id": "UCBXOFnNTULFaAnj24PAeblg",
-   "channel_title": "The Chosen",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "We Need to Talk About Season 6"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "FEBC Philippines",
    "ref": "https://www.youtube.com/@FEBC_PH/videos",
    "id": "UCyOXYIgufPLohkpf2y4uYXA",
-   "channel_title": "FEBC Philippines",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The FEBC Report | What the Marble Could Not Keep (Christmas & New Year Message)"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "CBN Asia",
    "ref": "https://www.youtube.com/CBNAsia/videos",
    "id": "UCdNOvV39P0nKauDRmzBFBTQ",
-   "channel_title": "CBN Asia",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "O Holy Night | CBN Asia: Tanglaw Devotional | December 23, 2026"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "GMA Public Affairs",
    "ref": "UCj5RwDivLksanrNvkW0FB4w",
    "id": "UCj5RwDivLksanrNvkW0FB4w",
-   "channel_title": "GMA Public Affairs",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Dalagang ina, pagsubok ang sumalubong sa kanyang pagbabalik sa Pilipinas (Full Episode) | Tadhana"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "America's Got Talent",
    "ref": "https://www.youtube.com/@AGT/videos",
    "id": "UCT2X19JJaJGUN7mrYuImANQ",
-   "channel_title": "America's Got Talent",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Magic Auditions That Left The Judges SPEECHLESS! | AGT 2026"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Got Talent Global",
    "ref": "https://www.youtube.com/@gottalentglobal/videos",
    "id": "UCe_Fx4EZAgKjDz0aQ_Y7hSA",
-   "channel_title": "Got Talent Global",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "25 MUST SEE Auditions from Got Talent 2026! 👀"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Britain's Got Talent",
    "ref": "https://www.youtube.com/@BGT/videos",
    "id": "UCUtZaxDF3hD5VK4xRYFBePQ",
-   "channel_title": "Britain's Got Talent",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The moment we first met Hawkstone Farmers Choir! | Unforgettable Audition | Britain's Got Talent"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "The Voice Global",
    "ref": "https://www.youtube.com/@TheVoiceGlobal/videos",
    "id": "UCJYtYkiGldqX6Ne938j-k2g",
-   "channel_title": "The Voice Global",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "16-Year-Old Writes Songs for Kids With Special Needs... Then Sings \"Human\" on The Voice!"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "X Factor Global",
    "ref": "https://www.youtube.com/channel/UC6my_lD3kBECBifeq0n2mdg/videos",
    "id": "UC6my_lD3kBECBifeq0n2mdg",
-   "channel_title": "X Factor Global",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "X Factor Contestants That Went On To STARDOM! | X Factor UK"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Pilipinas Got Talent",
    "ref": "https://www.youtube.com/channel/UC6YuttrRJ_LZNddA_DJ_VSQ/videos",
    "id": "UC6YuttrRJ_LZNddA_DJ_VSQ",
-   "channel_title": "Pilipinas Got Talent",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Congratulations, Cardong Trumpo! | Pilipinas Got Talent Season 7 Grand Winner 🇵🇭"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Family Feud Philippines",
    "ref": "https://www.youtube.com/channel/UCKNLamB6VLwjjyHWQpQC2Gw/videos",
    "id": "UCKNLamB6VLwjjyHWQpQC2Gw",
-   "channel_title": "Family Feud Philippines",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Family Feud: MGA BATIKANG BITUIN, MULING SINUBOK ANG GALING SA HULAAN! (Dec 23, 2026) (Full Ep 1150)"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "The Ed Sullivan Show",
    "ref": "https://www.youtube.com/@TheEdSullivanShow/videos",
    "id": "UCDUNe-NZaknJOGyulc4Ohvg",
-   "channel_title": "The Ed Sullivan Show",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The Ed Sullivan Show Christmas Episode Cast Sings \"White Christmas\" on The Ed Sullivan Show"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "André Rieu",
    "ref": "https://www.youtube.com/channel/UCAaX9NjMCos_Qwz3n41eUgg/videos",
    "id": "UCAaX9NjMCos_Qwz3n41eUgg",
-   "channel_title": "André Rieu",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "André Rieu's Christmas Concerts 2026 in Maastricht | Official Highlights"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Mr Bean",
    "ref": "https://www.youtube.com/@MrBean/videos",
    "id": "UCkAGrHCLFmlK3H2kd6isipg",
-   "channel_title": "Mr Bean",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Can Mr Bean Save Irma’s Dress Before the Speech? | Mr Bean Animated Season 4 | Funny Clips | Mr Bean"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "America's Funniest Home Videos",
    "ref": "https://www.youtube.com/@afv/videos",
    "id": "UC_zEzzq54Rm0iy7lmmZbCIg",
-   "channel_title": "America's Funniest Home Videos",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "TRY NOT TO LAUGH AT CHRISTMAS FAILS 🎅 Funniest Christmas Moments Caught on Camera"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "National Geographic",
    "ref": "https://www.youtube.com/channel/UCpVm7bg6pXKo1Pr6k5kxG9A/videos",
    "id": "UCpVm7bg6pXKo1Pr6k5kxG9A",
-   "channel_title": "National Geographic",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The Forgotten WWII Wreck That May Hold the Amber Room | Full Documentary"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "NASA",
    "ref": "https://www.youtube.com/@NASA/videos",
    "id": "UCLA_DiR1FfKNvjuUpBHmylQ",
-   "channel_title": "NASA",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "NASA: Best of 2026"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "PBS NOVA",
@@ -251,248 +231,175 @@
    "channel_title": "NOVA PBS Official",
    "main_feed_videos": 15,
    "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The Mysterious Pyramids Hidden in the Amazon | NOVA | PBS"
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "SciShow",
    "ref": "https://www.youtube.com/@SciShow/videos",
    "id": "UCZYTClx2T1of7BRZ86-8fow",
-   "channel_title": "SciShow",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The Poison That Came Through the Walls"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Journey to the Microcosmos",
    "ref": "https://www.youtube.com/channel/UCBbnbBWJtwsf0jLGUwX5Q3g/videos",
    "id": "UCBbnbBWJtwsf0jLGUwX5Q3g",
-   "channel_title": "Journey to the Microcosmos",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The Future of Microscopy (and end of our Journey)"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Mayo Clinic",
    "ref": "https://www.youtube.com/mayoclinic/videos",
    "id": "UC8fQzKHIhSoZeSq3bwQx4mw",
-   "channel_title": "Mayo Clinic",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "A hospital built to heal for the next 100 years E07"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Cleveland Clinic",
    "ref": "https://www.youtube.com/channel/UCxyiSz4m161Z6frOsFxJpgw/videos",
    "id": "UCxyiSz4m161Z6frOsFxJpgw",
-   "channel_title": "Cleveland Clinic",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Do Your Eyes Grow as You Age?"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Johns Hopkins Medicine",
    "ref": "https://www.youtube.com/channel/UCATNzbTbfeoMhNonZGZmrhA/videos",
    "id": "UCATNzbTbfeoMhNonZGZmrhA",
-   "channel_title": "Johns Hopkins Medicine",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Fetal Spina Bifida: Prenatal diagnosis, interventions and care beyond delivery"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Mass General Brigham",
    "ref": "https://www.youtube.com/MassGeneralBrigham/videos",
    "id": "UCYrLjATd88gPwIKntCoR0WQ",
-   "channel_title": "Mass General Brigham",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Advancing ALS Care Through Clinical Trials | Mass General Brigham"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Osmosis",
    "ref": "https://www.youtube.com/channel/UCNI0qOojpkhsUtaQ4_2NUhQ/videos",
    "id": "UCNI0qOojpkhsUtaQ4_2NUhQ",
-   "channel_title": "Osmosis from Elsevier",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Multiple Myeloma: Causes, Symptoms (CRAB), Diagnosis & Treatment"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Department of Health (Philippines)",
    "ref": "https://www.youtube.com/channel/UChZQaAATaHjT_wG-kac3qfA/videos",
    "id": "UChZQaAATaHjT_wG-kac3qfA",
-   "channel_title": "Department of Health (Philippines)",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Ang totoong pamana ay ang kalusugan at kaligtasang ipinapasa. ✨🎄"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Senior Planet from AARP",
    "ref": "https://www.youtube.com/channel/UC1fH87GZAPaP-tLl_H1hNGw/videos",
    "id": "UC1fH87GZAPaP-tLl_H1hNGw",
-   "channel_title": "Senior Planet from AARP",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Aging Rewired Season 3 Miniseries: Rural Healthcare and Technology (Part 2)"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "GCFLearnFree",
    "ref": "https://www.youtube.com/channel/UCeYUHG6o0YguM-g23htdsSw/videos",
    "id": "UCeYUHG6o0YguM-g23htdsSw",
-   "channel_title": "LearnFree",
-   "main_feed_videos": 15,
-   "name_looks_right": false,
-   "uploads_feed_videos": 15,
-   "newest": "Layout and Composition in Graphic Design | Beginner Tutorial 2027"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Zollotech",
    "ref": "https://www.youtube.com/channel/UCiQMYozSSTkJ2twtZM1bG9w/videos",
    "id": "UCiQMYozSSTkJ2twtZM1bG9w",
-   "channel_title": "zollotech",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "iOS 27.4 Beta 1 Re-Release is Out! - What's New?"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Bangko Sentral ng Pilipinas",
    "ref": "https://www.youtube.com/channel/UC8dc7YWwGCUdokS8D4IbZ7g/videos",
    "id": "UC8dc7YWwGCUdokS8D4IbZ7g",
-   "channel_title": "Bangko Sentral",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Monetary Policy Stance: 17 December 2026"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "TED-Ed",
    "ref": "https://www.youtube.com/teded/videos",
    "id": "UCsooa4yRKGN_zEE8iknghZA",
-   "channel_title": "TED-Ed",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Why does it sometimes feel impossible to wake up? - Andrew McHill"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Crash Course",
    "ref": "https://www.youtube.com/@crashcourse/videos",
    "id": "UCX6b17PVsYBQ0ip5gyeme-Q",
-   "channel_title": "CrashCourse",
-   "main_feed_videos": 15,
-   "name_looks_right": false,
-   "uploads_feed_videos": 15,
-   "newest": "Who is in the Bureaucracy?: Crash Course US Government #11"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Khan Academy",
    "ref": "https://www.youtube.com/khanacademy/videos",
    "id": "UC4a-Gbdw7vOaccHmFo40b9g",
-   "channel_title": "Khan Academy",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The Big Bang theory (part 3) | Earth and space science | Khan Academy"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "CGP Grey",
    "ref": "https://www.youtube.com/channel/UC2C_jShtL725hvbm1arSV9w/videos",
    "id": "UC2C_jShtL725hvbm1arSV9w",
-   "channel_title": "CGP Grey",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "The Whisky War"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "MinuteEarth",
    "ref": "https://www.youtube.com/channel/UCeiYXex_fwgYDonaTcSIk6w/videos",
    "id": "UCeiYXex_fwgYDonaTcSIk6w",
-   "channel_title": "MinuteEarth",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Molting Is Horrifying"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Vsauce",
    "ref": "https://www.youtube.com/@Vsauce/videos",
    "id": "UC6nSFpj9HTCZ5t-N3Rm3-HA",
-   "channel_title": "Vsauce",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "All The Ghosts You Will Be"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "BibleProject",
    "ref": "https://www.youtube.com/channel/UCVfwlh9XpX2Y_tQfjeln9QA/videos",
    "id": "UCVfwlh9XpX2Y_tQfjeln9QA",
-   "channel_title": "BibleProject",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Advent Visual Podcast: Love"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Knowledge Channel",
    "ref": "UCOwoKpTiNkpEgV7ziPbDOBg",
    "id": "UCOwoKpTiNkpEgV7ziPbDOBg",
-   "channel_title": "Knowledge Channel",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "Estudyantipid sa Knowledge Channel"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "DepEd TV",
    "ref": "https://www.youtube.com/c/DepEdTV/videos",
    "id": "UCwQhhYZDmqyNj9hjJ-xH0rw",
-   "channel_title": "DepEd TV",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "AKEANON KINDER EP10: Pagkilos ng Iba’t ibang kakayahan Gaya ng Pag-awit, Pag-sayaw, at Iba pa"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "COMELEC",
    "ref": "https://www.youtube.com/@COMELEC/videos",
    "id": "UCsnFIXG_qucViXYhd-xVF5w",
-   "channel_title": "COMELEC",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "DAY 1 | Breaking the Silence: From Personal Experiences to Institutional Accountability"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "National Historical Commission (NHCP)",
    "ref": "https://www.youtube.com/c/NHCPOfficial",
    "id": "UCzGTLlZ7wz0HqDY31KWElNQ",
-   "channel_title": "National Historical Commission of the Philippines",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "National Historical Commission of the Philippines (NHCP) | Institutional Audiovisual Presentation"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "name": "TBA Studios",
    "ref": "https://www.youtube.com/@TBAStudios/videos",
    "id": "UChh0rmwGvToBd3owvN2vRMg",
-   "channel_title": "TBA Studios",
-   "main_feed_videos": 15,
-   "name_looks_right": true,
-   "uploads_feed_videos": 15,
-   "newest": "I'm Drunk, I Love You: Script Reading with Maki, Justin De Dios, Yani Villarosa, & Benedix Ramos"
+   "main_feed_error": "HTTPError: HTTP Error 503: Service Unavailable",
+   "uploads_feed_error": "HTTPError: HTTP Error 503: Service Unavailable"
   }
  ]
 }
