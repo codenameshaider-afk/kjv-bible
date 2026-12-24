@@ -8,6 +8,8 @@ The sites to read come from home/links.js, the same list the page itself uses.
   featured.json     today's featured video, picked once per day (Manila time) from the
                     channels marked "pool" in links.js
   channel-ids.json  remembered YouTube channel IDs, so each channel page is looked up only once
+  frames.json       which news sites allow their pages to be shown inside the home page's pop-up
+                    (read from each site's X-Frame-Options and Content-Security-Policy headers)
   audit.json        written only on manual / push runs (--audit): a check of every feed, so the
                     person maintaining the page can see what works and what does not
 
@@ -43,6 +45,7 @@ KEEP_TOTAL = 80         # headlines kept overall
 MAX_AGE_DAYS = 10       # older headlines are dropped
 HISTORY = 60            # featured videos remembered, so they do not repeat soon
 TRY_CHANNELS = 14       # most channels tried when picking the day's video
+PAGE_HOST = 'codenameshaider-afk.github.io'   # where the home page is served from (GitHub Pages)
 CHANNEL_ID = re.compile(r'^UC[\w-]{22}$')
 VIDEO_ID = re.compile(r'^[\w-]{11}$')
 
@@ -296,6 +299,107 @@ def run_news(links, now):
     return status, changed
 
 
+# ---------------------------------------------------------------- can a page be shown in the pop-up?
+
+def ancestor_allows(sources):
+    """Does a CSP frame-ancestors source list let PAGE_HOST (https) show the page in a frame?"""
+    for src in sources:
+        t = src.strip().lower()
+        if t in ('*', 'https:', 'https://*'):
+            return True
+        if t.startswith("'") or t.endswith(':') or t.startswith('http://'):
+            continue  # 'none', 'self', other schemes: no
+        if t.startswith('https://'):
+            t = t[8:]
+        t = t.split('/')[0]
+        if t.endswith(':443') or t.endswith(':*'):
+            t = t.rsplit(':', 1)[0]
+        if t == PAGE_HOST or (t.startswith('*.') and PAGE_HOST.endswith(t[1:])):
+            return True
+    return False
+
+
+def frame_verdict(xfo, csp):
+    """xfo, csp: lists of header values. Returns (ok, why). ok is False when a frame would be refused."""
+    for v in xfo:
+        for part in v.split(','):
+            p = part.strip().lower()
+            if p in ('deny', 'sameorigin') or p.startswith('allow-from'):
+                return False, 'x-frame-options: ' + p.split()[0]
+    for v in csp:
+        for policy in v.split(','):
+            for directive in policy.split(';'):
+                bits = directive.split()
+                if bits and bits[0].lower() == 'frame-ancestors' and not ancestor_allows(bits[1:]):
+                    return False, 'csp frame-ancestors: ' + ' '.join(bits[1:])[:60]
+    return True, ''
+
+
+def read_frame_headers(url, timeout=20):
+    """Returns (status, x-frame-options values, csp values). The page itself is not downloaded."""
+    if FIXTURES:
+        v = FIXTURES.get('HEADERS ' + url)
+        if v is None:
+            raise RuntimeError('no fixture')
+        j = json.loads(Path(v).read_text('utf-8'))
+        h = {k.lower(): (x if isinstance(x, list) else [x]) for k, x in j['headers'].items()}
+        return j['status'], h.get('x-frame-options', []), h.get('content-security-policy', [])
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,*/*', 'Accept-Language': 'en'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.headers.get_all('x-frame-options') or [], r.headers.get_all('content-security-policy') or []
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get_all('x-frame-options') or [], e.headers.get_all('content-security-policy') or []
+
+
+def check_frame(url):
+    try:
+        status, xfo, csp = read_frame_headers(url)
+    except Exception as e:  # noqa: BLE001
+        return {'ok': None, 'why': 'could not check: ' + str(e)[:80]}
+    if status >= 400:   # a "go away, robot" page says nothing about the real page
+        return {'ok': None, 'why': 'http %d' % status}
+    ok, why = frame_verdict(xfo, csp)
+    return {'ok': ok, 'why': why}
+
+
+def run_frames(links, now):
+    news = read_json(DATA / 'news.json', {})
+    items = news.get('items', []) if isinstance(news, dict) else []
+    jobs = []
+    for src in links.get('news', []):
+        jobs.append((src['name'], 'site', src['url']))
+        art = next((i for i in items if i.get('source') == src['name'] and str(i.get('link', '')).startswith('http')), None)   # news.json links are already checked to be https
+        if art:
+            jobs.append((src['name'], 'story', art['link']))
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(lambda j: check_frame(j[2]), jobs))
+    old = read_json(DATA / 'frames.json', {})
+    old_sites = old.get('sites', {}) if isinstance(old, dict) else {}
+    sites = {}
+    for (name, kind, url), res in zip(jobs, results):
+        rec = sites.setdefault(name, {})
+        rec[kind] = dict(res, url=url)
+    for name, rec in sites.items():
+        got = [rec[k] for k in ('site', 'story') if k in rec]
+        blocked = [g for g in got if g['ok'] is False]
+        if blocked:
+            rec['ok'], rec['why'] = False, blocked[0]['why']
+        elif any(g['ok'] is True for g in got):
+            rec['ok'], rec['why'] = True, ''
+        else:
+            prev = old_sites.get(name, {})
+            if prev.get('ok') in (True, False):      # could not check this time: keep the last answer
+                rec['ok'], rec['why'], rec['kept_old'] = prev['ok'], prev.get('why', ''), True
+            else:
+                rec['ok'], rec['why'] = None, got[0]['why'] if got else 'not checked'
+    out = {'updated': iso(now), 'page_host': PAGE_HOST, 'sites': sites}
+    changed = write_json(DATA / 'frames.json', out)
+    print('Frames: %s%s' % (', '.join('%s=%s' % (k, {True: 'yes', False: 'no', None: '?'}[v['ok']]) for k, v in sites.items()),
+                            '' if changed else ' (no change)'))
+    return changed
+
+
 # ---------------------------------------------------------------- YouTube
 
 def norm_key(ref):
@@ -473,6 +577,10 @@ def main():
     DATA.mkdir(parents=True, exist_ok=True)
     cache = read_json(DATA / 'channel-ids.json', {})
     news_status, _ = run_news(links, now)
+    try:
+        run_frames(links, now)
+    except Exception as e:  # noqa: BLE001 - a failed check must never stop the headlines or the video
+        print('Frames: check failed, keeping the old file: %s' % e)
     prev = read_json(DATA / 'featured.json', {})
     run_featured(links, now, prev if isinstance(prev, dict) else {}, cache)
     if audit:

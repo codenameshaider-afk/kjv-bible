@@ -39,6 +39,8 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
+  /* The pop-up test page and viewer are still being tried out: always load them fresh from the network. */
+  if (/\/home\/(pwa-test|viewer\.js)/.test(u.pathname)) return;
   const key = u.origin + u.pathname;
   const name = u.pathname.split('/').pop();
   if (u.pathname.indexOf('/home/data/') !== -1) e.respondWith(freshFirst(e, key));
