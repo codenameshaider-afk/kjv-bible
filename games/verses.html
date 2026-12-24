@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible verses</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.tabs .btn{padding:0 14px;font-size:1rem}
+.ref{margin:14px 0 4px;text-align:center;font-weight:700;color:#0e5753;font-size:1.15rem}
+.vtxt{margin:6px 4px 14px;padding:16px 18px;background:#fff;border:2px solid #d3dedd;border-radius:14px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;font-size:1.55rem;line-height:1.5}
+.blank{display:inline-block;min-width:4.2em;padding:0 8px;border-bottom:4px solid #e9b949;background:#fdf3d6;text-align:center;color:#8a6a10}
+.blank.ok{border-bottom-color:#2f8f4e;background:#e3f4e8;color:#1c6a37;font-weight:700}
+.opts{text-align:center;margin:6px 0}
+.opts .btn{min-width:150px;margin:6px;padding:0 18px;font-size:1.2rem}
+.opts .btn.wrong{background:#f7d9d5;border-color:#b3261e;color:#b3261e;opacity:.8}
+.opts .btn.right{background:#e3f4e8;border-color:#2f8f4e;color:#1c6a37}
+.pcs{margin:4px 0;text-align:center;min-height:70px}
+.pcs .btn{margin:5px;padding:6px 14px;line-height:1.3;height:auto;min-height:56px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;font-size:1.2rem;font-weight:400}
+#ans{margin:8px 4px;padding:8px;min-height:92px;border:3px dashed #9db3b3;border-radius:14px;background:#fff;text-align:center}
+#ans.full{border-style:solid;border-color:#123f3c}
+#ans .btn{background:#e3efed;border-color:#123f3c}
+#ans .btn.bad{background:#f7d9d5;border-color:#b3261e}
+#ans.done .btn{background:#e3f4e8;border-color:#2f8f4e}
+.empty{color:#7b8d94;font-size:1rem;line-height:70px}
+#cry{text-align:center;margin:6px 0 10px}
+.w{display:inline-block;white-space:nowrap;margin:7px 9px;vertical-align:top}
+.cc{display:inline-block;vertical-align:top;margin:0 1px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.ci{display:block;font-size:.72em;color:#5d6f77;font-weight:700}
+.cg{display:block;border:2px solid #9db3b3;border-bottom-width:4px;border-radius:6px;background:#fff;font-weight:700;color:#0e5753}
+.cc.sel .cg{background:#e9b949;border-color:#17262e}
+.cc.given .cg{background:#e3efed;color:#17262e;border-color:#cdd9d8}
+.cc.bad .cg{background:#f7d9d5;border-color:#b3261e;color:#b3261e}
+.cc.fin .cg{background:#e3f4e8;border-color:#2f8f4e;color:#1c6a37}
+.pn{display:inline-block;vertical-align:top;font-weight:700;font-size:1.3em;padding-top:1.2em}
+#keys{text-align:center;margin:8px 0}
+#keys .btn{padding:0;margin:3px;min-height:52px;line-height:46px}
+#keys .btn.used{opacity:.4}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="../home/#games">Games</a><h1>Bible verses</h1><button class="btn" id="next" type="button">Next verse</button></div>
+<div class="wrap">
+  <div class="row tabs" id="tabs"></div>
+  <div class="stats" id="stats"></div>
+  <div id="play"></div>
+  <div class="msg" id="msg"></div>
+  <div class="row" id="tools"></div>
+</div>
+<script src="verses.js"></script>
+<script src="base.js"></script>
+<script>
+(function () {
+'use strict';
+var V = window.VERSES || [];
+var NAMES = { c: 'Fill in the word', o: 'Put in order', d: 'Decode it' };
+var HELP = {
+  c: 'One word is missing. Tap the word that belongs.',
+  o: 'Tap the pieces in the right order to build the verse.',
+  d: 'Each letter stands for another letter. Tap a square, then tap the letter you think it is.'
+};
+var STOP = ' that with have will shall them they from were there which this thou thee thine unto when then your hath been into also upon than these those what whom their mine such doth wherefore whither whose thereof because before after ';
+var JOIN = ' and or but the a of in to for my his thy thou that unto with upon which who all is are be was ';
+var playEl = G.$('play'), msgEl = G.$('msg'), toolsEl = G.$('tools');
+var S = G.store.get('verses');
+var elig = { c: [], o: [], d: [] }, pool = [];
+
+function say(t) { msgEl.textContent = t; }
+function norm(t) { return t.replace(/\u2019/g, "'"); }
+function textOf(i) { return norm(V[i][1]); }
+function save() { G.store.set('verses', S); }
+function save2() { save(); }
+
+/* ---------- words and pieces ---------- */
+function parts(tok) { var m = /^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/.exec(tok); return m ? { pre: m[1], core: m[2], post: m[3] } : null; }
+function isCand(tok, idx) {
+  var p = parts(tok);
+  if (!p || idx === 0) return false;
+  return /^[a-z]{4,}$/.test(p.core) && STOP.indexOf(' ' + p.core + ' ') < 0;
+}
+function suffixClass(w) { return /eth$/.test(w) ? 'eth' : /ing$/.test(w) ? 'ing' : /ed$/.test(w) ? 'ed' : /ly$/.test(w) ? 'ly' : /s$/.test(w) ? 's' : 'x'; }
+
+function chunkify(text) {
+  var ws = text.split(' '), out = [], cur = [], i;
+  for (i = 0; i < ws.length; i++) {
+    cur.push(ws[i]);
+    if (cur.length >= 2 && /[,;:.!?]$/.test(ws[i])) { out.push(cur.join(' ')); cur = []; }
+    else if (cur.length >= 6) {
+      /* a piece should not end on a little joining word such as "and" or "of" */
+      var last = ws[i].toLowerCase(), carry = [];
+      while (cur.length > 2 && JOIN.indexOf(' ' + last + ' ') >= 0) { carry.unshift(cur.pop()); last = cur[cur.length - 1].toLowerCase(); }
+      out.push(cur.join(' ')); cur = carry;
+    }
+  }
+  if (cur.length) { if (cur.length === 1 && out.length) out[out.length - 1] += ' ' + cur[0]; else out.push(cur.join(' ')); }
+  while (out.length < 3) {
+    var big = 0, k;
+    for (k = 1; k < out.length; k++) if (out[k].split(' ').length > out[big].split(' ').length) big = k;
+    var w = out[big].split(' ');
+    if (w.length < 2) break;
+    var half = Math.ceil(w.length / 2);
+    out.splice(big, 1, w.slice(0, half).join(' '), w.slice(half).join(' '));
+  }
+  return out;
+}
+
+function prepare() {
+  var i, t, n, set = {};
+  for (i = 0; i < V.length; i++) {
+    t = textOf(i); n = t.split(' ').length;
+    var toks = t.split(' '), j, any = false;
+    for (j = 0; j < toks.length; j++) if (isCand(toks[j], j)) { any = true; var p = parts(toks[j]); if (!set[p.core]) { set[p.core] = true; pool.push(p.core); } }
+    if (n >= 6 && n <= 40 && any) elig.c.push(i);
+    var ch = chunkify(t);
+    if (n >= 7 && n <= 28 && ch.length >= 3 && ch.length <= 9) elig.o.push(i);
+    var letters = t.replace(/[^A-Za-z]/g, '').length;
+    if (n <= 20 && letters <= 110 && !/[^\x20-\x7e]/.test(t)) elig.d.push(i);
+  }
+}
+
+function pick(mode) {
+  var list = elig[mode], seen = S.seen[mode], fresh = [], i;
+  for (i = 0; i < list.length; i++) if (seen.indexOf(list[i]) < 0) fresh.push(list[i]);
+  if (!fresh.length) { S.seen[mode] = seen = []; fresh = list.slice(); }
+  var v = fresh[G.rand(fresh.length)];
+  seen.push(v);
+  return v;
+}
+
+/* ---------- Fill in the word ---------- */
+function newC() {
+  var vi = pick('c'), toks = textOf(vi).split(' '), cands = [], i;
+  for (i = 0; i < toks.length; i++) if (isCand(toks[i], i)) cands.push(i);
+  var bi = cands[G.rand(cands.length)], right = parts(toks[bi]).core, rc = suffixClass(right);
+  var inVerse = {}; for (i = 0; i < toks.length; i++) { var q = parts(toks[i]); if (q) inVerse[q.core.toLowerCase()] = true; }
+  function ok(w) {
+    if (w === right || inVerse[w] || Math.abs(w.length - right.length) > 2) return false;
+    if (w.indexOf(right) === 0 || right.indexOf(w) === 0) return false;
+    return true;
+  }
+  var same = [], other = [];
+  for (i = 0; i < pool.length; i++) if (ok(pool[i])) (suffixClass(pool[i]) === rc ? same : other).push(pool[i]);
+  G.shuffle(same); G.shuffle(other);
+  var opts = same.concat(other).slice(0, 3);
+  opts.push(right); G.shuffle(opts);
+  return { vi: vi, bi: bi, right: right, opts: opts, wrong: [], solved: false };
+}
+function renderC() {
+  var c = S.cur.c, toks = textOf(c.vi).split(' '), p = G.el('p', 'vtxt'), i;
+  for (i = 0; i < toks.length; i++) {
+    if (i) p.appendChild(document.createTextNode(' '));
+    if (i === c.bi) {
+      var pt = parts(toks[i]);
+      p.appendChild(document.createTextNode(pt.pre));
+      p.appendChild(G.el('span', 'blank' + (c.solved ? ' ok' : ''), c.solved ? pt.core : '\u00A0'));
+      p.appendChild(document.createTextNode(pt.post));
+    } else p.appendChild(document.createTextNode(toks[i]));
+  }
+  playEl.appendChild(G.el('div', 'ref', V[c.vi][0]));
+  playEl.appendChild(p);
+  var o = G.el('div', 'opts'), k;
+  for (k = 0; k < c.opts.length; k++) {
+    var w = c.opts[k], b = G.el('button', 'btn' + (c.wrong.indexOf(w) >= 0 ? ' wrong' : '') + (c.solved && w === c.right ? ' right' : ''), w);
+    b.type = 'button'; b.setAttribute('data-w', w);
+    if (c.solved || c.wrong.indexOf(w) >= 0) b.disabled = true;
+    o.appendChild(b);
+  }
+  playEl.appendChild(o);
+  G.$('stats').textContent = 'Right the first time: ' + S.first[0] + ' of ' + S.first[1];
+  say(c.solved ? (c.wrong.length ? 'Right. Tap Next verse for another.' : 'Right! Tap Next verse for another.') : (c.wrong.length ? 'Not that one. Try another word.' : HELP.c));
+}
+
+/* ---------- Put in order ---------- */
+function newO() {
+  var vi = pick('o'), ch = chunkify(textOf(vi)), ids = [], i;
+  for (i = 0; i < ch.length; i++) ids.push(i);
+  var tries = 0;
+  do { G.shuffle(ids); tries++; } while (tries < 20 && ids.join() === ch.map(function (x, k) { return k; }).join());
+  return { vi: vi, chunks: ch, pool: ids, ans: [], solved: false, bad: [] };
+}
+function oCheck() {
+  var o = S.cur.o, i, bad = [];
+  for (i = 0; i < o.ans.length; i++) if (o.chunks[o.ans[i]] !== o.chunks[i]) bad.push(i);
+  return bad;
+}
+function renderO() {
+  var o = S.cur.o, i;
+  playEl.appendChild(G.el('div', 'ref', V[o.vi][0]));
+  var ans = G.el('div', 'pcs'); ans.id = 'ans';
+  ans.className = 'pcs' + (o.ans.length === o.chunks.length ? ' full' : '') + (o.solved ? ' done' : '');
+  if (!o.ans.length) ans.appendChild(G.el('div', 'empty', 'Your verse will build up here'));
+  for (i = 0; i < o.ans.length; i++) {
+    var b = G.el('button', 'btn' + (o.bad.indexOf(i) >= 0 ? ' bad' : ''), o.chunks[o.ans[i]]);
+    b.type = 'button'; b.setAttribute('data-a', i); if (o.solved) b.disabled = true;
+    ans.appendChild(b);
+  }
+  playEl.appendChild(ans);
+  var pl = G.el('div', 'pcs');
+  for (i = 0; i < o.pool.length; i++) {
+    var p = G.el('button', 'btn', o.chunks[o.pool[i]]); p.type = 'button'; p.setAttribute('data-p', i);
+    pl.appendChild(p);
+  }
+  playEl.appendChild(pl);
+  G.$('stats').textContent = 'Verses put in order: ' + S.done.o;
+  if (o.solved) say('That is the whole verse. Tap Next verse for another.');
+  else if (o.bad.length) say('The red pieces are in the wrong place. Tap one to take it back.');
+  else say(HELP.o);
+}
+function oSolved() {
+  var o = S.cur.o;
+  o.bad = oCheck();
+  if (o.ans.length === o.chunks.length && !o.bad.length) { o.solved = true; S.done.o++; }
+  if (o.ans.length < o.chunks.length) o.bad = [];
+}
+
+/* ---------- Decode it ---------- */
+var ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function newD() {
+  var vi = pick('d'), text = textOf(vi).toUpperCase(), i, perm, tries = 0, ok;
+  do {
+    perm = G.shuffle(ALPHA.split('')); ok = true;
+    for (i = 0; i < 26; i++) if (perm[i] === ALPHA.charAt(i)) { ok = false; break; }
+    tries++;
+  } while (!ok && tries < 200);
+  var map = {}, inv = {}; for (i = 0; i < 26; i++) { map[ALPHA.charAt(i)] = perm[i]; inv[perm[i]] = ALPHA.charAt(i); }
+  var used = {}, order = [];
+  for (i = 0; i < text.length; i++) { var ch = text.charAt(i); if (/[A-Z]/.test(ch) && !used[ch]) { used[ch] = true; order.push(ch); } }
+  var givenN = Math.max(3, Math.round(order.length * 0.22)), pickd = G.shuffle(order.slice()).slice(0, givenN), guess = {}, given = [];
+  for (i = 0; i < pickd.length; i++) { given.push(map[pickd[i]]); guess[map[pickd[i]]] = pickd[i]; }
+  return { vi: vi, map: map, given: given, guess: guess, sel: null, solved: false, bad: [] };
+}
+function dInverse(d) { var inv = {}, k; for (k in d.map) inv[d.map[k]] = k; return inv; }
+function dCipherLetters(d) {
+  var t = textOf(d.vi).toUpperCase(), seen = {}, out = [], i;
+  for (i = 0; i < t.length; i++) { var c = t.charAt(i); if (/[A-Z]/.test(c)) { var x = d.map[c]; if (!seen[x]) { seen[x] = true; out.push(x); } } }
+  return out;
+}
+function dDone(d) {
+  var inv = dInverse(d), L = dCipherLetters(d), i;
+  for (i = 0; i < L.length; i++) if (d.guess[L[i]] !== inv[L[i]]) return false;
+  return true;
+}
+function renderD() {
+  var d = S.cur.d, text = textOf(d.vi).toUpperCase(), words = text.split(' '), i, j;
+  var W = G.width(document.body) - 24, maxLen = 6;
+  for (i = 0; i < words.length; i++) if (words[i].length > maxLen) maxLen = words[i].length;
+  var cw = Math.max(24, Math.min(46, Math.floor(W / (maxLen + 1.2))));
+  playEl.appendChild(G.el('div', 'ref', V[d.vi][0]));
+  var cry = G.el('div', ''); cry.id = 'cry';
+  var selPlain = d.sel;
+  for (i = 0; i < words.length; i++) {
+    var wd = G.el('span', 'w');
+    for (j = 0; j < words[i].length; j++) {
+      var ch = words[i].charAt(j);
+      if (/[A-Z]/.test(ch)) {
+        var x = d.map[ch], cc = G.el('span', 'cc'), g = d.guess[x] || '', cls = 'cc';
+        if (d.given.indexOf(x) >= 0) cls += ' given';
+        if (d.solved) cls += ' fin';
+        else {
+          if (selPlain === x) cls += ' sel';
+          if (d.bad.indexOf(x) >= 0) cls += ' bad';
+        }
+        cc.className = cls; cc.setAttribute('data-c', x);
+        cc.style.width = cw + 'px';
+        var ci = G.el('span', 'ci', x), cg = G.el('span', 'cg', g || '\u00A0');
+        cg.style.height = Math.round(cw * 1.05) + 'px'; cg.style.lineHeight = Math.round(cw * 1.05 - 4) + 'px'; cg.style.fontSize = Math.round(cw * 0.62) + 'px';
+        ci.style.fontSize = Math.round(cw * 0.34) + 'px';
+        cc.appendChild(ci); cc.appendChild(cg); wd.appendChild(cc);
+      } else {
+        var pn = G.el('span', 'pn', ch); pn.style.fontSize = Math.round(cw * 0.6) + 'px'; pn.style.paddingTop = Math.round(cw * 0.5) + 'px';
+        wd.appendChild(pn);
+      }
+    }
+    cry.appendChild(wd);
+    if (i < words.length - 1) cry.appendChild(document.createTextNode(' '));
+  }
+  playEl.appendChild(cry);
+  var keys = G.el('div', ''); keys.id = 'keys';
+  var kw = Math.max(44, Math.min(66, Math.floor(W / 9.6)));
+  var usedPlain = {}, kx; for (kx in d.guess) usedPlain[d.guess[kx]] = true;
+  for (i = 0; i < 26; i++) {
+    var kb = G.el('button', 'btn' + (usedPlain[ALPHA.charAt(i)] ? ' used' : ''), ALPHA.charAt(i));
+    kb.type = 'button'; kb.setAttribute('data-k', ALPHA.charAt(i)); kb.style.width = kw + 'px';
+    if (d.solved) kb.disabled = true;
+    keys.appendChild(kb);
+    if (i === 8 || i === 17) keys.appendChild(document.createElement('br'));
+  }
+  playEl.appendChild(keys);
+  G.$('stats').textContent = 'Verses decoded: ' + S.done.d;
+  if (d.solved) say('Decoded! Tap Next verse for another.');
+  else if (d.bad.length) say('The red letters are wrong. Tap one and choose a different letter.');
+  else say(HELP.d);
+}
+
+/* ---------- screen ---------- */
+function renderTabs() {
+  var t = G.$('tabs'), m;
+  t.innerHTML = '';
+  for (m in NAMES) { var b = G.el('button', 'btn' + (S.mode === m ? ' on' : ''), NAMES[m]); b.type = 'button'; b.setAttribute('data-m', m); t.appendChild(b); }
+}
+function renderTools() {
+  toolsEl.innerHTML = '';
+  var s = S.cur[S.mode], list = [];
+  if (S.mode === 'o' && !s.solved) list = [['hint', 'Help me with a piece'], ['reset', 'Start over']];
+  if (S.mode === 'd' && !s.solved) list = [['hint', 'Reveal a letter'], ['check', 'Check my letters'], ['reset', 'Clear my letters']];
+  var i;
+  for (i = 0; i < list.length; i++) { var b = G.el('button', 'btn', list[i][1]); b.type = 'button'; b.setAttribute('data-t', list[i][0]); toolsEl.appendChild(b); }
+  if (s.solved) { var n = G.el('button', 'btn primary', 'Next verse'); n.type = 'button'; n.setAttribute('data-t', 'next'); toolsEl.appendChild(n); }
+}
+function render() {
+  playEl.innerHTML = '';
+  renderTabs();
+  if (S.mode === 'c') renderC(); else if (S.mode === 'o') renderO(); else renderD();
+  renderTools();
+  save();
+}
+function fresh() {
+  if (S.mode === 'c') S.cur.c = newC(); else if (S.mode === 'o') S.cur.o = newO(); else S.cur.d = newD();
+  render();
+}
+
+/* ---------- taps ---------- */
+function up(e, attr) {
+  var t = e.target;
+  while (t && t !== document.body && !(t.getAttribute && t.getAttribute(attr) !== null)) t = t.parentNode;
+  return (t && t !== document.body) ? t : null;
+}
+G.$('tabs').addEventListener('click', function (e) {
+  var t = up(e, 'data-m'); if (!t) return;
+  S.mode = t.getAttribute('data-m');
+  if (!S.cur[S.mode]) S.cur[S.mode] = (S.mode === 'c' ? newC() : S.mode === 'o' ? newO() : newD());
+  render();
+});
+G.$('next').addEventListener('click', fresh);
+
+playEl.addEventListener('click', function (e) {
+  var t, m = S.mode;
+  if (m === 'c') {
+    t = up(e, 'data-w'); if (!t) return;
+    var c = S.cur.c; if (c.solved) return;
+    var w = t.getAttribute('data-w');
+    if (w === c.right) { c.solved = true; if (!c.wrong.length) S.first[0]++; if (!c.tried) { S.first[1]++; c.tried = true; } }
+    else { c.wrong.push(w); if (!c.tried) { S.first[1]++; c.tried = true; } }
+    render();
+  } else if (m === 'o') {
+    var o = S.cur.o; if (o.solved) return;
+    t = up(e, 'data-p');
+    if (t) { var pi = parseInt(t.getAttribute('data-p'), 10); o.ans.push(o.pool.splice(pi, 1)[0]); oSolved(); render(); return; }
+    t = up(e, 'data-a');
+    if (t) { var ai = parseInt(t.getAttribute('data-a'), 10); o.pool.push(o.ans.splice(ai, 1)[0]); o.bad = []; render(); }
+  } else {
+    var d = S.cur.d; if (d.solved) return;
+    t = up(e, 'data-c');
+    if (t) { var x = t.getAttribute('data-c'); if (d.given.indexOf(x) < 0) { d.sel = (d.sel === x ? null : x); d.bad = []; render(); } else say('That letter was filled in for you.'); return; }
+    t = up(e, 'data-k');
+    if (t) assign(t.getAttribute('data-k'));
+  }
+});
+
+function assign(plain) {
+  var d = S.cur.d, k;
+  if (!d.sel) { say('First tap a square in the puzzle, then tap a letter.'); return; }
+  for (k in d.guess) if (d.guess[k] === plain && d.given.indexOf(k) >= 0) { say('The letter ' + plain + ' is already filled in for you.'); return; }
+  for (k in d.guess) if (d.guess[k] === plain && k !== d.sel) delete d.guess[k];
+  d.guess[d.sel] = plain; d.bad = [];
+  var L = dCipherLetters(d), idx = L.indexOf(d.sel), n = 1, nxt = null;
+  while (n <= L.length) { var cand = L[(idx + n) % L.length]; if (!d.guess[cand]) { nxt = cand; break; } n++; }
+  if (nxt) d.sel = nxt;
+  if (dDone(d)) { d.solved = true; d.sel = null; S.done.d++; }
+  render();
+  if (!d.solved) { var all = true; L.forEach(function (c) { if (!d.guess[c]) all = false; }); if (all) say('Every square is filled in, but some letters are wrong. Tap Check my letters.'); }
+}
+
+toolsEl.addEventListener('click', function (e) {
+  var t = up(e, 'data-t'); if (!t) return;
+  var a = t.getAttribute('data-t'), m = S.mode, i;
+  if (a === 'next') { fresh(); return; }
+  if (m === 'o') {
+    var o = S.cur.o;
+    if (a === 'reset') { o.pool = o.pool.concat(o.ans); o.ans = []; o.bad = []; render(); return; }
+    if (a === 'hint') {
+      var at = o.ans.length;
+      for (i = 0; i < o.ans.length; i++) if (o.chunks[o.ans[i]] !== o.chunks[i]) { at = i; break; }
+      while (o.ans.length > at) o.pool.push(o.ans.pop());
+      for (i = 0; i < o.pool.length; i++) if (o.chunks[o.pool[i]] === o.chunks[at]) { o.ans.push(o.pool.splice(i, 1)[0]); break; }
+      oSolved(); render();
+    }
+  } else if (m === 'd') {
+    var d = S.cur.d, inv = dInverse(d), L = dCipherLetters(d);
+    if (a === 'reset') { var g = {}; d.given.forEach(function (x) { g[x] = inv[x]; }); d.guess = g; d.bad = []; d.sel = null; render(); return; }
+    if (a === 'check') {
+      d.bad = L.filter(function (x) { return d.guess[x] && d.guess[x] !== inv[x]; });
+      render(); say(d.bad.length ? (d.bad.length === 1 ? '1 letter is wrong. It is shown in red.' : d.bad.length + ' letters are wrong. They are shown in red.') : 'Every letter you have put in so far is right.');
+      return;
+    }
+    if (a === 'hint') {
+      var target = null;
+      if (d.sel && d.guess[d.sel] !== inv[d.sel]) target = d.sel;
+      if (!target) { var left = L.filter(function (x) { return d.guess[x] !== inv[x]; }); if (left.length) target = left[G.rand(left.length)]; }
+      if (!target) return;
+      var k; for (k in d.guess) if (d.guess[k] === inv[target] && k !== target) delete d.guess[k];
+      d.guess[target] = inv[target]; if (d.given.indexOf(target) < 0) d.given.push(target);
+      d.bad = []; if (d.sel === target) d.sel = null;
+      if (dDone(d)) { d.solved = true; S.done.d++; }
+      render();
+    }
+  }
+});
+
+/* ---------- start ---------- */
+if (!V.length) { say('The verses could not be loaded. Please reload this page.'); return; }
+prepare();
+function good(s) {
+  if (!s || !s.cur || !s.seen || !s.done || !s.first || !NAMES[s.mode]) return false;
+  var m, c;
+  for (m in NAMES) { c = s.cur[m]; if (c && (typeof c.vi !== 'number' || c.vi < 0 || c.vi >= V.length)) return false; }
+  return true;
+}
+if (!good(S)) S = { mode: 'c', seen: { c: [], o: [], d: [] }, cur: { c: null, o: null, d: null }, done: { c: 0, o: 0, d: 0 }, first: [0, 0] };
+if (!S.cur[S.mode]) S.cur[S.mode] = (S.mode === 'c' ? newC() : S.mode === 'o' ? newO() : newD());
+render();
+G.onResize(function () { if (S.mode === 'd') render(); });
+})();
+</script>
+</body>
+</html>

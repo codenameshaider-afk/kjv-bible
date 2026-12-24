@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible trivia</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.qcard{margin:10px 4px 14px;padding:20px 20px;background:#fff;border:2px solid #d3dedd;border-radius:14px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;font-size:1.55rem;line-height:1.45}
+.ans{display:block;width:100%;margin:10px 0;padding:10px 18px;min-height:68px;height:auto;line-height:1.3;font-size:1.25rem;text-align:left}
+.ans.right{background:#e3f4e8;border-color:#2f8f4e;color:#1c6a37}
+.ans.wrong{background:#f7d9d5;border-color:#b3261e;color:#b3261e}
+.ans.dim{opacity:.55}
+.where{margin:10px 4px;text-align:center;color:#0e5753;font-weight:700}
+.scope .btn{padding:0 16px}
+.big{width:100%;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="../home/#games">Games</a><h1>Bible trivia</h1><button class="btn" id="new" type="button">New round</button></div>
+<div class="wrap">
+  <div class="row scope" id="scope"></div>
+  <div class="stats" id="stats"></div>
+  <div id="play"></div>
+  <div class="msg" id="msg"></div>
+  <div class="row" id="nextrow" hidden><button class="btn primary big" id="nextq" type="button">Next question</button></div>
+</div>
+<script src="trivia-data.js"></script>
+<script src="base.js"></script>
+<script>
+(function () {
+'use strict';
+var Q = window.TRIVIA || [];
+var ROUND = 10;
+var SCOPES = [['a', 'All questions'], ['o', 'Old Testament'], ['n', 'New Testament']];
+var playEl = G.$('play'), msgEl = G.$('msg');
+var S = G.store.get('trivia');
+function say(t) { msgEl.textContent = t; }
+function save() { G.store.set('trivia', S); }
+
+function poolFor(scope) {
+  var out = [], i;
+  for (i = 0; i < Q.length; i++) if (scope === 'a' || Q[i][0] === scope) out.push(i);
+  return out;
+}
+function openQuestion(qi) {
+  var q = Q[qi], opts = G.shuffle([q[2]].concat(q[3]));
+  return { qi: qi, opts: opts, chosen: null };
+}
+function newRound(scope) {
+  var pool = poolFor(scope), fresh = [], i;
+  for (i = 0; i < pool.length; i++) if (S.seen.indexOf(pool[i]) < 0) fresh.push(pool[i]);
+  if (fresh.length < ROUND) { S.seen = S.seen.filter(function (x) { return pool.indexOf(x) < 0; }); fresh = pool.slice(); }
+  G.shuffle(fresh);
+  var ids = fresh.slice(0, Math.min(ROUND, fresh.length));
+  S.scope = scope;
+  S.round = { ids: ids, n: 0, score: 0, cur: openQuestion(ids[0]) };
+  S.seen = S.seen.concat(ids);
+  save(); render();
+}
+
+function render() {
+  var r = S.round, c = r.cur, q = Q[c.qi], i;
+  G.hideBanner();
+  /* scope buttons */
+  var sc = G.$('scope'); sc.innerHTML = '';
+  for (i = 0; i < SCOPES.length; i++) { var b = G.el('button', 'btn' + (S.scope === SCOPES[i][0] ? ' on' : ''), SCOPES[i][1]); b.type = 'button'; b.setAttribute('data-s', SCOPES[i][0]); sc.appendChild(b); }
+  G.$('stats').textContent = 'Question ' + (r.n + 1) + ' of ' + r.ids.length + ' \u2022 Right so far: ' + r.score;
+  playEl.innerHTML = '';
+  playEl.appendChild(G.el('div', 'qcard', q[1]));
+  for (i = 0; i < c.opts.length; i++) {
+    var cls = 'btn ans', o = c.opts[i];
+    if (c.chosen !== null) {
+      if (o === q[2]) cls += ' right'; else if (i === c.chosen) cls += ' wrong'; else cls += ' dim';
+    }
+    var a = G.el('button', cls, o); a.type = 'button'; a.setAttribute('data-i', i);
+    if (c.chosen !== null) a.disabled = true;
+    playEl.appendChild(a);
+  }
+  if (c.chosen !== null) {
+    playEl.appendChild(G.el('div', 'where', 'You can read it in ' + q[4]));
+    say(c.opts[c.chosen] === q[2] ? 'Right!' : 'Not this time. The right answer is shown in green.');
+    G.$('nextq').textContent = r.n + 1 >= r.ids.length ? 'See my score' : 'Next question';
+  } else say('Tap the answer you think is right.');
+  G.$('nextrow').hidden = c.chosen === null;
+}
+
+function finish() {
+  var r = S.round, best = S.best[S.scope] || 0, extra = '';
+  if (r.score > best) { S.best[S.scope] = r.score; extra = ' That is your best score so far.'; }
+  var words = r.score >= r.ids.length ? 'A perfect round!' : r.score >= r.ids.length * 0.8 ? 'Very good.' : r.score >= r.ids.length * 0.5 ? 'Well done.' : 'A good start. Every round teaches something.';
+  S.round.done = true; save();
+  G.banner('You got ' + r.score + ' of ' + r.ids.length, words + extra, [{ label: 'Play another round', fn: function () { newRound(S.scope); } }]);
+}
+
+playEl.addEventListener('click', function (e) {
+  var t = e.target;
+  while (t && t !== playEl && !(t.getAttribute && t.getAttribute('data-i') !== null)) t = t.parentNode;
+  if (!t || t === playEl) return;
+  var c = S.round.cur; if (c.chosen !== null) return;
+  c.chosen = parseInt(t.getAttribute('data-i'), 10);
+  if (c.opts[c.chosen] === Q[c.qi][2]) S.round.score++;
+  save(); render();
+});
+G.$('nextq').addEventListener('click', function () {
+  var r = S.round;
+  if (r.n + 1 >= r.ids.length) { finish(); return; }
+  r.n++; r.cur = openQuestion(r.ids[r.n]); save(); render();
+});
+G.$('scope').addEventListener('click', function (e) {
+  var s = e.target && e.target.getAttribute ? e.target.getAttribute('data-s') : null;
+  if (!s || s === S.scope) return;
+  if (S.round.n > 0 && !S.round.done && !window.confirm('Start a new round of ' + (s === 'o' ? 'Old Testament' : s === 'n' ? 'New Testament' : 'all') + ' questions? Your current round will be lost.')) return;
+  newRound(s);
+});
+G.$('new').addEventListener('click', function () {
+  if (S.round.n > 0 && !S.round.done && !window.confirm('Start a new round? Your current round will be lost.')) return;
+  newRound(S.scope);
+});
+
+/* ---------- start ---------- */
+if (!Q.length) { say('The questions could not be loaded. Please reload this page.'); return; }
+function good(s) {
+  if (!s || !s.round || !s.round.ids || !s.round.cur || !s.best || !s.seen) return false;
+  var i; for (i = 0; i < s.round.ids.length; i++) if (typeof s.round.ids[i] !== 'number' || !Q[s.round.ids[i]]) return false;
+  var c = s.round.cur; if (!Q[c.qi] || !c.opts || c.opts.length !== 4) return false;
+  return s.round.n < s.round.ids.length;
+}
+if (!good(S)) { S = { scope: 'a', best: {}, seen: [], round: null }; newRound('a'); }
+else if (S.round.done) newRound(S.scope);
+else render();
+})();
+</script>
+</body>
+</html>

@@ -12,7 +12,8 @@ const CORE = ['./', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'pre
   'home/', 'home/index.html', 'home/links.js', 'home/manifest.webmanifest',
   'home/apple-touch-icon.png', 'home/icon-192.png', 'home/icon-512.png',
   'games/base.css', 'games/base.js', 'games/solitaire.html', 'games/sudoku.html',
-  'games/wordsearch.html', 'games/memory.html'];
+  'games/wordsearch.html', 'games/memory.html', 'games/verses.html', 'games/verses.js',
+  'games/trivia.html', 'games/trivia-data.js', 'games/dama.html', 'games/sungka.html'];
 const SHELL = new Set(['', 'index.html', 'kjv-bible.html', 'manifest.webmanifest', 'precache.json']);
 
 self.addEventListener('install', e => {

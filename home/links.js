@@ -120,6 +120,10 @@ window.LINKS = {
 ],
 
 "games": [
+ {"name": "Bible verses", "desc": "Fill in the missing word, put a verse in order, or decode a hidden verse. Works without wifi.", "url": "../games/verses.html"},
+ {"name": "Bible trivia", "desc": "Ten questions a round, with the verse to read afterwards. Works without wifi.", "url": "../games/trivia.html"},
+ {"name": "Dama", "desc": "Filipino checkers against the computer, in three levels. Works without wifi.", "url": "../games/dama.html"},
+ {"name": "Sungka", "desc": "The shell-sowing game against the computer, in three levels. Works without wifi.", "url": "../games/sungka.html"},
  {"name": "Solitaire", "desc": "The classic card game. Tap a card, then tap where it goes. Works without wifi.", "url": "../games/solitaire.html"},
  {"name": "Sudoku", "desc": "Number puzzles in three levels, with hints. Works without wifi.", "url": "../games/sudoku.html"},
  {"name": "Bible word search", "desc": "Find books, names and places. Nine themes. Works without wifi.", "url": "../games/wordsearch.html"},
