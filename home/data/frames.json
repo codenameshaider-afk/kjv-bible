@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:47:59Z",
+ "updated": "2026-12-24T23:01:52Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -11,15 +11,15 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://newsinfo.inquirer.net/2363166/dec-24-lotto-results-%e2%82%b127-55m-%e2%82%b110m-jackpots-remain-unwon"
+    "url": "https://newsinfo.inquirer.net/2363143/vp-sotto-will-reach-out-to-sara-duterte-consult-leni-robredo"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
   },
   "Philstar.com": {
    "site": {
-    "ok": true,
-    "why": "",
+    "ok": null,
+    "why": "could not check: The read operation timed out",
     "url": "https://www.philstar.com/"
    },
    "story": {
@@ -71,7 +71,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/sport/nba-and-nfl-pack-christmas-day-eight-game-feast-6736396"
+    "url": "https://www.channelnewsasia.com/business/us-student-loan-firm-navient-investigates-alleged-theft-11-million-records-6736576"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -94,7 +94,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-24/kayaker-found-dead-on-central-coast/107536100"
+    "url": "https://www.abc.net.au/news/2026-12-25/christmas-weather-wrap/107536434"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -108,7 +108,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://apnews.com/article/trump-library-lawsuit-miami-cf0760e53fa3150ac2be33a0fef4d97f?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+    "url": "https://apnews.com/article/trump-endangered-species-act-doge-dcdd917434f10ae120f66641317e066a?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
    },
    "ok": null,
    "why": "http 403"
