@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:42:54Z",
+ "updated": "2026-12-25T17:49:33Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -11,24 +11,25 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://newsinfo.inquirer.net/2363435/three-houses-gutted-by-fire-on-christmas-day-in-bukidnon-town"
+    "url": "https://newsinfo.inquirer.net/2363512/sara-duterte-shuts-chance-of-reconciling-with-marcos"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
   },
   "Philstar.com": {
    "site": {
-    "ok": true,
-    "why": "",
+    "ok": null,
+    "why": "could not check: The read operation timed out",
     "url": "https://www.philstar.com/"
    },
    "story": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
-    "url": "https://www.philstar.com/headlines/2026/12/25/2579073/sara-duterte-continue-court-battle-after-senate-conviction"
+    "ok": null,
+    "why": "could not check: The read operation timed out",
+    "url": "https://www.philstar.com/headlines/2026/12/26/2579125/expert-warns-vs-complacency-over-superel-nio"
    },
    "ok": false,
-   "why": "x-frame-options: sameorigin"
+   "why": "x-frame-options: sameorigin",
+   "kept_old": true
   },
   "ABS-CBN News": {
    "site": {
@@ -48,7 +49,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.rappler.com/people/artists/palanca-awards-literature-winners-keep-regional-voices-languages-alive/"
+    "url": "https://www.rappler.com/video/daily-wrap/december-25-2026/"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -71,7 +72,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/singapore/teban-gardens-fire-christmas-morning-scdf-6736896"
+    "url": "https://www.channelnewsasia.com/business/hackers-stole-payment-data-in-cyber-incident-italys-nexi-company-blog-says-6737161"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -94,7 +95,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-25/how-australians-are-spending-christmas-day/107536556"
+    "url": "https://www.abc.net.au/news/2026-12-26/ongerup-evacuated-as-fire-burns-through-wa-farmland/107537204"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -108,7 +109,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://apnews.com/article/trump-endangered-species-act-doge-dcdd917434f10ae120f66641317e066a?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+    "url": "https://apnews.com/article/syria-idlib-christians-christmas-seized-properties-826c066930cc8fae0c7bce9e65f0dfd3?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
    },
    "ok": null,
    "why": "http 403"
