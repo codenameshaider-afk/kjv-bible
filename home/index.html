@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#123f3c">
@@ -432,6 +433,20 @@ function loadAll() {
 document.addEventListener('visibilitychange', function () {
   if (!document.hidden && Date.now() - loadedAt > 10 * 60 * 1000 && ov.hidden) loadAll();
 });
+
+/* Opened from the Home Screen icon, this page runs as an app: no Safari bar and no tabs.
+   A link to another site then opens in Apple's in-app browser (iOS 12.2 and later), which has a Done button.
+   target="_blank" is what keeps this page as it was while that browser is open. In an ordinary Safari tab
+   nothing changes: links open in the same tab and the Back button returns here. */
+var asApp = window.navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+if (asApp) {
+  document.addEventListener('click', function (e) {
+    var a = e.target;
+    while (a && a !== document && a.tagName !== 'A') a = a.parentNode;
+    if (!a || a === document || !a.href) return;
+    if (a.protocol + '//' + a.host !== location.protocol + '//' + location.host) a.setAttribute('target', '_blank');
+  }, true);
+}
 
 /* ---------- fact-check ---------- */
 var claimBox = $('claim'), checkBtn = $('btnCheck');

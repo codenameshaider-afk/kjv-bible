@@ -3,7 +3,7 @@
   "short_name": "Home",
   "start_url": "./",
   "scope": "../",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#f7f5ef",
   "theme_color": "#1d2b4a",
   "icons": [
