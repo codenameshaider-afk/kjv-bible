@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:49:33Z",
+ "updated": "2026-12-25T23:00:28Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -11,25 +11,24 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://newsinfo.inquirer.net/2363512/sara-duterte-shuts-chance-of-reconciling-with-marcos"
+    "url": "https://newsinfo.inquirer.net/2363552/palace-sara-duterte-trying-to-fix-reputation-via-fake-news"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
   },
   "Philstar.com": {
    "site": {
-    "ok": null,
-    "why": "could not check: The read operation timed out",
+    "ok": true,
+    "why": "",
     "url": "https://www.philstar.com/"
    },
    "story": {
-    "ok": null,
-    "why": "could not check: The read operation timed out",
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
     "url": "https://www.philstar.com/headlines/2026/12/26/2579125/expert-warns-vs-complacency-over-superel-nio"
    },
    "ok": false,
-   "why": "x-frame-options: sameorigin",
-   "kept_old": true
+   "why": "x-frame-options: sameorigin"
   },
   "ABS-CBN News": {
    "site": {
@@ -72,7 +71,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/business/hackers-stole-payment-data-in-cyber-incident-italys-nexi-company-blog-says-6737161"
+    "url": "https://www.channelnewsasia.com/luxury/people/stefan-lim-ceo-casa-holdings-singapore-6731146"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -95,7 +94,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-26/ongerup-evacuated-as-fire-burns-through-wa-farmland/107537204"
+    "url": "https://www.abc.net.au/news/2026-12-26/clean-up-after-wild-christmas-day-weather-1700-ses-calls/107537548"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -109,7 +108,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://apnews.com/article/syria-idlib-christians-christmas-seized-properties-826c066930cc8fae0c7bce9e65f0dfd3?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+    "url": "https://apnews.com/article/pakistan-al-jazeera-permit-attack-coverage-islamabad-a431eee64d0350a861c3c2539b44e818?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
    },
    "ok": null,
    "why": "http 403"
