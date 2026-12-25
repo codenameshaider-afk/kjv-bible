@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T23:01:52Z",
+ "updated": "2026-12-25T03:11:38Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -11,15 +11,15 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://newsinfo.inquirer.net/2363143/vp-sotto-will-reach-out-to-sara-duterte-consult-leni-robredo"
+    "url": "https://newsinfo.inquirer.net/2363285/chr-asks-govt-to-make-public-services-available-to-filipinos"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
   },
   "Philstar.com": {
    "site": {
-    "ok": null,
-    "why": "could not check: The read operation timed out",
+    "ok": true,
+    "why": "",
     "url": "https://www.philstar.com/"
    },
    "story": {
@@ -48,7 +48,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.rappler.com/philippines/tito-sotto-oath-vice-president/"
+    "url": "https://www.rappler.com/newsbreak/fact-check/rodrigo-duterte-no-announcement-election-bid-after-sara-ouster/"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -71,7 +71,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/business/us-student-loan-firm-navient-investigates-alleged-theft-11-million-records-6736576"
+    "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -94,7 +94,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-25/christmas-weather-wrap/107536434"
+    "url": "https://www.abc.net.au/news/2026-12-25/here-s-what-s-in-the-china-chip-curbs-bill-trump-will-sign/107536620"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
