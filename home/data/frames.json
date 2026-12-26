@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:00:28Z",
+ "updated": "2026-12-26T03:06:33Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -9,12 +9,12 @@
     "url": "https://www.inquirer.net/"
    },
    "story": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
+    "ok": null,
+    "why": "http 403",
     "url": "https://newsinfo.inquirer.net/2363552/palace-sara-duterte-trying-to-fix-reputation-via-fake-news"
    },
-   "ok": false,
-   "why": "x-frame-options: sameorigin"
+   "ok": true,
+   "why": ""
   },
   "Philstar.com": {
    "site": {
@@ -25,7 +25,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.philstar.com/headlines/2026/12/26/2579125/expert-warns-vs-complacency-over-superel-nio"
+    "url": "https://www.philstar.com/headlines/2026/12/26/2579225/former-justice-chief-hernando-perez-passes-away-87"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -41,17 +41,18 @@
   },
   "Rappler": {
    "site": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
+    "ok": null,
+    "why": "http 403",
     "url": "https://www.rappler.com/"
    },
    "story": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
+    "ok": null,
+    "why": "http 403",
     "url": "https://www.rappler.com/video/daily-wrap/december-25-2026/"
    },
    "ok": false,
-   "why": "x-frame-options: sameorigin"
+   "why": "x-frame-options: sameorigin",
+   "kept_old": true
   },
   "CNN": {
    "site": {
@@ -71,7 +72,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/luxury/people/stefan-lim-ceo-casa-holdings-singapore-6731146"
+    "url": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-ski-resort-opening-6737256"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -94,7 +95,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-26/clean-up-after-wild-christmas-day-weather-1700-ses-calls/107537548"
+    "url": "https://www.abc.net.au/news/2026-12-26/firefighters-praised-for-saving-ongerup-from-bushfire/107537690"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
