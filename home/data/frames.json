@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:06:33Z",
+ "updated": "2026-12-26T10:12:12Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -25,7 +25,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.philstar.com/headlines/2026/12/26/2579225/former-justice-chief-hernando-perez-passes-away-87"
+    "url": "https://www.philstar.com/headlines/2026/12/26/2579243/majority-pinoys-want-us-japan-partners-defending-philippine-waters-survey"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -41,18 +41,17 @@
   },
   "Rappler": {
    "site": {
-    "ok": null,
-    "why": "http 403",
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
     "url": "https://www.rappler.com/"
    },
    "story": {
-    "ok": null,
-    "why": "http 403",
-    "url": "https://www.rappler.com/video/daily-wrap/december-25-2026/"
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
+    "url": "https://www.rappler.com/philippines/dotr-investigates-fare-surges-ride-hailing-apps-december-2026/"
    },
    "ok": false,
-   "why": "x-frame-options: sameorigin",
-   "kept_old": true
+   "why": "x-frame-options: sameorigin"
   },
   "CNN": {
    "site": {
@@ -72,7 +71,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-ski-resort-opening-6737256"
+    "url": "https://www.channelnewsasia.com/asia/bangladesh-protest-thousands-hasina-returns-exile-6737521"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -95,7 +94,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-26/firefighters-praised-for-saving-ongerup-from-bushfire/107537690"
+    "url": "https://www.abc.net.au/news/2026-12-26/telstra-investigating-4g-5g-mobile-data-issue-nsw-act/107538190"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -109,7 +108,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://apnews.com/article/pakistan-al-jazeera-permit-attack-coverage-islamabad-a431eee64d0350a861c3c2539b44e818?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+    "url": "https://apnews.com/article/russia-ukraine-war-christmas-ceasefire-truce-missiles-08ca5e9d0296462084e720b09efafcf0?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
    },
    "ok": null,
    "why": "http 403"
