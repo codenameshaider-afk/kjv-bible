@@ -656,24 +656,25 @@ function bkStatus(){
   const last=store.get('lastbackup'),d=last?Math.floor((Date.now()-Date.parse(last))/864e5):-1;
   if(last&&d<30)return '';
   return '<p class="bkwarn" id="bk-warn">'+(last?'Your last backup was '+(d<=1?'a month ago':d+' days ago')+'.':'You have not backed up yet.')+' Tap the button above to save a backup file.</p>'}
-const BKNAME=()=>'bible-app-backup-'+new Date().toISOString().slice(0,10)+'.txt';
+const BKNAME=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return 'biblebackup_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+'.txt'};
 async function saveBackupFile(){
   const text=backupText(),name=BKNAME(),F=plug('Filesystem'),Sh=plug('Share');
   if(F&&Sh){
     let uri;
     try{const r=await F.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'});uri=r.uri}catch(e){toast('Could not make the file. Use Share backup instead.');return}
-    store.set('lastbackup',new Date().toISOString());
-    try{await Sh.share({title:'Bible app backup',files:[uri],dialogTitle:'Save or send your backup file'})}catch(e){}
+    store.set('lastbackup',new Date().toISOString());store.set('lastbackupname',name);
+    try{await Sh.share({title:name,files:[uri],dialogTitle:'Save or send '+name})}catch(e){}
     renderBackup();return}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();store.set('lastbackup',new Date().toISOString());toast('Backup file saved');renderBackup()}
+  if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()){toast('This version of the app cannot make backup files yet. Use Share as message.');return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();store.set('lastbackup',new Date().toISOString());store.set('lastbackupname',name);toast('Saved '+name);renderBackup()}
   catch(e){toast('Could not save a file here. Use Copy backup.')}
 }
 function renderBackup(){
   const last=store.get('lastbackup'),prev=store.get('marks_prev');
   let h='<button class="big" id="bk-back">&larr; Back to Marks</button><h2>Back up</h2>'
-    +'<p>On this phone: <b>'+ctext(MK,NC())+'</b>.'+(last?'<br>Last backup made: '+esc(last.slice(0,10))+'.':'')+'</p>'
+    +'<p>On this phone: <b>'+ctext(MK,NC())+'</b>.'+(last?'<br>Last backup made: '+esc(last.slice(0,10))+(store.get('lastbackupname')?' ('+esc(store.get('lastbackupname'))+')':'')+'.':'')+'</p>'
     +'<button class="big" id="bk-dl">Save backup as a file</button>'
-    +'<p class="note">Best for a large collection. Your phone will offer places to put the file: choose Save to device, Files or Drive, or send it to yourself.</p>'
+    +'<p class="note">Makes a file named biblebackup_ followed by the date and time, for example biblebackup_202612262042.txt. Your phone then offers places to put it: choose Save to device, Files or Drive, or send it to yourself.</p>'
     +'<div class="mg"><button class="big" id="bk-share">Share as message</button><button class="big" id="bk-copy">Copy as message</button></div>'
     +'<p class="note">Keep the backup somewhere other than this phone. Uninstalling the app erases your marks and notes; updating the app does not.</p>'
     +'<h2>Restore</h2><label class="big" for="bk-file">Choose a backup file</label><input type="file" id="bk-file" accept=".txt,.json,text/plain,application/json" style="display:none">'
