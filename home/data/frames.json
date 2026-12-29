@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:11:43Z",
+ "updated": "2026-12-29T11:12:34Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -41,18 +41,17 @@
   },
   "Rappler": {
    "site": {
-    "ok": null,
-    "why": "http 403",
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
     "url": "https://www.rappler.com/"
    },
    "story": {
-    "ok": null,
-    "why": "http 403",
+    "ok": false,
+    "why": "x-frame-options: sameorigin",
     "url": "https://www.rappler.com/business/labor-secretary-francis-tolentino-jurisdiction-airasia-labor-dispute/"
    },
    "ok": false,
-   "why": "x-frame-options: sameorigin",
-   "kept_old": true
+   "why": "x-frame-options: sameorigin"
   },
   "CNN": {
    "site": {
