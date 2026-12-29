@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint by numbers</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.sec{margin:20px 8px 4px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;font-size:1.35rem;font-weight:700}
+.sec span{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.9rem;font-weight:400;color:#4a5d66}
+#list{font-size:0;text-align:left}
+.card{display:inline-block;vertical-align:top;width:31.3%;margin:1%;padding:8px 8px 10px;background:#fff;border:3px solid #cfd9d7;border-radius:14px;text-align:center;font-size:20px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.card canvas{display:block;width:100%;height:auto;border-radius:6px}
+.card .nm{margin-top:8px;font-weight:700}
+.card .st{font-size:.85rem;color:#4a5d66}
+.card.done{border-color:#2f8f4e;background:#eef9f1}
+.card.done .st{color:#1f6b38;font-weight:700}
+.card:active{-webkit-filter:brightness(.94);filter:brightness(.94)}
+@media (max-width:620px){
+.card{width:47%}
+.tools .btn{min-height:42px;margin:2px;padding:0 10px;line-height:36px;font-size:.9rem}
+.sw{width:54px;height:54px;margin:3px}
+.sw .n{margin-top:3px;font-size:21px;line-height:25px}
+.sw .k{font-size:11px;line-height:14px}
+#play .msg{font-size:.95rem}
+}
+
+#play{padding:0 6px}
+.tools{padding:6px 0 2px;text-align:center}
+.tools .btn{min-height:48px;margin:3px;padding:0 14px;line-height:42px;font-size:1rem}
+#play .msg{min-height:1.5em;margin:4px 6px;font-size:1rem;color:#17262e}
+#board{overflow:auto;-webkit-overflow-scrolling:touch;background:#dfe6e4;border-radius:10px;border:2px solid #b9c7c4}
+#pad{display:table;margin:0 auto;padding:8px}
+#cv{display:block;background:#fff;box-shadow:0 0 0 2px #5d706d}
+#pal{padding:4px 0 6px;text-align:center;font-size:0}
+.sw{display:inline-block;vertical-align:top;position:relative;width:64px;height:62px;margin:4px;padding:0;border:3px solid #7d8c89;border-radius:12px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.sw .n{display:block;margin-top:5px;font-size:24px;line-height:28px;font-weight:700}
+.sw .k{display:block;font-size:12px;line-height:16px;font-weight:700}
+.sw.sel{border:4px solid #17262e;box-shadow:0 0 0 3px #e9b949}
+.sw.dn{opacity:.5}
+.sw:active{-webkit-filter:brightness(.9);filter:brightness(.9)}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="../home/#games">Games</a><h1 id="title">Paint by numbers</h1><button class="btn" id="back" type="button" style="visibility:hidden">Pictures</button></div>
+
+<div class="wrap" id="pick">
+  <div class="msg" id="pmsg">Pick a picture. Tap a colour, then tap the parts of the picture that have the same number.</div>
+  <div id="list"></div>
+</div>
+
+<div id="play" hidden>
+  <div class="tools" id="tools">
+    <button class="btn" id="undo" type="button">Take back</button>
+    <button class="btn" id="hint" type="button">Show me where</button>
+    <button class="btn" id="smaller" type="button">Smaller</button>
+    <button class="btn" id="bigger" type="button">Bigger</button>
+    <button class="btn" id="reset" type="button">Start over</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div id="board"><div id="pad"><canvas id="cv" role="img" aria-label="The picture you are painting"></canvas></div></div>
+  <div id="pal"></div>
+</div>
+
+<script src="base.js"></script>
+<script src="paint-data.js"></script>
+<script>
+(function () {
+'use strict';
+var SIZES = [22, 26, 30, 36, 42, 50, 60];
+var GROUPS = [
+  { w: 16, name: 'Easy', note: '16 \u00D7 16, a few big parts' },
+  { w: 24, name: 'Medium', note: '24 \u00D7 24' },
+  { w: 32, name: 'Harder', note: '32 \u00D7 32, more small parts' }
+];
+var FONT = '-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
+var pics = window.PAINT || [];
+var cv = G.$('cv'), board = G.$('board'), pal = G.$('pal'), msgEl = G.$('msg'), listEl = G.$('list');
+var cur = null, timers = [], cards = {};
+
+/* ---------- saved progress ---------- */
+var prog = G.store.get('paint');
+if (!prog || typeof prog !== 'object' || !prog.pics) prog = { pics: {}, zoom: {} };
+if (!prog.zoom) prog.zoom = {};
+function saveProg() { G.store.set('paint', prog); }
+
+/* ---------- reading a picture: areas, distances, where to put the numbers ---------- */
+function analyse(pic) {
+  if (pic._a) return pic._a;
+  var w = pic.w, h = pic.h, n = w * h, col = [], reg = [], regions = [], dist = [];
+  var i, x, y, k, c, cx, cy, st, cells, nb, id;
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) col.push(parseInt(pic.r[y].charAt(x), 36));
+  for (i = 0; i < n; i++) { reg.push(-1); dist.push(0); }
+  for (i = 0; i < n; i++) {
+    if (reg[i] >= 0) continue;
+    id = regions.length; cells = []; st = [i]; reg[i] = id;
+    while (st.length) {
+      c = st.pop(); cells.push(c); cx = c % w; cy = (c - cx) / w; nb = [];
+      if (cx > 0) nb.push(c - 1);
+      if (cx < w - 1) nb.push(c + 1);
+      if (cy > 0) nb.push(c - w);
+      if (cy < h - 1) nb.push(c + w);
+      for (k = 0; k < nb.length; k++) {
+        if (reg[nb[k]] < 0 && col[nb[k]] === col[i]) { reg[nb[k]] = id; st.push(nb[k]); }
+      }
+    }
+    regions.push({ id: id, col: col[i], cells: cells, labels: [] });
+  }
+  /* how far each cell is from the edge of its area, so numbers go in the middle */
+  var q = [], head = 0;
+  for (i = 0; i < n; i++) {
+    cx = i % w; cy = (i - cx) / w;
+    if (cx === 0 || cy === 0 || cx === w - 1 || cy === h - 1 || reg[i - 1] !== reg[i] || reg[i + 1] !== reg[i] || reg[i - w] !== reg[i] || reg[i + w] !== reg[i]) { dist[i] = 1; q.push(i); }
+  }
+  while (head < q.length) {
+    c = q[head++]; cx = c % w; cy = (c - cx) / w; nb = [];
+    if (cx > 0) nb.push(c - 1);
+    if (cx < w - 1) nb.push(c + 1);
+    if (cy > 0) nb.push(c - w);
+    if (cy < h - 1) nb.push(c + w);
+    for (k = 0; k < nb.length; k++) {
+      if (dist[nb[k]] === 0 && reg[nb[k]] === reg[c]) { dist[nb[k]] = dist[c] + 1; q.push(nb[k]); }
+    }
+  }
+  var byDist = function (a, b) { return (dist[b] - dist[a]) || (a - b); };
+  var r, sorted, j, cand, ok, m, dx, dy;
+  for (i = 0; i < regions.length; i++) {
+    r = regions[i];
+    sorted = r.cells.slice().sort(byDist);
+    r.labels.push(sorted[0]);
+    if (r.cells.length >= 24) {          /* big areas get a few more numbers so one is always in view */
+      for (j = 1; j < sorted.length && r.labels.length < 6; j++) {
+        cand = sorted[j];
+        if (dist[cand] < 2) break;
+        ok = true;
+        for (m = 0; m < r.labels.length; m++) {
+          dx = Math.abs(cand % w - r.labels[m] % w);
+          dy = Math.abs(Math.floor(cand / w) - Math.floor(r.labels[m] / w));
+          if (Math.max(dx, dy) < 8) { ok = false; break; }
+        }
+        if (ok) r.labels.push(cand);
+      }
+    }
+  }
+  pic._a = { col: col, reg: reg, regions: regions };
+  return pic._a;
+}
+
+function rgb(hex) { return [parseInt(hex.substr(1, 2), 16), parseInt(hex.substr(3, 2), 16), parseInt(hex.substr(5, 2), 16)]; }
+function ghost(hex) {
+  var v = rgb(hex), o = [], i;
+  for (i = 0; i < 3; i++) o.push(Math.round(v[i] * 0.22 + 255 * 0.78));
+  return 'rgb(' + o.join(',') + ')';
+}
+function inkFor(hex) { var v = rgb(hex); return (v[0] * 0.299 + v[1] * 0.587 + v[2] * 0.114) > 150 ? '#17262e' : '#ffffff'; }
+
+/* ---------- the picture list ---------- */
+function savedFilled(pic) {
+  var a = analyse(pic), s = prog.pics[pic.id], f = [], i;
+  if (!s || s.n !== a.regions.length || !s.f) return f;
+  for (i = 0; i < s.f.length; i++) if (typeof s.f[i] === 'number' && s.f[i] >= 0 && s.f[i] < a.regions.length) f.push(s.f[i]);
+  return f;
+}
+
+function drawThumb(pic, canvas) {
+  var a = analyse(pic), f = savedFilled(pic), done = {}, i, x, y, rid, S = Math.ceil(240 / pic.w), ctx, ghosts = [], cells = 0;
+  for (i = 0; i < f.length; i++) { done[f[i]] = true; cells += a.regions[f[i]].cells.length; }
+  for (i = 0; i < pic.c.length; i++) ghosts.push(ghost(pic.c[i]));
+  canvas.width = pic.w * S; canvas.height = pic.h * S;
+  ctx = canvas.getContext('2d');
+  for (i = 0; i < pic.w * pic.h; i++) {
+    x = i % pic.w; y = (i - x) / pic.w; rid = a.reg[i];
+    ctx.fillStyle = done[rid] ? pic.c[a.col[i]] : ghosts[a.col[i]];
+    ctx.fillRect(x * S, y * S, S, S);
+  }
+  return Math.round(cells * 100 / (pic.w * pic.h));
+}
+
+function cardText(pic, pct) {
+  var s = prog.pics[pic.id];
+  if (pct >= 100) return 'Finished \u2713';
+  if (!s || !s.f || !s.f.length) return 'Not started';
+  return pct + '% painted';
+}
+
+function buildList() {
+  listEl.innerHTML = '';
+  var g, i, any;
+  for (g = 0; g < GROUPS.length; g++) {
+    any = false;
+    for (i = 0; i < pics.length; i++) if (pics[i].w === GROUPS[g].w) any = true;
+    if (!any) continue;
+    var h = G.el('div', 'sec', GROUPS[g].name + ' ');
+    h.appendChild(G.el('span', '', GROUPS[g].note));
+    listEl.appendChild(h);
+    for (i = 0; i < pics.length; i++) if (pics[i].w === GROUPS[g].w) listEl.appendChild(makeCard(pics[i]));
+  }
+}
+
+function makeCard(pic) {
+  var c = G.el('div', 'card'), cvs = document.createElement('canvas');
+  c.setAttribute('role', 'button'); c.tabIndex = 0;
+  c.appendChild(cvs);
+  var nm = G.el('div', 'nm', pic.name), st = G.el('div', 'st', '');
+  c.appendChild(nm); c.appendChild(st);
+  c.addEventListener('click', function () { openPic(pic.id); });
+  c.addEventListener('keydown', function (e) { if (e.keyCode === 13 || e.keyCode === 32) { e.preventDefault(); openPic(pic.id); } });
+  cards[pic.id] = { el: c, cvs: cvs, st: st, pic: pic };
+  refreshCard(pic.id);
+  return c;
+}
+
+function refreshCard(id) {
+  var k = cards[id]; if (!k) return;
+  var pct = drawThumb(k.pic, k.cvs);
+  k.st.textContent = cardText(k.pic, pct);
+  k.el.className = 'card' + (pct >= 100 ? ' done' : '');
+}
+
+function showPicker() {
+  clearTimers();
+  G.hideBanner();
+  var id = cur ? cur.pic.id : null;
+  cur = null;
+  G.$('play').hidden = true;
+  G.$('pick').hidden = false;
+  G.$('back').style.visibility = 'hidden';
+  G.$('title').textContent = 'Paint by numbers';
+  if (id) refreshCard(id);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- painting ---------- */
+function say(t) { msgEl.textContent = t; }
+
+function clearTimers() { while (timers.length) clearTimeout(timers.pop()); }
+
+function openPic(id) {
+  var pic = null, i;
+  for (i = 0; i < pics.length; i++) if (pics[i].id === id) pic = pics[i];
+  if (!pic) return;
+  G.hideBanner(); clearTimers();
+  var a = analyse(pic), f = savedFilled(pic);
+  cur = { pic: pic, a: a, filled: [], left: [], nFilled: 0, undo: [], sel: 0, cs: 0, r: 1, S: 0, flashId: -1, flashOn: false };
+  for (i = 0; i < a.regions.length; i++) cur.filled.push(false);
+  for (i = 0; i < pic.c.length; i++) cur.left.push(0);
+  for (i = 0; i < a.regions.length; i++) cur.left[a.regions[i].col]++;
+  for (i = 0; i < f.length; i++) if (!cur.filled[f[i]]) { cur.filled[f[i]] = true; cur.nFilled++; cur.left[a.regions[f[i]].col]--; }
+  cur.sel = nextColour(-1);
+  if (cur.sel < 0) cur.sel = 0;
+
+  G.$('pick').hidden = true;
+  G.$('play').hidden = false;
+  G.$('back').style.visibility = 'visible';
+  G.$('title').textContent = pic.name;
+  if (cur.nFilled === a.regions.length) say('This picture is finished. Tap Start over to paint it again.');
+  else if (cur.nFilled > 0) say('Welcome back. Keep painting number ' + (cur.sel + 1) + '.');
+  else say('Tap a colour, then tap the parts of the picture with that number.');
+  buildPalette();
+  layout();                      /* the board needs its height before we can pick a size that fits */
+  cur.cs = startSize();
+  setCanvas();
+  draw(); updatePalette();
+  board.scrollLeft = 0; board.scrollTop = 0;
+  window.scrollTo(0, 0);
+  updateTools();
+}
+
+function nextColour(from) {
+  var n = cur.pic.c.length, i, k;
+  for (k = 1; k <= n; k++) { i = (from + k + n) % n; if (cur.left[i] > 0) return i; }
+  return -1;
+}
+
+function startSize() {
+  var z = prog.zoom[String(cur.pic.w)];
+  if (typeof z === 'number' && z >= SIZES[0] && z <= SIZES[SIZES.length - 1]) return Math.round(z);
+  var availW = G.width(board) - 20, availH = board.clientHeight - 20;
+  var fit = Math.floor(Math.min(availW / cur.pic.w, availH / cur.pic.h));
+  return Math.max(SIZES[0], Math.min(48, fit));
+}
+
+function layout() {
+  if (!cur) return;
+  var used = document.querySelector('.bar').offsetHeight + G.$('tools').offsetHeight + msgEl.offsetHeight + 8 + pal.offsetHeight + 12;
+  board.style.height = Math.max(170, (window.innerHeight || 700) - used) + 'px';
+}
+
+function setCanvas() {
+  var pic = cur.pic, dpr = window.devicePixelRatio || 1;
+  cur.r = (dpr >= 1.5 && Math.max(pic.w, pic.h) * cur.cs * 2 <= 2800) ? 2 : 1;
+  cur.S = cur.cs * cur.r;
+  cv.width = pic.w * cur.S; cv.height = pic.h * cur.S;
+  cv.style.width = (pic.w * cur.cs) + 'px'; cv.style.height = (pic.h * cur.cs) + 'px';
+}
+
+function draw() {
+  if (!cur) return;
+  var a = cur.a, pic = cur.pic, w = pic.w, h = pic.h, S = cur.S, ctx = cv.getContext('2d');
+  var i, x, y, rid, r, t = cur.r, j, lab;
+  for (i = 0; i < w * h; i++) {
+    x = i % w; y = (i - x) / w; rid = a.reg[i];
+    if (cur.filled[rid]) ctx.fillStyle = pic.c[a.col[i]];
+    else if (cur.flashOn && cur.flashId === rid) ctx.fillStyle = '#ff9f1c';
+    else if (a.col[i] === cur.sel) ctx.fillStyle = '#ffe9a8';
+    else ctx.fillStyle = '#f6f8f7';
+    ctx.fillRect(x * S, y * S, S, S);
+  }
+  ctx.fillStyle = '#8fa09d';
+  for (i = 0; i < w * h; i++) {
+    x = i % w; y = (i - x) / w; rid = a.reg[i];
+    if (x < w - 1 && a.reg[i + 1] !== rid && !(cur.filled[rid] && cur.filled[a.reg[i + 1]])) ctx.fillRect((x + 1) * S, y * S, t, S);
+    if (y < h - 1 && a.reg[i + w] !== rid && !(cur.filled[rid] && cur.filled[a.reg[i + w]])) ctx.fillRect(x * S, (y + 1) * S, S, t);
+  }
+  ctx.font = '700 ' + Math.floor(S * 0.5) + 'px ' + FONT;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (i = 0; i < a.regions.length; i++) {
+    r = a.regions[i];
+    if (cur.filled[i]) continue;
+    ctx.fillStyle = r.col === cur.sel ? '#000000' : '#4a5d66';
+    for (j = 0; j < r.labels.length; j++) {
+      lab = r.labels[j]; x = lab % w; y = (lab - x) / w;
+      ctx.fillText(String(r.col + 1), (x + 0.5) * S, (y + 0.5) * S + 1);
+    }
+  }
+}
+
+/* ---------- colour buttons ---------- */
+function buildPalette() {
+  pal.innerHTML = '';
+  var i;
+  cur.sw = [];
+  for (i = 0; i < cur.pic.c.length; i++) pal.appendChild(makeSwatch(i));
+}
+
+function makeSwatch(i) {
+  var b = G.el('button', 'sw'), n = G.el('span', 'n', String(i + 1)), k = G.el('span', 'k', '');
+  b.type = 'button';
+  b.style.background = cur.pic.c[i]; b.style.color = inkFor(cur.pic.c[i]);
+  b.setAttribute('aria-label', 'Colour number ' + (i + 1));
+  b.appendChild(n); b.appendChild(k);
+  b.addEventListener('click', function () { pick(i); });
+  cur.sw.push({ b: b, k: k });
+  return b;
+}
+
+function updatePalette() {
+  var i, s;
+  for (i = 0; i < cur.sw.length; i++) {
+    s = cur.sw[i];
+    s.k.textContent = cur.left[i] === 0 ? '\u2713 done' : cur.left[i] + ' left';
+    s.b.className = 'sw' + (i === cur.sel ? ' sel' : '') + (cur.left[i] === 0 ? ' dn' : '');
+  }
+}
+
+function pick(i) {
+  if (!cur) return;
+  cur.sel = i;
+  draw(); updatePalette();
+  if (cur.left[i] === 0) say('All of number ' + (i + 1) + ' is painted already.');
+  else say('Number ' + (i + 1) + ': tap the parts that say ' + (i + 1) + '. ' + cur.left[i] + ' to go.');
+}
+
+function updateTools() {
+  var u = G.$('undo');
+  u.className = 'btn' + (cur && cur.undo.length ? '' : ' off');
+}
+
+/* ---------- tapping the picture ---------- */
+cv.addEventListener('click', function (e) {
+  if (!cur) return;
+  var rc = cv.getBoundingClientRect();
+  var x = Math.floor((e.clientX - rc.left) / cur.cs), y = Math.floor((e.clientY - rc.top) / cur.cs);
+  if (x < 0 || y < 0 || x >= cur.pic.w || y >= cur.pic.h) return;
+  var rid = cur.a.reg[y * cur.pic.w + x], r = cur.a.regions[rid];
+  if (cur.filled[rid]) { say('That part is already painted.'); return; }
+  if (r.col !== cur.sel) {
+    cur.sel = r.col; draw(); updatePalette();
+    say('That part is number ' + (r.col + 1) + '. I picked number ' + (r.col + 1) + ' for you. Tap it again to paint.');
+    return;
+  }
+  fill(rid, true);
+});
+
+function fill(rid, record) {
+  var r = cur.a.regions[rid];
+  cur.filled[rid] = true; cur.nFilled++; cur.left[r.col]--;
+  if (record) cur.undo.push(rid);
+  clearFlash();
+  var total = cur.a.regions.length;
+  if (cur.nFilled === total) {
+    draw(); updatePalette(); store(); updateTools();
+    say('Finished!');
+    setTimeout(function () { finished(); }, 350);
+    return;
+  }
+  if (cur.left[r.col] === 0) {
+    var nx = nextColour(r.col);
+    say('All of number ' + (r.col + 1) + ' is done. On to number ' + (nx + 1) + '.');
+    cur.sel = nx;
+  } else {
+    say('Good. ' + cur.left[r.col] + ' more of number ' + (r.col + 1) + ' to go.');
+  }
+  draw(); updatePalette(); store(); updateTools();
+}
+
+function store() {
+  var f = [], i;
+  for (i = 0; i < cur.filled.length; i++) if (cur.filled[i]) f.push(i);
+  prog.pics[cur.pic.id] = { n: cur.a.regions.length, f: f };
+  saveProg();
+}
+
+function finished() {
+  if (!cur) return;
+  G.banner('Finished! Beautiful.', 'You painted the ' + cur.pic.name.toLowerCase() + '. Well done.', [
+    { label: 'Choose another picture', fn: showPicker },
+    { label: 'Look at my picture', fn: function () { say('Your finished picture. Tap Pictures when you want another.'); } }
+  ]);
+}
+
+/* ---------- buttons ---------- */
+G.$('back').addEventListener('click', showPicker);
+
+G.$('undo').addEventListener('click', function () {
+  if (!cur || !cur.undo.length) { say('There is nothing to take back yet.'); return; }
+  var rid = cur.undo.pop(), r = cur.a.regions[rid];
+  cur.filled[rid] = false; cur.nFilled--; cur.left[r.col]++;
+  cur.sel = r.col;
+  clearFlash(); draw(); updatePalette(); store(); updateTools();
+  say('Took that one back. Number ' + (r.col + 1) + ' is selected.');
+});
+
+G.$('reset').addEventListener('click', function () {
+  if (!cur) return;
+  G.banner('Start this picture over?', 'All the colours you added to the ' + cur.pic.name.toLowerCase() + ' will be cleared.', [
+    { label: 'No, keep painting', fn: function () { } },
+    { label: 'Yes, start over', fn: function () {
+      var id = cur.pic.id;
+      delete prog.pics[id]; saveProg();
+      openPic(id);
+    } }
+  ]);
+});
+
+G.$('hint').addEventListener('click', function () {
+  if (!cur) return;
+  if (cur.nFilled === cur.a.regions.length) { say('Everything is painted.'); return; }
+  if (cur.left[cur.sel] === 0) { cur.sel = nextColour(cur.sel); draw(); updatePalette(); }
+  var i, r = null;
+  for (i = 0; i < cur.a.regions.length; i++) {
+    if (!cur.filled[i] && cur.a.regions[i].col === cur.sel) { r = cur.a.regions[i]; break; }
+  }
+  if (!r) return;
+  say('Here is one with number ' + (r.col + 1) + '. It is flashing.');
+  showRegion(r);
+});
+
+function showRegion(r) {
+  var w = cur.pic.w, lab = r.labels[0], x = lab % w, y = (lab - x) / w;
+  var rc = cv.getBoundingClientRect(), br = board.getBoundingClientRect();
+  board.scrollLeft = (rc.left - br.left) + board.scrollLeft + (x + 0.5) * cur.cs - board.clientWidth / 2;
+  board.scrollTop = (rc.top - br.top) + board.scrollTop + (y + 0.5) * cur.cs - board.clientHeight / 2;
+  clearFlash();
+  cur.flashId = r.id;
+  var k;
+  for (k = 0; k < 6; k++) {
+    (function (on, at) {
+      timers.push(setTimeout(function () {
+        if (!cur) return;
+        cur.flashOn = on; if (!on && at === 5) cur.flashId = -1;
+        draw();
+      }, at * 280));
+    })(k % 2 === 0, k);
+  }
+}
+
+function clearFlash() {
+  clearTimers();
+  if (cur) { cur.flashOn = false; cur.flashId = -1; }
+}
+
+function zoom(dir) {
+  if (!cur) return;
+  var i, next = cur.cs;
+  if (dir > 0) { for (i = 0; i < SIZES.length; i++) if (SIZES[i] > cur.cs) { next = SIZES[i]; break; } }
+  else { for (i = SIZES.length - 1; i >= 0; i--) if (SIZES[i] < cur.cs) { next = SIZES[i]; break; } }
+  if (next === cur.cs) { say(dir > 0 ? 'That is as big as it goes.' : 'That is as small as it goes.'); return; }
+  var fx = (board.scrollLeft + board.clientWidth / 2) / (cur.pic.w * cur.cs), fy = (board.scrollTop + board.clientHeight / 2) / (cur.pic.h * cur.cs);
+  cur.cs = next;
+  prog.zoom[String(cur.pic.w)] = next; saveProg();
+  setCanvas(); draw();
+  board.scrollLeft = fx * cur.pic.w * next - board.clientWidth / 2;
+  board.scrollTop = fy * cur.pic.h * next - board.clientHeight / 2;
+  say(dir > 0 ? 'Bigger.' : 'Smaller.');
+}
+G.$('bigger').addEventListener('click', function () { zoom(1); });
+G.$('smaller').addEventListener('click', function () { zoom(-1); });
+
+G.onResize(function () { layout(); });
+
+/* A small read-only window for the automatic tests. */
+window.PAINT_TEST = {
+  open: openPic,
+  info: function () {
+    if (!cur) return null;
+    var rs = [], i;
+    for (i = 0; i < cur.a.regions.length; i++) rs.push({ id: i, col: cur.a.regions[i].col, filled: cur.filled[i], size: cur.a.regions[i].cells.length, labels: cur.a.regions[i].labels.length, cell: cur.a.regions[i].cells[0] });
+    return { id: cur.pic.id, w: cur.pic.w, h: cur.pic.h, cs: cur.cs, sel: cur.sel, nFilled: cur.nFilled, undo: cur.undo.length, left: cur.left.slice(), regions: rs };
+  }
+};
+
+buildList();
+})();
+</script>
+</body>
+</html>
