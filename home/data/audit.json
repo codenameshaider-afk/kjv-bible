@@ -1,17 +1,18 @@
 {
- "generated": "2026-12-24T12:35:23Z",
+ "generated": "2026-12-29T11:11:43Z",
  "summary": {
   "pool_channels": 48,
   "problems": [],
   "news_ok": [
-   "Inquirer.net",
    "Philstar.com",
    "Rappler",
    "CNA",
    "ABC Australia",
    "Associated Press"
   ],
-  "news_failed": {}
+  "news_failed": {
+   "Inquirer.net": "https://newsinfo.inquirer.net/feed: HTTPError: HTTP Error 403: Forbidden"
+  }
  },
  "channels": [
   {
@@ -42,7 +43,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Welcoming Jesus"
+   "newest": "Our Ultimate Identity"
   },
   {
    "name": "Joni and Friends",
@@ -62,7 +63,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "God With Us - Daily Devotions"
+   "newest": "The Convenient Season - Daily Devotions"
   },
   {
    "name": "Max Lucado",
@@ -72,7 +73,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Where to Look When You Doubt Your Faith"
+   "newest": "The Resurrection: How Christ’s Triumph Renews Your Hope | Available Now"
   },
   {
    "name": "The Chosen",
@@ -82,7 +83,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Mary Tells About Jesus’ Birth"
+   "newest": "Look What We Did Together: Wrapping Our Final Season"
   },
   {
    "name": "FEBC Philippines",
@@ -102,7 +103,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Kapanganakan sa Sabsaban | CBN Asia: Tanglaw Devotional | December 24, 2026"
+   "newest": "When The Future Feels Scary | CBN Asia: Tanglaw Devotional | December 29, 2026"
   },
   {
    "name": "GMA Public Affairs",
@@ -112,7 +113,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "LUMIPAD ANG AMING TEAM SA TURKEY AT ICELAND! (Part 3 of 4) | Kapuso Mo, Jessica Soho Special"
+   "newest": "Kilalanin ang babaeng mahilig mangolekta ng mga laruan! (Full Episode) | Wish Ko Lang"
   },
   {
    "name": "America's Got Talent",
@@ -122,7 +123,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Magic Auditions That Left The Judges SPEECHLESS! | AGT 2026"
+   "newest": "Magicians Who Made The Judges SCREAM! | AGT 2026"
   },
   {
    "name": "Got Talent Global",
@@ -132,7 +133,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "25 MUST SEE Auditions from Got Talent 2026! 👀"
+   "newest": "The WILDEST Golden Buzzer EVER?! | America's Got Talent"
   },
   {
    "name": "Britain's Got Talent",
@@ -142,7 +143,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "The moment we first met Hawkstone Farmers Choir! | Unforgettable Audition | Britain's Got Talent"
+   "newest": "These STAND UP COMEDIANS will leave you CACKLING! | Britain's Got Talent"
   },
   {
    "name": "The Voice Global",
@@ -152,7 +153,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Coaches Thought a WOMAN Was Singing... Until He Spoke in a DEEP Voice?! | The Voice"
+   "newest": "Couldn't Speak 3 Words After Heart Failure... 3 Years Later He Got 4 Chair Turns! | The Voice"
   },
   {
    "name": "X Factor Global",
@@ -182,7 +183,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Family Feud: MGA BATIKANG BITUIN, MULING SINUBOK ANG GALING SA HULAAN! (Dec 23, 2026) (Full Ep 1150)"
+   "newest": "Family Feud: KUNG ANG NICKNAME MO AY BEN, ANO KAYA ANG FULL NAME MO? (Episode 1155)"
   },
   {
    "name": "The Ed Sullivan Show",
@@ -192,7 +193,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Ed Sullivan Visits The Film Set of \"Not As A Stranger\" on The Ed Sullivan Show"
+   "newest": "Connie Francis & Carol Lawrence Medley: \"It Had To Be You, Cheek To Cheek & More\" | Ed Sullivan Show"
   },
   {
    "name": "André Rieu",
@@ -202,7 +203,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "André Rieu's Christmas Concerts 2026 in Maastricht | Official Highlights"
+   "newest": "You'll Never Walk Alone – André Rieu"
   },
   {
    "name": "Mr Bean",
@@ -212,7 +213,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Mr Bean’s Winter Wonderland ❄️ | Best Festive & Winter Moments | Mr Bean Animated"
+   "newest": "Mr Bean’s Funfair Babysitting Goes Hilariously Wrong 😂 | Mr Bean Live Action | Funny Clips | Mr Bean"
   },
   {
    "name": "America's Funniest Home Videos",
@@ -222,7 +223,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "TRY NOT TO LAUGH AT CHRISTMAS FAILS 🎅 Funniest Christmas Moments Caught on Camera"
+   "newest": "CAUGHT IN 4K | Best Security Camera Videos of the Year 2026"
   },
   {
    "name": "National Geographic",
@@ -232,7 +233,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "The Forgotten WWII Wreck That May Hold the Amber Room | Full Documentary"
+   "newest": "Maya Doomsday: Divers Search a Sacrificial Well for the Truth | Full Documentary | Nat Geo"
   },
   {
    "name": "NASA",
@@ -242,7 +243,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "NASA: Best of 2026"
+   "newest": "Artemis Accords: Building a Moon Base"
   },
   {
    "name": "PBS NOVA",
@@ -262,7 +263,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Absolutely Nothing Could Kill Mike Malloy"
+   "newest": "We're Getting Close to Solving Alzheimer's | Compilation"
   },
   {
    "name": "Journey to the Microcosmos",
@@ -292,7 +293,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Do Your Eyes Grow as You Age?"
+   "newest": "Fiber First for Type 2 Diabetes"
   },
   {
    "name": "Johns Hopkins Medicine",
@@ -322,7 +323,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Multiple Myeloma: Causes, Symptoms (CRAB), Diagnosis & Treatment"
+   "newest": "Radiation myelitis: Year of the Zebra 2026"
   },
   {
    "name": "Department of Health (Philippines)",
@@ -352,7 +353,7 @@
    "main_feed_videos": 15,
    "name_looks_right": false,
    "uploads_feed_videos": 15,
-   "newest": "Layout and Composition in Graphic Design | Beginner Tutorial 2027"
+   "newest": "How Computers Work: Computer Basics for Beginners 2027"
   },
   {
    "name": "Zollotech",
@@ -362,7 +363,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Apple Release Updates - iOS 28, iPhone 20 and iOS 27.4 Beta 2 Next"
+   "newest": "Apple Release Updates - iOS 27.4 Beta 2, iOS 28, iPhone 20 Pro"
   },
   {
    "name": "Bangko Sentral ng Pilipinas",
@@ -402,7 +403,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "The Big Bang theory (part 3) | Earth and space science | Khan Academy"
+   "newest": "Stars (part 3) | Earth and space science | Khan Academy"
   },
   {
    "name": "CGP Grey",
@@ -422,7 +423,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Molting Is Horrifying"
+   "newest": "Why Did Birds Lose Their Teeth?"
   },
   {
    "name": "Vsauce",
@@ -452,7 +453,7 @@
    "main_feed_videos": 15,
    "name_looks_right": true,
    "uploads_feed_videos": 15,
-   "newest": "Estudyantipid sa Knowledge Channel"
+   "newest": "Sistema ng Pagtatanim ayon sa Nakasanayang Kultura | Season 4 | AgriKids"
   },
   {
    "name": "DepEd TV",

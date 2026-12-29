@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:01:45Z",
+ "updated": "2026-12-29T11:11:43Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -25,7 +25,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.philstar.com/headlines/2026/12/29/2579803/filipinos-who-say-quality-life-improved-rise-slightly-30-sws"
+    "url": "https://www.philstar.com/headlines/2026/12/29/2579845/cidg-refers-hazing-raps-vs-35-individuals-over-over-basti-roques-death"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -41,17 +41,18 @@
   },
   "Rappler": {
    "site": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
+    "ok": null,
+    "why": "http 403",
     "url": "https://www.rappler.com/"
    },
    "story": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
-    "url": "https://www.rappler.com/philippines/supreme-court-decision-when-corporations-considered-public-figures-libel-cases/"
+    "ok": null,
+    "why": "http 403",
+    "url": "https://www.rappler.com/business/labor-secretary-francis-tolentino-jurisdiction-airasia-labor-dispute/"
    },
    "ok": false,
-   "why": "x-frame-options: sameorigin"
+   "why": "x-frame-options: sameorigin",
+   "kept_old": true
   },
   "CNN": {
    "site": {
@@ -71,7 +72,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/asia/indonesia-children-online-extremism-exposure-densus-88-6740541"
+    "url": "https://www.channelnewsasia.com/singapore/action-aids-singapore-receives-ransom-demand-over-alleged-data-breach-6741216"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -94,7 +95,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-29/gina-chick-explains-how-shes-fighting-the-hackapocalypse/107540652"
+    "url": "https://www.abc.net.au/news/2026-12-29/mongolia-appoints-11yo-boy-as-new-spiritual-leader/107544070"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -108,7 +109,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://apnews.com/article/russia-ukraine-war-attacks-truce-3b830643ac825f3c5fafdb6bae79fd01?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+    "url": "https://apnews.com/article/cuba-us-trump-airstrikes-96ddbd856542463abb5623a5b587d1a5?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
    },
    "ok": null,
    "why": "http 403"
