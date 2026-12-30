@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:14:18Z",
+ "updated": "2026-12-30T22:13:56Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -25,7 +25,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.philstar.com/headlines/2026/12/30/2580019/pnp-open-2nd-basti-roque-autopsy-familys-consent"
+    "url": "https://www.philstar.com/headlines/2026/12/31/2580112/p1846-billion-smuggled-goods-seized-2024"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -41,17 +41,18 @@
   },
   "Rappler": {
    "site": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
+    "ok": null,
+    "why": "http 403",
     "url": "https://www.rappler.com/"
    },
    "story": {
-    "ok": false,
-    "why": "x-frame-options: sameorigin",
+    "ok": null,
+    "why": "http 403",
     "url": "https://www.rappler.com/video/daily-wrap/december-30-2026/"
    },
    "ok": false,
-   "why": "x-frame-options: sameorigin"
+   "why": "x-frame-options: sameorigin",
+   "kept_old": true
   },
   "CNN": {
    "site": {
@@ -71,7 +72,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/singapore/spf-e-services-cybersecurity-incident-personal-information-6743491"
+    "url": "https://www.channelnewsasia.com/business/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-6743811"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -94,7 +95,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2026-12-31/meta-ai-chief-alexandr-wang-uses-ableist-slur-/107546568"
+    "url": "https://www.abc.net.au/news/2026-12-31/beware-lethal-danger-of-tasmanian-poppy/107546262"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -108,7 +109,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://apnews.com/article/philomena-lee-dies-adoption-ireland-mother-baby-3922fb6f4939fcac7b2a51aaa477cc50?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+    "url": "https://apnews.com/article/epstein-zorro-ranch-new-mexico-truth-commission-2ec432c0c75928470fed242f572f5844?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
    },
    "ok": null,
    "why": "http 403"
