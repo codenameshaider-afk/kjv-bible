@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:48:02Z",
+ "updated": "2027-01-02T06:36:10Z",
  "page_host": "codenameshaider-afk.github.io",
  "sites": {
   "Inquirer.net": {
@@ -11,7 +11,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://newsinfo.inquirer.net/2363552/palace-sara-duterte-trying-to-fix-reputation-via-fake-news"
+    "url": "https://newsinfo.inquirer.net/2366408/wage-hike-for-workers-kasambahays-in-cordillera-takes-effect-jan-2"
    },
    "ok": true,
    "why": ""
@@ -25,7 +25,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.philstar.com/headlines/2027/01/02/2580408/ombudsman-filed-81-cases-amid-flood-control-probe-2026"
+    "url": "https://www.philstar.com/headlines/2027/01/02/2580529/11-year-old-boy-among-2-fireworks-deaths-doh-logs-802-injuries"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -48,7 +48,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.rappler.com/video/daily-wrap/january-1-2027/"
+    "url": "https://www.rappler.com/world/middle-east/trump-alleged-iranian-fentanyl-threat-justify-new-airstrikes/"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -71,7 +71,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.channelnewsasia.com/lifestyle/wellness/deja-vu-causes-6730296"
+    "url": "https://www.channelnewsasia.com/world/us-iran-war-mother-all-bombs-gbu-43-massive-ordnance-6746551"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -94,7 +94,7 @@
    "story": {
     "ok": false,
     "why": "x-frame-options: sameorigin",
-    "url": "https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110"
+    "url": "https://www.abc.net.au/news/2027-01-02/the-message-behind-trump-s-strike-on-iran/107551248"
    },
    "ok": false,
    "why": "x-frame-options: sameorigin"
@@ -108,7 +108,7 @@
    "story": {
     "ok": null,
     "why": "http 403",
-    "url": "https://apnews.com/article/iran-us-strikes-explosions-3bc20ac4ffa4604c708d16c3c0dfce1a?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
+    "url": "https://apnews.com/article/iran-khamenei-supreme-leader-war-7ba4faa78d6fde8d6901edbfe75db9ff?utm_source=flipboard&utm_content=AssociatedPress%2Fmagazine%2FTop+Stories"
    },
    "ok": null,
    "why": "http 403"
